@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# pre-commit hook: integrity + markdown lint before every commit.
+# Runs from the repo root ({core.hooksPath} is scoped to the working tree).
+
+set -uo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+
+# 1) Health-check always runs (self-contained, no external deps).
+if ! scripts/health-check.sh --quiet; then
+  printf 'pre-commit: health-check GAGAL: perbaiki lalu commit ulang.\n' >&2
+  exit 1
+fi
+
+# 2) Markdown lint on staged .md files, pinned to the CI version
+#    (npx --yes markdownlint-cli2@0.23.2, same as .github/workflows/lint.yml) so
+#    local results match CI (reproduce-everywhere). Skipped gracefully ONLY when
+#    npx is unavailable; a non-zero lint result still blocks the commit.
+if command -v npx >/dev/null 2>&1; then
+  mapfile -t changed < <(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+  if [[ ${#changed[@]} -gt 0 ]]; then
+    if ! npx --yes markdownlint-cli2@0.23.2 "${changed[@]}"; then
+      printf 'pre-commit: markdown lint GAGAL: perbaiki lalu commit ulang.\n' >&2
+      exit 1
+    fi
+  fi
+else
+  printf 'pre-commit: [skip] npx tidak tersedia: lint markdown dilewati.\n' >&2
+fi
+
+# 3) bash -n syntax check on staged shell scripts (cheap, catches typos before
+#    commit; CI also runs bash -n on scripts/ and .githooks/pre-commit).
+mapfile -t changed_sh < <(git diff --cached --name-only --diff-filter=ACMR -- '*.sh')
+if [[ ${#changed_sh[@]} -gt 0 ]]; then
+  for f in "${changed_sh[@]}"; do
+    if ! bash -n "$f"; then
+      printf 'pre-commit: bash -n GAGAL pada %s: perbaiki lalu commit ulang.\n' "$f" >&2
+      exit 1
+    fi
+  done
+fi
+
+exit 0

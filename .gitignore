@@ -1,0 +1,33 @@
+# Artefak adopsi manual opencode dari templates/<Framework>/, hanya untuk proyek konsumen,
+# DILARANG di-commit ke repository authoring ini.
+/ai-instructions/
+opencode.json
+.opencode/
+# Config authoring milik repo ini (default agent plenger + tim authoring): WAJIB ter-track.
+!.opencode/
+!.opencode/opencode.json
+!.opencode/agents/
+!.opencode/skills/
+!.opencode/skills/team-authoring/
+!.opencode/skills/team-authoring/SKILL.md
+!.opencode/skills/LICENSE
+!.opencode/skills/antislop/
+!.opencode/skills/antislop/SKILL.md
+!.opencode/skills/antislop-code/
+!.opencode/skills/antislop-code/SKILL.md
+!.opencode/skills/antislop-copywriting/
+!.opencode/skills/antislop-copywriting/SKILL.md
+!.opencode/skills/antislop-human/
+!.opencode/skills/antislop-human/SKILL.md
+!.opencode/skills/antislop-human/contrast-check.py
+!.opencode/skills/antislop-human/contrast-mcp.py
+!.opencode/skills/antislop-layoutmobile/
+!.opencode/skills/antislop-layoutmobile/SKILL.md
+!.opencode/skills/antislop-ui/
+!.opencode/skills/antislop-ui/SKILL.md
+# Work-notes (checkpoint kerja) tidak pernah di-commit.
+.opencode/work-notes/
+
+# Tooling npm: jangan di-commit.
+/node_modules/
+/package-lock.json

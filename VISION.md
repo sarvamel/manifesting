@@ -1,0 +1,70 @@
+# manifesting: Proyek Meta Authoring
+
+> Repositori ini bukan sekadar kumpulan template instruksi.
+> Ini adalah **proyek meta**: sistem yang **memproduksi** dan **menguji** set
+> instruksi opencode untuk proyek konsumen.
+>
+> Set instruksi di repo ini ditargetkan hanya untuk **opencode**.
+
+## Dua Lapisan
+
+```
+LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
+├── templates/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–21)
+└── templates/vanilla-php/  set PHP vanilla (konstitusi + modul 01–21)
+
+LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
+├── AGENTS.md        self-instruction arsitek (peran, larangan, aturan git)
+├── ARCHITECT-GUIDE.md   playbook authoring (wajib dibaca penuh)
+├── scripts/         health-check, antislop-check, install-hooks
+└── .github/workflows/  CI: markdownlint, shellcheck, integrity, shell syntax
+```
+
+- **Lapisan 1 + 2** membentuk bengkel authoring: instruksi dibuat, diuji, lalu
+  disalin ke proyek konsumen.
+- **Kapabilitas sistem, bukan template**: tim authoring multi-agent dan filter anti-AI-slop
+  hidup di lapisan 2 (protokol internal + gate), tidak terdistribusi sebagai set instruksi.
+- **Konsumen tetap memiliki kendali**: setiap proyek konsumen menyalin template yang
+  dibutuhkannya lalu menyesuaikannya sendiri.
+
+## Prinsip Self-Hosting
+
+Aturan yang repo ini tulis untuk agent opencode **berlaku untuk kerja repo ini
+sendiri**: evidence-anchored authoring, quality gates sebelum "selesai", edge
+probes, change impact analysis, debugging disipliner, agent discipline, dan
+reproduce-everywhere (diadopsi dari `templates/laravel/ai-instructions/` ke `AGENTS.md` §5).
+
+Artinya: **mesin ini memproduksi instruksi menggunakan standar yang sama dengan
+instruksi yang diproduksinya.** Tidak ada dua standar, untuk konsumen dan untuk
+diri sendiri.
+
+## Siklus Hidup Sebuah Instruksi
+
+```
+DIPRODUKSI → DIUJI → DIADOPSI → DISESUAIKAN
+   authoring    health-check     salin manual      per proyek
+                + CI              ke proyek         (di proyek)
+```
+
+1. **Diproduksi**: set instruksi dibuat/diperbarui di `templates/<Framework>/` (L1) memakai
+   playbook `ARCHITECT-GUIDE.md` (L2).
+2. **Diuji**: setiap perubahan harus lolos `scripts/health-check.sh`, markdownlint,
+   shellcheck, dan bash -n (L2; CI di `.github/workflows/`).
+3. **Diadopsi**: proyek konsumen menyalin isi `templates/<Framework>/` ke strukturnya
+   sendiri (`ai-instructions.md` → `AGENTS.md` dan seterusnya); repo ini tidak menulis
+   ke proyek konsumen.
+4. **Disesuaikan**: setiap proyek hidup di lingkungannya sendiri dan menyesuaikan
+   salinannya; data proyek tidak kembali ke repo ini.
+
+## Konsekuensi Praktis
+
+- **Arah pengembangan utama repo ini = meta**: memperbaiki pabrik (L2) sama
+  pentingnya dengan memperbaiki set instruksi (L1).
+- **Setiap proyek konsumen adalah entitas yang berbeda**: template yang sama
+  disalin, lalu proyek menyesuaikannya sendiri.
+- **Batasan tetap berlaku**: repo ini BUKAN proyek konsumen; artefak adopsi
+  tidak pernah di-commit ke sini; `main` dilindungi (lewat PR). Repo ini tidak
+  membawa engine CLI: adopsi template dilakukan manual oleh konsumen.
+- **Kejujuran skala**: lapisan meta adalah investasi. Nilainya terukur dari
+  seberapa presisi instruksi yang diproduksi dan seberapa mulus proyek konsumen
+  mengadaptasinya.

@@ -1,0 +1,24 @@
+name: Meta
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    name: Shell syntax
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n all scripts
+        run: |
+          for s in scripts/*.sh .githooks/pre-commit; do
+            echo "--- $s ---"
+            bash -n "$s" || exit 1
+          done
