@@ -5,18 +5,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wahfix/manifesting/actions"><img src="https://github.com/wahfix/manifesting/workflows/tests/badge.svg" alt="Tests"></a>
-  <a href="https://github.com/wahfix/manifesting/actions"><img src="https://github.com/wahfix/manifesting/workflows/lint/badge.svg" alt="Lint"></a>
+  <a href="https://github.com/sarvamel/manifesting/actions/workflows/tests.yml"><img src="https://github.com/sarvamel/manifesting/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/sarvamel/manifesting/actions/workflows/lint.yml"><img src="https://github.com/sarvamel/manifesting/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
 </p>
 
-**Proyek meta authoring untuk set instruksi opencode.**
+Bengkel untuk menulis dan merawat set instruksi opencode.
 
-Repository ini adalah bengkel authoring, bukan proyek konsumen. Di sini set instruksi
-opencode diproduksi dan diuji, lalu disalin secara manual ke proyek konsumen (mis. LingSID).
-Target tool hanya **opencode**; varian tool AI lain tidak disediakan.
+Repo ini bukan proyek aplikasi. Di sini set instruksi opencode disusun, diuji, lalu disalin
+manual ke proyek yang memakainya (mis. LingSID). Fokusnya hanya opencode; tidak ada varian
+untuk tool AI lain.
 
-Baca **`VISION.md`** untuk gambaran dua lapisan (artefak dan pabrik) beserta siklus hidup
-instruksi.
+Kalau ingin paham gambaran besarnya, mulai dari **`VISION.md`** (dua lapisan: artefak dan
+pabrik, plus siklus hidup instruksi).
 
 ## Isi Repository
 
@@ -58,19 +58,20 @@ dibutuhkannya; repo ini tidak menulis ke proyek konsumen. Jangan menaruh artefak
 
 ## Cara Kerja
 
-1. **Produksi.** Set instruksi ditulis di `packs/<Framework>/`.
+1. **Tulis dan rawat.** Set instruksi ditulis di `packs/<Framework>/`.
    - `packs/laravel/` berakar pada proyek **LingSID** (Laravel 12 + Inertia/Vue 3 +
      TypeScript). Aturan arsitektur, coding standards, naming, testing, security, git, tools,
      dan quality gates diambil dari kode nyata proyek.
-   - `packs/vanilla-php/` adalah set kelas 1 berakar pada LingSID: konstitusi, modul 01–11 dan 13–21, keputusan
-     kanonik pack, dan bank snippet.
-   - Set berakar pada kode nyata (`packs/laravel/`) menyimpan potongan kode
-     verbatim dengan anchor `path:line`; set `packs/vanilla-php/` menyimpan
-     bentuk kanonik ter-deklarasikan (bukan verbatim), dengan anchor `pack canonical:`.
-     Kedua bentuk menjadi acuan format yang harus ditiru identik oleh agent berikutnya,
-     termasuk penanda pola rusak (`// BAD`) yang dilarang ditiru.
-2. **Adopsi (proyek konsumen, opencode).** Agent/pengguna proyek konsumen mengambil pack
-   langsung dari repo ini (git), lalu menyalin hanya bagian yang dibutuhkan. Tidak ada CLI.
+   - `packs/vanilla-php/` adalah set kelas 1 yang juga berakar pada LingSID: konstitusi,
+     modul 01-11 dan 13-21, keputusan kanonik pack, dan bank snippet.
+   - Set yang berakar pada kode nyata (`packs/laravel/`) menyimpan potongan kode verbatim
+     dengan anchor `path:line`. `packs/vanilla-php/` menyimpan bentuk kanonik yang
+     dideklarasikan (bukan verbatim) dengan anchor `pack canonical:`. Keduanya jadi acuan
+     format untuk agent berikutnya, termasuk contoh pola rusak (`// BAD`) yang tidak boleh
+     ditiru.
+
+2. **Pakai di proyek (opencode).** Agent atau pengguna proyek mengambil pack langsung dari
+   repo ini (git), lalu menyalin bagian yang dibutuhkan. Tidak ada CLI.
 
    ```bash
    # di root proyek konsumen: ambil repo manifesting sebagai sumber pack (sekali)
@@ -85,33 +86,31 @@ dibutuhkannya; repo ini tidak menulis ke proyek konsumen. Jangan menaruh artefak
    ```
 
    opencode membaca `AGENTS.md` sebagai instruksi utama dan folder `ai-instructions/`
-   sebagai modul rujukan. Tidak ada file hasil salinan yang boleh di-commit ke repo
-   authoring ini.
+   sebagai modul rujukan. File hasil salinan ini tidak boleh di-commit ke repo authoring.
 
-   **Update pack terpasang:** pull sumber terbaru, lalu salin ulang pack yang sama (perintah yang sama).
+   **Perbarui pack:** pull sumber terbaru, lalu salin ulang pack yang sama (perintah yang sama).
 
-   **Hapus pack spesifik:** hapus file hasil salinan pack tersebut dari proyek konsumen
-   (mis. `AGENTS.md` dan `ai-instructions/` untuk pack yang dipasang). Sumber di repo ini
-   tidak berubah.
+   **Hapus pack:** hapus file salinan pack itu dari proyek konsumen (mis. `AGENTS.md` dan
+   `ai-instructions/`). Sumber di repo ini tidak berubah.
 
-3. **Self-hosting.** Aturan kualitas di `packs/laravel/` juga berlaku
-   untuk repo ini: evidence-anchored authoring, quality gates, edge probes, change impact
-   analysis, debugging disipliner, agent discipline, dan reproduce-everywhere. Aturan ini
-   diadopsi ke `AGENTS.md` bagian 5 dan ditegakkan oleh pre-commit hook serta CI.
+3. **Dipakai untuk repo ini sendiri.** Aturan kualitas dari `packs/laravel/` juga berlaku di
+   sini: evidence-anchored authoring, quality gates, edge probes, change impact analysis,
+   debugging disipliner, agent discipline, dan reproduce-everywhere. Aturan ini dirangkum di
+   `AGENTS.md` bagian 5 dan dijaga oleh pre-commit hook serta CI.
 
-## Komponen Sistem (Bukan Pack)
+## Komponen di Dalam Repo
 
-Repo ini memakai dua komponen internal yang tidak termasuk pack di `packs/`:
+Selain pack di `packs/`, repo ini punya dua komponen internal:
 
 - **Tim authoring**: skill `team-authoring` dan subagent di `.opencode/agents/` untuk
   review arsitektur, evidence check, quality gates, dan konsistensi scope.
 - **Filter anti-AI-slop**: skill self-hosting `.opencode/skills/antislop*` dan gate
-  `scripts/antislop-check.sh` (bagian dari health-check). Upstream MIT
+  `scripts/antislop-check.sh` (bagian dari health-check). Sumber: MIT
   [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop), di-vendor pada
   commit `396f232` (termerge di `0f08e63`).
 
-Konsumen yang membutuhkan filter anti-slop menyalin `.opencode/skills/antislop*` ke
-proyeknya. Panduan pemakaian ada di modul `10-quality-gates.md` pada set yang diadopsi.
+Kalau proyek konsumen butuh filter anti-slop, salin `.opencode/skills/antislop*` ke
+proyeknya. Cara pakainya ada di modul `10-quality-gates.md` pada pack yang diadopsi.
 
 ## Membuat Set Instruksi Baru
 
