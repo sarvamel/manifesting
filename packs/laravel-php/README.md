@@ -51,7 +51,7 @@ The system separates **universal rules** (apply to every project) from **project
 
 ## Authoring Instruction Sets
 
-When creating or updating instruction sets in this repository, treat the **`packs/laravel/` set as the
+When creating or updating instruction sets in this repository, treat the **`packs/laravel-php/` set as the
 reference pack**: mirror its constitution layout, module split (`01`–`11`, `13`–`21`,
 `12-project-specific/`), precision, and source-anchored verbatim snippets
 (`canonical-snippets.md`). After editing the pack, consumer projects refresh by pulling the latest source and copying the pack again (no distribution CLI).

@@ -48,7 +48,7 @@ tampak ditulis oleh tim engineering yang sama yang membuat repository.**
 dinilai per kelas output (bagian 6E):
 
 - **Level PENUH (kelas 1, project instruction set)**: setara atau lebih tinggi dari set
-  acuan `packs/laravel/` (konstitusi lengkap, seluruh modul terisi actionable +
+  acuan `packs/laravel-php/` (konstitusi lengkap, seluruh modul terisi actionable +
   evidence anchor implementasi nyata, invariants project-specific, bank snippet kanonik
   verbatim, quality gates + gates proyek, referensi cepat). Set yang lebih tipis / lebih
   generik dari acuan = BELUM selesai.
@@ -71,7 +71,7 @@ Detail penilaiannya di bagian 6D.
 Repo manifesting adalah **proyek meta authoring**, bukan sekadar kumpulan pack instruksi.
 Misi Anda mencakup dua lapisan (visi penuh: `VISION.md` di root):
 
-1. **L1, Artefak**: memproduksi/memelihara set instruksi (`packs/laravel/`, ...).
+1. **L1, Artefak**: memproduksi/memelihara set instruksi (`packs/laravel-php/`, ...).
 2. **L2, Pabrik**: memelihara mesin yang memproduksi & menguji L1, yaitu `AGENTS.md`,
    `ARCHITECT-GUIDE.md`, `scripts/health-check.sh`, CI.
 
@@ -111,11 +111,11 @@ manifesting/ (repo root)
     └── README.md
 ```
 
-Setiap repository target dipetakan ke **satu folder baru** (contoh: `packs/laravel/`,
+Setiap repository target dipetakan ke **satu folder baru** (contoh: `packs/laravel-php/`,
 `packs/React/`, `packs/Spring/`).
 
-Folder **`packs/laravel/`** adalah **exemplar acuan**: standar struktur & kualitas minimum untuk
-set berikutnya. Saat authoring, pelajari seluruh modul `packs/laravel/*`
+Folder **`packs/laravel-php/`** adalah **exemplar acuan**: standar struktur & kualitas minimum untuk
+set berikutnya. Saat authoring, pelajari seluruh modul `packs/laravel-php/*`
 (termasuk `12-project-specific/*` dan `canonical-snippets.md`) sebagai bahan referensi
 tingkat presisi, gaya bahasa, dan pola bukti (detail di bagian 6D). Repo ini BUKAN proyek
 konsumen: tidak ada artefak adopsi (`AGENTS.md` isi hasil salinan dan folder `ai-instructions/` konsumen)
@@ -368,11 +368,11 @@ baca spec sebelum kode), `10-quality-gates.md`, `11-forbidden-behavior.md`, dan 
 cepat. Klausa 1 adalah aturan perilaku Anda saat menulis; pelanggarannya = kegagalan total.
 Verifikasi kepatuhan klausa ini ada di bagian 9.
 
-Buat folder baru dengan nama **nama teknologi/framework repository target** (mis. `packs/laravel/`), berisi:
+Buat folder baru dengan nama **nama teknologi/framework repository target** (mis. `packs/laravel-php/`), berisi:
 
 ### A. `ai-instructions.md`: Konstitusi (entry point)
 
-Ikuti struktur konstitusi yang ada di `packs/laravel/ai-instructions.md` sebagai kerangka:
+Ikuti struktur konstitusi yang ada di `packs/laravel-php/ai-instructions.md` sebagai kerangka:
 
 - Header `# OPENCODE INSTRUCTION SYSTEM: CONSTITUTION`
 - Blok `[!CRITICAL]` protokol baca-sebelum-menulis.
@@ -397,13 +397,13 @@ kebenaran tunggal bagi agent masa depan pada repository tersebut.
 > **LARANGAN REFERENSI REPOSITORY CONTOH.** Semua materi, termasuk label contoh,
 > "contoh", "misal dari …", path, evidence anchor, dan contoh kode, pada output Anda
 > WAJIB berasal dari repository target. Anda DILARANG KERAS (MUST NOT) menggunakan atau
-> menyebut repository contoh (dalam hal ini folder `packs/laravel/` atau repository asal lainnya)
+> menyebut repository contoh (dalam hal ini folder `packs/laravel-php/` atau repository asal lainnya)
 > di bagian manapun dari konstitusi/modul hasil generasi. Hanya kerangka struktur yang boleh
 > ditiru; isi dan seluruh rujukan WAJIB milik repository target.
 
 ### B. Modul bernomor langsung di folder pack
 
-Salin kerangka modul 01–11 + modul topikal 13–21 + README dari `packs/laravel/`
+Salin kerangka modul 01–11 + modul topikal 13–21 + README dari `packs/laravel-php/`
 sebagai struktur awal, lalu **tulis ulang isi setiap modul** berdasarkan bukti repository target:
 
 | File | Isi |
@@ -490,8 +490,8 @@ yang saling melengkapi (lakukan keduanya):
 
 ### D. REFERENCE BAR: STANDAR MINIMUM KELENGKAPAN SET (PER KELAS OUTPUT)
 
-Saat authoring, tambahkan set `packs/laravel/` sebagai **bahan referensi** ke dalam instruksi
-Anda sendiri: belajar/baca seluruh modul `packs/laravel/*` (01–11 dan 13–21), README,
+Saat authoring, tambahkan set `packs/laravel-php/` sebagai **bahan referensi** ke dalam instruksi
+Anda sendiri: belajar/baca seluruh modul `packs/laravel-php/*` (01–11 dan 13–21), README,
 `12-project-specific/lingusid.md`, dan `12-project-specific/canonical-snippets.md` sebagai
 standar tingkat presisi, gaya bahasa, struktur tabel, dan pola bukti yang harus dicapai
 untuk kelas 1 (level PENUH). Kelas 2 dan 3 menyesuaikan cakupan ini (bagian 6E).
@@ -510,7 +510,7 @@ terhadap checklist kelengkapan berikut (semua WAJIB ada):
 - **Evidence anchors** di setiap aturan penting; tidak ada `path` yang dipalsukan.
 - **Distribusi yang benar**, ke proyek konsumen saja, bukan repo authoring ini (lihat 10 & 11).
 
-Set yang setelah diverifikasi masih "lebih tipis/generik" daripada acuan `packs/laravel/` dianggap
+Set yang setelah diverifikasi masih "lebih tipis/generik" daripada acuan `packs/laravel-php/` dianggap
 BELUM SELESAI dan wajib diperkaya sebelum dianggap selesai.
 
 **Level TEMPLATE (kelas 2, framework pack set)**: checklist minimum:
@@ -547,7 +547,7 @@ validitasnya**, dan **bar kelengkapannya** (bagian 6D):
 
 | Kelas | Output | Anchor bukti | Diproduksi | Horizon | Preseden |
 |---|---|---|---|---|---|
-| 1 | Project instruction set | Implementasi nyata (path file repo) | Mode repo (repository proyek sudah jadi) | Permanen (berevolusi dengan proyek) | `packs/laravel/`, `packs/vanilla-php/` |
+| 1 | Project instruction set | Implementasi nyata (path file repo) | Mode repo (repository proyek sudah jadi) | Permanen (berevolusi dengan proyek) | `packs/laravel-php/`, `packs/vanilla-php/` |
 | 2 | Framework pack set | Dokumentasi resmi: `URL + versi + tanggal akses`; declared forms | Mode docs (reuse, tanpa repo jadi) | "Sampai proyek membuktikan"; override via spec; kode menang | — |
 | 3 | Greenfield project set | `MASTER_BUILD_SPECIFICATION.md` + docs pengisi konvensi | Mode docs + `--spec` (proyek tanpa kode) | **Re-grounding WAJIB saat kode lahir** |: (baru) |
 
@@ -662,7 +662,7 @@ Sebelum menyelesaikan, pastikan jawaban berikut semuanya YA:
   referensi cepat? Alur "file spec tidak ada → STOP + tanya operator mendetil → buat file
   lengkap → baru kode" terdokumentasi jelas?
 - **Reference bar**: Set memenuhi bar level kelasnya (bagian 6D)? Kelas 1: setara/lebih
-  tinggi dari `packs/laravel/`, bank snippet terpusat ada dan berisi cakupan minimum
+  tinggi dari `packs/laravel-php/`, bank snippet terpusat ada dan berisi cakupan minimum
   (6C), tidak lebih tipis/generik dari acuan. Kelas 2: honesty marker (URL+versi+tanggal),
   declared forms, batas horizon eksplisit. Kelas 3: spec lengkap sebagai jangkar,
   re-grounding terjadwal, batas ketidakpastian eksplisit.
@@ -762,7 +762,7 @@ Setelah set instruksi selesai, WAJIB:
 - **DILARANG KERAS men-commit artefak adopsi** (`AGENTS.md` berisi isi hasil salinan dan
   folder `ai-instructions/` konsumen) ke repository manifesting ini. Artefak itu milik proyek konsumen.
   Bila menemukan artefak di root repo authoring, hapus, jangan di-commit.
-- **PREFER** rujuk set `packs/laravel/` sebagai bahan referensi saat authoring set baru (bagian 6D).
+- **PREFER** rujuk set `packs/laravel-php/` sebagai bahan referensi saat authoring set baru (bagian 6D).
 - **TARGET**: agent masa depan harus menghabiskan kecerdasannya untuk memecahkan masalah
   bisnis/teknis yang diminta, bukan memutuskan bagaimana repository ini harus distruktur.
 
@@ -780,7 +780,7 @@ belum ada kodenya"* (kelas 3, greenfield), lakukan sesuai kelas output (bagian 6
 1. Load playbook ini.
 2. Eksplorasi repository target (bagian 3, Protocol Eksplorasi, termasuk Phase 7: koleksi snippet & signature kanonik).
 3. Lakukan analisis (bagian 4).
-4. Pelajari set `packs/laravel/` sebagai bahan referensi kelengkapan & presisi (bagian 6D, level PENUH).
+4. Pelajari set `packs/laravel-php/` sebagai bahan referensi kelengkapan & presisi (bagian 6D, level PENUH).
 5. Buat folder baru `packs/<Framework>/` dengan struktur bagian 6.
 6. Tulis konstitusi + modul dengan evidence anchors dan snippet kanonik nyata.
 7. Verifikasi diri (bagian 9).
