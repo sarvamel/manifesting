@@ -1,7 +1,7 @@
 # manifesting
 
 <p align="center">
-  <img src="assets/logo.svg" alt="manifesting: Instruction Architecture" width="340">
+  <img src="assets/logo.svg" alt="manifesting" width="420">
 </p>
 
 <p align="center">
