@@ -51,11 +51,10 @@ The system separates **universal rules** (apply to every project) from **project
 
 ## Authoring Instruction Sets
 
-When creating or updating instruction sets in this repository, treat the **`templates/laravel/` set as the
-reference template**: mirror its constitution layout, module split (`01`–`11`, `13`–`21`,
+When creating or updating instruction sets in this repository, treat the **`packs/laravel/` set as the
+reference pack**: mirror its constitution layout, module split (`01`–`11`, `13`–`21`,
 `12-project-specific/`), precision, and source-anchored verbatim snippets
-(`canonical-snippets.md`). After editing the template, sync consumer copies manually and verify
-that template and copied files stay identical (`diff -q`); this repository has no distribution CLI.
+(`canonical-snippets.md`). After editing the pack, consumer projects refresh by pulling the latest source and copying the pack again (no distribution CLI).
 
 ## Adding a New Project
 

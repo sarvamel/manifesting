@@ -2,7 +2,7 @@
 
 This module is the **authoritative snippet bank** for the vanilla-php project. Every snippet is
 a **declared project form** of this project (PROJECT scope, `01-governance.md`), carrying a
-`template canonical:` anchor. These are the reference shapes to copy **until the project's own
+`pack canonical:` anchor. These are the reference shapes to copy **until the project's own
 code establishes a different precedent**: the project's real code then becomes the highest
 evidence source.
 
@@ -40,7 +40,7 @@ evidence source.
 
 ## 1. Abstractions: Base Action
 
-`template canonical: src/Abstractions/Action.php`
+`pack canonical: src/Abstractions/Action.php`
 
 ```php
 <?php
@@ -64,7 +64,7 @@ abstract class Action implements ActionContract
 }
 ```
 
-`template canonical: src/Abstractions/IndexAction.php`
+`pack canonical: src/Abstractions/IndexAction.php`
 
 ```php
 <?php
@@ -81,7 +81,7 @@ abstract class IndexAction extends Action implements IndexActionContract
 
 ## 2. Contracts: Canonical Shape
 
-`template canonical: src/Contracts/Action/ActionContract.php`
+`pack canonical: src/Contracts/Action/ActionContract.php`
 
 ```php
 <?php
@@ -94,7 +94,7 @@ interface ActionContract
 }
 ```
 
-`template canonical: src/Contracts/Action/RuledActionContract.php`
+`pack canonical: src/Contracts/Action/RuledActionContract.php`
 
 ```php
 <?php
@@ -111,7 +111,7 @@ interface RuledActionContract
 }
 ```
 
-`template canonical: src/Contracts/Action/IndexActionContract.php`
+`pack canonical: src/Contracts/Action/IndexActionContract.php`
 
 ```php
 <?php
@@ -124,7 +124,7 @@ interface IndexActionContract
 }
 ```
 
-`template canonical: src/Contracts/Repository/RepositoryContract.php`
+`pack canonical: src/Contracts/Repository/RepositoryContract.php`
 
 ```php
 <?php
@@ -150,7 +150,7 @@ interface RepositoryContract
 Use when the use case **validates input**. Full form includes `rules()` and the validated
 payload.
 
-`template canonical: src/Actions/Group/CreateGroupAction.php`
+`pack canonical: src/Actions/Group/CreateGroupAction.php`
 
 ```php
 <?php
@@ -186,7 +186,7 @@ final class CreateGroupAction extends Action implements RuledActionContract
 Use when the use case does **not validate** and/or reads **no payload**. NO `rules()`, NO
 `$validatedPayload`: dead code is forbidden (Necessity Ladder).
 
-`template canonical: src/Actions/Group/GetGroupsAction.php` (no input)
+`pack canonical: src/Actions/Group/GetGroupsAction.php` (no input)
 
 ```php
 <?php
@@ -207,7 +207,7 @@ final class GetGroupsAction extends IndexAction
 }
 ```
 
-`template canonical: src/Actions/Group/GetGroupAction.php` (input by id, no validation rules, id
+`pack canonical: src/Actions/Group/GetGroupAction.php` (input by id, no validation rules, id
 presence is guarded in the repository/entry):
 
 ```php
@@ -232,7 +232,7 @@ final class GetGroupAction extends Action
 
 ## 5. Repository: Full Form (custom query methods)
 
-`template canonical: src/Repositories/GroupRepository.php`
+`pack canonical: src/Repositories/GroupRepository.php`
 
 ```php
 <?php
@@ -255,7 +255,7 @@ final class GroupRepository extends Repository
 
 ## 6. Repository: Minimum Form (base CRUD only)
 
-`template canonical: src/Repositories/GroupRepository.php` (minimum, no custom methods)
+`pack canonical: src/Repositories/GroupRepository.php` (minimum, no custom methods)
 
 ```php
 <?php
@@ -274,7 +274,7 @@ final class GroupRepository extends Repository
 
 ## 7. Service: Domain-Named (required when logic is reused)
 
-`template canonical: src/Services/Group/GroupAssignmentService.php`
+`pack canonical: src/Services/Group/GroupAssignmentService.php`
 
 ```php
 <?php
@@ -301,7 +301,7 @@ NEVER a generic `Service.php` / `Helper.php` / `Utils.php` (`03-architecture.md`
 
 ## 8. Entity: Structure + Invariants
 
-`template canonical: src/Entities/Group.php` (full form, invariants)
+`pack canonical: src/Entities/Group.php` (full form, invariants)
 
 ```php
 <?php
@@ -329,7 +329,7 @@ final readonly class Group
 }
 ```
 
-`template canonical: src/Entities/Group.php` (minimum form, plain data holder)
+`pack canonical: src/Entities/Group.php` (minimum form, plain data holder)
 
 ```php
 <?php
@@ -352,7 +352,7 @@ final readonly class Group
 
 ## 9. Bootstrap: Composition Root
 
-`template canonical: bootstrap/app.php` (or `src/Bootstrap/app.php`)
+`pack canonical: bootstrap/app.php` (or `src/Bootstrap/app.php`)
 
 ```php
 <?php
@@ -375,7 +375,7 @@ $container->singleton(Pdo::class, fn () => new Pdo(
 $action = $container->get(CreateGroupAction::class);
 ```
 
-`template canonical: public/index.php` (entry, thin)
+`pack canonical: public/index.php` (entry, thin)
 
 ```php
 <?php
@@ -424,7 +424,7 @@ CreateGroupAction::handle($payload);
 
 ## 11. ValidationException
 
-`template canonical: src/Exceptions/ValidationException.php`
+`pack canonical: src/Exceptions/ValidationException.php`
 
 ```php
 <?php
@@ -452,7 +452,7 @@ final class ValidationException extends RuntimeException
 
 ## 12. Action Test (Unit): copy form
 
-`template canonical: tests/Unit/Actions/Group/CreateGroupActionTest.php`
+`pack canonical: tests/Unit/Actions/Group/CreateGroupActionTest.php`
 
 ```php
 <?php
@@ -530,7 +530,7 @@ $total++;
 
 ## 14. Repository Integration Test (conditional on DB)
 
-`template canonical: tests/Feature/Repositories/GroupRepositoryTest.php` (shape, adapt to the
+`pack canonical: tests/Feature/Repositories/GroupRepositoryTest.php` (shape, adapt to the
 project's data layer per `MASTER_BUILD_SPECIFICATION.md`)
 
 ```php
@@ -566,4 +566,4 @@ final class GroupRepositoryTest extends TestCase
 - Layer naming: `05-naming.md`.
 - Security on input: `07-security.md`; data layer: `13-database.md`.
 - Quality gates & senior review: `10-quality-gates.md`.
-- Project overrides: `template-baseline.md`, `MASTER_BUILD_SPECIFICATION.md`.
+- Project overrides: `pack-baseline.md`, `MASTER_BUILD_SPECIFICATION.md`.

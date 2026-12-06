@@ -24,7 +24,7 @@ instruksi.
 manifesting/
 ├── AGENTS.md            ← Self-instruction arsitek (peran, larangan, aturan git)
 ├── ARCHITECT-GUIDE.md   ← Playbook authoring (wajib dibaca penuh sebelum bekerja)
-├── README.md            ← Orientasi repo, adopsi, dan status template
+├── README.md            ← Orientasi repo, adopsi, dan status pack
 ├── VISION.md            ← Visi meta: proyek authoring dua lapisan
 ├── CHANGELOG.md         ← Riwayat perubahan
 ├── LICENSE              ← Lisensi MIT
@@ -35,61 +35,73 @@ manifesting/
 ├── .markdownlint-cli2.yaml ← Konfigurasi markdownlint
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 ├── .opencode/           ← Self-hosting: skill anti-slop, skill team-authoring, subagent
-└── templates/           ← Set instruksi per framework
+└── packs/           ← Set instruksi per framework
     ├── laravel/         ← Set exemplar, berakar pada LingSID
     │   ├── ai-instructions.md            ← Konstitusi (entry point)
-    │   └── ai-instructions/
-    │       ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
-    │       ├── 12-project-specific/      ← Invarian per proyek dan bank snippet
-    │       │   ├── lingusid.md
-    │       │   └── canonical-snippets.md
-    │       └── README.md
+    │   ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
+    │   ├── 12-project-specific/      ← Invarian per proyek dan bank snippet
+    │   │   ├── lingusid.md
+    │   │   └── canonical-snippets.md
+    │   └── README.md
     └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID)
         ├── ai-instructions.md            ← Konstitusi (entry point)
-        └── ai-instructions/
-            ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
-            ├── 12-project-specific/      ← Keputusan kanonik template dan bank snippet
-            │   ├── template-baseline.md
-            │   └── canonical-snippets.md
-            └── README.md
+        ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
+        ├── 12-project-specific/      ← Keputusan kanonik pack dan bank snippet
+        │   ├── pack-baseline.md
+        │   └── canonical-snippets.md
+        └── README.md
 ```
 
-`templates/<Framework>/` adalah sumber authoring. Proyek konsumen menyalin bagian yang
+`packs/<Framework>/` adalah sumber authoring. Proyek konsumen menyalin bagian yang
 dibutuhkannya; repo ini tidak menulis ke proyek konsumen. Jangan menaruh artefak adopsi
-(`AGENTS.md` hasil salinan dan `ai-instructions/`) di root repo ini.
+(`AGENTS.md` hasil salinan dan folder `ai-instructions/`) di root repo ini.
 
 ## Cara Kerja
 
-1. **Produksi.** Set instruksi ditulis di `templates/<Framework>/`.
-   - `templates/laravel/` berakar pada proyek **LingSID** (Laravel 12 + Inertia/Vue 3 +
+1. **Produksi.** Set instruksi ditulis di `packs/<Framework>/`.
+   - `packs/laravel/` berakar pada proyek **LingSID** (Laravel 12 + Inertia/Vue 3 +
      TypeScript). Aturan arsitektur, coding standards, naming, testing, security, git, tools,
      dan quality gates diambil dari kode nyata proyek.
-   - `templates/vanilla-php/` adalah set kelas 1 berakar pada LingSID: konstitusi, modul 01–11 dan 13–21, keputusan
-     kanonik template, dan bank snippet.
-   - Set berakar pada kode nyata (`templates/laravel/`) menyimpan potongan kode
-     verbatim dengan anchor `path:line`; set `templates/vanilla-php/` menyimpan
-     bentuk kanonik ter-deklarasikan (bukan verbatim), dengan anchor `template canonical:`.
+   - `packs/vanilla-php/` adalah set kelas 1 berakar pada LingSID: konstitusi, modul 01–11 dan 13–21, keputusan
+     kanonik pack, dan bank snippet.
+   - Set berakar pada kode nyata (`packs/laravel/`) menyimpan potongan kode
+     verbatim dengan anchor `path:line`; set `packs/vanilla-php/` menyimpan
+     bentuk kanonik ter-deklarasikan (bukan verbatim), dengan anchor `pack canonical:`.
      Kedua bentuk menjadi acuan format yang harus ditiru identik oleh agent berikutnya,
      termasuk penanda pola rusak (`// BAD`) yang dilarang ditiru.
-2. **Adopsi.** Salin konstitusi dan modul yang dibutuhkan ke proyek konsumen:
+2. **Adopsi (proyek konsumen, opencode).** Agent/pengguna proyek konsumen mengambil pack
+   langsung dari repo ini (git), lalu menyalin hanya bagian yang dibutuhkan. Tidak ada CLI.
 
    ```bash
-   # di root proyek konsumen
-   cp /path/to/manifesting/templates/laravel/ai-instructions.md AGENTS.md
-   cp -r /path/to/manifesting/templates/laravel/ai-instructions/ ai-instructions/
+   # di root proyek konsumen: ambil repo manifesting sebagai sumber pack (sekali)
+   git clone --depth 1 https://github.com/sarvamel/manifesting.git /tmp/manifesting
+
+   # pilih pack yang diperlukan, lalu salin ke proyek konsumen
+   mkdir -p ai-instructions
+   cp /tmp/manifesting/packs/laravel/ai-instructions.md AGENTS.md
+   cp /tmp/manifesting/packs/laravel/README.md /tmp/manifesting/packs/laravel/0*.md /tmp/manifesting/packs/laravel/1*.md /tmp/manifesting/packs/laravel/2*.md ai-instructions/
+   cp -r /tmp/manifesting/packs/laravel/12-project-specific ai-instructions/
+   rm -rf /tmp/manifesting
    ```
 
    opencode membaca `AGENTS.md` sebagai instruksi utama dan folder `ai-instructions/`
    sebagai modul rujukan. Tidak ada file hasil salinan yang boleh di-commit ke repo
    authoring ini.
-3. **Self-hosting.** Aturan kualitas di `templates/laravel/ai-instructions/` juga berlaku
+
+   **Update pack terpasang:** pull sumber terbaru, lalu salin ulang pack yang sama (perintah yang sama).
+
+   **Hapus pack spesifik:** hapus file hasil salinan pack tersebut dari proyek konsumen
+   (mis. `AGENTS.md` dan `ai-instructions/` untuk pack yang dipasang). Sumber di repo ini
+   tidak berubah.
+
+3. **Self-hosting.** Aturan kualitas di `packs/laravel/` juga berlaku
    untuk repo ini: evidence-anchored authoring, quality gates, edge probes, change impact
    analysis, debugging disipliner, agent discipline, dan reproduce-everywhere. Aturan ini
    diadopsi ke `AGENTS.md` bagian 5 dan ditegakkan oleh pre-commit hook serta CI.
 
-## Komponen Sistem (Bukan Template)
+## Komponen Sistem (Bukan Pack)
 
-Repo ini memakai dua komponen internal yang tidak termasuk set template di `templates/`:
+Repo ini memakai dua komponen internal yang tidak termasuk pack di `packs/`:
 
 - **Tim authoring**: skill `team-authoring` dan subagent di `.opencode/agents/` untuk
   review arsitektur, evidence check, quality gates, dan konsistensi scope.
@@ -108,9 +120,9 @@ Ikuti `ARCHITECT-GUIDE.md` secara penuh. Ringkasnya:
 1. Baca playbook `ARCHITECT-GUIDE.md`.
 2. Eksplorasi repository target (tujuh fase, termasuk koleksi snippet kanonik).
 3. Analisis coding style, peletakan file, model fitur, testing, dan error handling.
-4. Pelajari `templates/laravel/` sebagai **reference bar**: target kualitas minimum
+4. Pelajari `packs/laravel/` sebagai **reference bar**: target kualitas minimum
    (bagian 6D playbook).
-5. Buat folder `templates/<Framework>/` dengan konstitusi, modul 01–11 dan 13–21, dan `12-project-specific/`.
+5. Buat folder `packs/<Framework>/` dengan konstitusi, modul 01–11 dan 13–21, dan `12-project-specific/`.
 6. Tulis dengan evidence anchor dan snippet kanonik verbatim.
 7. Verifikasi diri (bagian 9 playbook).
 8. Jalankan quality gates: `bash scripts/health-check.sh`, markdownlint, shellcheck, `bash -n`.
@@ -138,5 +150,5 @@ Inggris; artefak adopsi tidak boleh berada di root repo ini.
 
 | Set | Status | Catatan |
 |-----|--------|---------|
-| `templates/laravel/` | Aktif | Berakar pada LingSID; konstitusi + modul 01–11 dan 13–21 + invariant proyek di `12-project-specific/lingusid.md` + bank snippet kanonik; memuat protokol MASTER_BUILD_SPECIFICATION. Self-instruction arsitek (`AGENTS.md` bagian 5) mengadopsi aturan kualitas universal dari set ini. |
-| `templates/vanilla-php/` | Aktif | Berakar pada LingSID (kelas 1): konstitusi + modul 01–11 dan 13–21 + keputusan kanonik di `12-project-specific/template-baseline.md` + bank snippet kanonik; masuk pada rilis v0.2.5. |
+| `packs/laravel/` | Aktif | Berakar pada LingSID; konstitusi + modul 01–11 dan 13–21 + invariant proyek di `12-project-specific/lingusid.md` + bank snippet kanonik; memuat protokol MASTER_BUILD_SPECIFICATION. Self-instruction arsitek (`AGENTS.md` bagian 5) mengadopsi aturan kualitas universal dari set ini. |
+| `packs/vanilla-php/` | Aktif | Berakar pada LingSID (kelas 1): konstitusi + modul 01–11 dan 13–21 + keputusan kanonik di `12-project-specific/pack-baseline.md` + bank snippet kanonik; masuk pada rilis v0.2.5. |

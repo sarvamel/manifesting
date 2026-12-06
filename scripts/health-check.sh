@@ -5,16 +5,16 @@
 # Verifies the manifesting authoring repository stays consistent:
 #   1. Every path token used in backticks across .md files resolves to an
 #      existing file (no broken cross-references / "phantom" modules).
-#   2. Every instruction file under every templates/<Framework>/ directory is
+#   2. Every instruction file under every packs/<Framework>/ directory is
 #      git-tracked (a tracked file is not affected by .gitignore ignores and
 #      reaches PRs).
 #   3. No generated OpenCode adoption artifacts are present in the repo root.
-#   4. Template structure completeness (constitution, README, module set
+#   4. Pack structure completeness (constitution, README, module set
 #      01-11 and 13-21, and 12-project-specific/canonical-snippets.md).
 #   5. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
 #      pola marketing/AI-slop (buzzword, klaim tanpa bukti, frase generik).
 #
-# Frameworks are auto-discovered: any non-hidden directory under templates/
+# Frameworks are auto-discovered: any non-hidden directory under packs/
 # that contains an ai-instructions.md marker file.
 #
 # Usage: scripts/health-check.sh [--quiet]
@@ -51,34 +51,34 @@ SKIP_OR_EXTERNAL='^(app/|resources/|routes/|database/|config/|tests/|vendor/|pub
 
 cd "$ROOT" || exit 1
 
-# Discover framework directories (any non-hidden dir under templates/ with an ai-instructions.md).
-mapfile -t framework_dirs < <(
+# Discover pack directories (any non-hidden dir under packs/ with an ai-instructions.md).
+mapfile -t pack_dirs < <(
   while IFS= read -r d; do
     d="${d#./}"
     [[ -d "$d" && -f "$d/ai-instructions.md" ]] && printf '%s\n' "$d"
-  done < <(find templates -mindepth 1 -maxdepth 1 -type d -not -name '.*' 2>/dev/null)
+  done < <(find packs -mindepth 1 -maxdepth 1 -type d -not -name '.*' 2>/dev/null)
 )
 
-if [[ ${#framework_dirs[@]} -eq 0 ]]; then
-  printf 'health-check: tidak ada framework dir yang ditemukan (butuh templates/<Framework>/ai-instructions.md).\n' >&2
+if [[ ${#pack_dirs[@]} -eq 0 ]]; then
+  printf 'health-check: tidak ada pack dir yang ditemukan (butuh packs/<Framework>/ai-instructions.md).\n' >&2
   exit 1
 fi
 
-say "== Framework terdeteksi: ${framework_dirs[*]} =="
+say "== Pack terdeteksi: ${pack_dirs[*]} =="
 say ""
 
-say "== Kelengkapan struktur template =="
+say "== Kelengkapan struktur pack =="
 
 EXPECTED_MODULES=(01 02 03 04 05 06 07 08 09 10 11 13 14 15 16 17 18 19 20 21)
 
-for f in "${framework_dirs[@]}"; do
+for f in "${pack_dirs[@]}"; do
   structure_ok=1
 
   for required in \
     "$f/ai-instructions.md" \
-    "$f/ai-instructions/README.md" \
-    "$f/ai-instructions/12-project-specific" \
-    "$f/ai-instructions/12-project-specific/canonical-snippets.md"; do
+    "$f/README.md" \
+    "$f/12-project-specific" \
+    "$f/12-project-specific/canonical-snippets.md"; do
     if [[ ! -e "$required" ]]; then
       fail "struktur $f: wajib ada $required"
       structure_ok=0
@@ -86,7 +86,7 @@ for f in "${framework_dirs[@]}"; do
   done
 
   for n in "${EXPECTED_MODULES[@]}"; do
-    mapfile -t matches < <(find "$f/ai-instructions" -maxdepth 1 -type f -name "$n-*.md" 2>/dev/null)
+    mapfile -t matches < <(find "$f" -maxdepth 1 -type f -name "$n-*.md" 2>/dev/null)
     if [[ ${#matches[@]} -eq 0 ]]; then
       fail "struktur $f: modul $n-*.md tidak ditemukan"
       structure_ok=0
@@ -103,7 +103,7 @@ for f in "${framework_dirs[@]}"; do
       fail "struktur $f: modul bernomor tidak dikenal: $base"
       structure_ok=0
     fi
-  done < <(find "$f/ai-instructions" -maxdepth 1 -type f -name '[0-9][0-9]-*.md' 2>/dev/null)
+  done < <(find "$f" -maxdepth 1 -type f -name '[0-9][0-9]-*.md' 2>/dev/null)
 
   if [[ $structure_ok -eq 1 ]]; then
     ok "$f: konstitusi + README + 20 modul + bank snippet"
@@ -120,7 +120,7 @@ mapfile -t md_files < <(find . -maxdepth 1 -name '*.md')
 for m in .opencode/agents/*.md .opencode/skills/team-authoring/SKILL.md; do
   [[ -f "$m" ]] && md_files+=("$m")
 done
-for f in "${framework_dirs[@]}"; do
+for f in "${pack_dirs[@]}"; do
   while IFS= read -r m; do
     md_files+=("$m")
   done < <(find "$f" -name '*.md' -not -path '*/opencode/*')
@@ -149,19 +149,16 @@ for token in "${refs[@]}"; do
 
   # The constitution is referenced as a bare filename; resolve to any framework.
   if [[ "$token" == 'ai-instructions.md' ]]; then
-    for f in "${framework_dirs[@]}"; do
+    for f in "${pack_dirs[@]}"; do
       if [[ -n "$resolved" ]]; then break; fi
       [[ -f "$f/ai-instructions.md" ]] && resolved="$f/ai-instructions.md"
     done
   fi
 
-  # Framework-relative candidates: F/$token, F/ai-instructions/$token.
-  for f in "${framework_dirs[@]}"; do
+  # Pack-relative candidate: F/$token.
+  for f in "${pack_dirs[@]}"; do
     if [[ -n "$resolved" ]]; then break; fi
     [[ -f "$f/$token" ]] && resolved="$f/$token"
-    if [[ -z "$resolved" && -f "$f/ai-instructions/$token" ]]; then
-      resolved="$f/ai-instructions/$token"
-    fi
   done
 
   # Repo-root fallback (scripts, docs, etc.).
@@ -169,9 +166,9 @@ for token in "${refs[@]}"; do
     resolved="$token"
   fi
 
-  # Basename fallback: bare filename that lives somewhere in any framework dir.
+  # Basename fallback: bare filename that lives somewhere in any pack dir.
   if [[ -z "$resolved" ]]; then
-    basename_match="$(find "${framework_dirs[@]}" -type f -name "$token" 2>/dev/null | head -1)"
+    basename_match="$(find "${pack_dirs[@]}" -type f -name "$token" 2>/dev/null | head -1)"
     if [[ -n "$basename_match" ]]; then
       resolved="$basename_match"
     fi
@@ -187,7 +184,7 @@ done
 say ""
 say "== File instruksi ter-track (bukan phantom) =="
 
-for f in "${framework_dirs[@]}"; do
+for f in "${pack_dirs[@]}"; do
   while IFS= read -r file; do
     if git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
       ok "tracked $file"

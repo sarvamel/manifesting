@@ -1,6 +1,6 @@
 # manifesting: Proyek Meta Authoring
 
-> Repositori ini bukan sekadar kumpulan template instruksi.
+> Repositori ini bukan sekadar kumpulan pack instruksi.
 > Ini adalah **proyek meta**: sistem yang **memproduksi** dan **menguji** set
 > instruksi opencode untuk proyek konsumen.
 >
@@ -10,8 +10,8 @@
 
 ```
 LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
-├── templates/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
-└── templates/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+├── packs/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+└── packs/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
 
 LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 ├── AGENTS.md        self-instruction arsitek (peran, larangan, aturan git)
@@ -22,9 +22,9 @@ LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 
 - **Lapisan 1 + 2** membentuk bengkel authoring: instruksi dibuat, diuji, lalu
   disalin ke proyek konsumen.
-- **Kapabilitas sistem, bukan template**: tim authoring multi-agent dan filter anti-AI-slop
+- **Kapabilitas sistem, bukan pack**: tim authoring multi-agent dan filter anti-AI-slop
   hidup di lapisan 2 (protokol internal + gate), tidak terdistribusi sebagai set instruksi.
-- **Konsumen tetap memiliki kendali**: setiap proyek konsumen menyalin template yang
+- **Konsumen tetap memiliki kendali**: setiap proyek konsumen menyalin pack yang
   dibutuhkannya lalu menyesuaikannya sendiri.
 
 ## Prinsip Self-Hosting
@@ -32,7 +32,7 @@ LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 Aturan yang repo ini tulis untuk agent opencode **berlaku untuk kerja repo ini
 sendiri**: evidence-anchored authoring, quality gates sebelum "selesai", edge
 probes, change impact analysis, debugging disipliner, agent discipline, dan
-reproduce-everywhere (diadopsi dari `templates/laravel/ai-instructions/` ke `AGENTS.md` §5).
+reproduce-everywhere (diadopsi dari `packs/laravel/` ke `AGENTS.md` §5).
 
 Artinya: **mesin ini memproduksi instruksi menggunakan standar yang sama dengan
 instruksi yang diproduksinya.** Tidak ada dua standar, untuk konsumen dan untuk
@@ -46,11 +46,11 @@ DIPRODUKSI → DIUJI → DIADOPSI → DISESUAIKAN
                 + CI              ke proyek         (di proyek)
 ```
 
-1. **Diproduksi**: set instruksi dibuat/diperbarui di `templates/<Framework>/` (L1) memakai
+1. **Diproduksi**: set instruksi dibuat/diperbarui di `packs/<Framework>/` (L1) memakai
    playbook `ARCHITECT-GUIDE.md` (L2).
 2. **Diuji**: setiap perubahan harus lolos `scripts/health-check.sh`, markdownlint,
    shellcheck, dan bash -n (L2; CI di `.github/workflows/`).
-3. **Diadopsi**: proyek konsumen menyalin isi `templates/<Framework>/` ke strukturnya
+3. **Diadopsi**: proyek konsumen menyalin isi `packs/<Framework>/` ke strukturnya
    sendiri (`ai-instructions.md` → `AGENTS.md` dan seterusnya); repo ini tidak menulis
    ke proyek konsumen.
 4. **Disesuaikan**: setiap proyek hidup di lingkungannya sendiri dan menyesuaikan
@@ -60,11 +60,11 @@ DIPRODUKSI → DIUJI → DIADOPSI → DISESUAIKAN
 
 - **Arah pengembangan utama repo ini = meta**: memperbaiki pabrik (L2) sama
   pentingnya dengan memperbaiki set instruksi (L1).
-- **Setiap proyek konsumen adalah entitas yang berbeda**: template yang sama
+- **Setiap proyek konsumen adalah entitas yang berbeda**: pack yang sama
   disalin, lalu proyek menyesuaikannya sendiri.
 - **Batasan tetap berlaku**: repo ini BUKAN proyek konsumen; artefak adopsi
   tidak pernah di-commit ke sini; `main` dilindungi (lewat PR). Repo ini tidak
-  membawa engine CLI: adopsi template dilakukan manual oleh konsumen.
+  membawa engine CLI: adopsi pack dilakukan manual oleh konsumen.
 - **Kejujuran skala**: lapisan meta adalah investasi. Nilainya terukur dari
   seberapa presisi instruksi yang diproduksi dan seberapa mulus proyek konsumen
   mengadaptasinya.

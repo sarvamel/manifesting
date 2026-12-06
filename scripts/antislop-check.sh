@@ -12,7 +12,7 @@
 # Konten vendor dan deskripsi filter DIKECUALIKAN, karena mereka adalah sumber/
 # pembahasan pola, bukan output authoring:
 #   - `.opencode/`            : skill anti-slop untuk agent repo ini (self-use)
-#   - `<Framework>/opencode/` : skill anti-slop dalam template (vendor)
+#   - `<Framework>/opencode/` : skill anti-slop dalam pack (vendor)
 #
 # Usage: scripts/antislop-check.sh [--quiet]
 # Exit code 0 = bersih; non-zero = pola AI-slop ditemukan.

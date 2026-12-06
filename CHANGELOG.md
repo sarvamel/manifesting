@@ -127,8 +127,8 @@ Rilis pertama yang di-tag (tag git `v0.2.5`).
 
 ### Added
 
-- Template set **`templates/vanilla-php/`** (PR #53): konstitusi `ai-instructions.md` +
-  modul 01–11 dan 13–21 + `12-project-specific/` (`template-baseline.md` & `canonical-snippets.md`) +
+- Pack set **`packs/vanilla-php/`** (PR #53): konstitusi `ai-instructions.md` +
+  modul 01–11 dan 13–21 + `12-project-specific/` (`pack-baseline.md` & `canonical-snippets.md`) +
   README + detektor `ainstruct-detect.txt` — untuk proyek PHP vanilla dengan DI Laravel
   (Illuminate Container), pola Action + RuledActionContract.
 
