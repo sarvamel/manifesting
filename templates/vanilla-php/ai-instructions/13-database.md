@@ -1,6 +1,6 @@
 # DATABASE: Schema, Queries, Transactions (Conditional)
 
-This module applies **only when the project uses a database**. The template does not lock the DB
+This module applies **only when the project uses a database**. The project does not lock the DB
 layer (raw PDO, a query builder, an ORM, or a document store are all project decisions). The
 chosen data-access tool, connection details, and schema are recorded in
 `MASTER_BUILD_SPECIFICATION.md`, never invent them. The rules below are the universal invariants
@@ -24,7 +24,7 @@ that hold regardless of the chosen tool.
 
 ## Schema Conventions (when the project manages a schema)
 
-The template does not mandate a migration tool (raw SQL scripts, a migration library, or a
+The project does not mandate a migration tool (raw SQL scripts, a migration library, or a
 bootstrap schema file are all valid: the choice is recorded in `MASTER_BUILD_SPECIFICATION.md`).
 Whatever the tool, these conventions apply:
 

@@ -18,7 +18,7 @@ When conflicts arise between instructions, resolve by this priority (highest fir
 8. **AI default behavior**: last resort
 
 **Build specification:** `MASTER_BUILD_SPECIFICATION.md` at the project root is the authoritative
-project definition (LEVEL 2, project-specific mandatory). It overrides all template, global,
+project definition (LEVEL 2, project-specific mandatory). It overrides all project, global,
 and best-practice rules below it, and can itself only be overridden by an explicit user
 instruction (LEVEL 1). If the file does not exist, create it via detailed operator Q&A before
 any code (see root `ai-instructions.md`, section 12).
@@ -48,20 +48,17 @@ Apply to all projects using this instruction system. Examples:
 - Use conventional commit messages
 - All code is class-based (OOP); constructor injection via container
 
-### TEMPLATE Rules
+### PROJECT Rules
 
-Apply to every project that uses the **vanilla-php** template. These are **canonical template
-decisions**: deliberate architectural choices, NOT evidence from any specific repository. They
-stand until a project overrides them explicitly in `MASTER_BUILD_SPECIFICATION.md` or via a
-project-specific module. Examples:
+Apply to the **vanilla-php** project. These are **project-level decisions**: deliberate architectural choices for the project. They stand until the project overrides them explicitly in `MASTER_BUILD_SPECIFICATION.md` or via a project-specific module. Examples:
 
 - Stack: PHP ^8.2 + Composer + PSR-4, no framework
 - Whitelist: `illuminate/container` (MUST); `illuminate/support` (MAY)
 - Layer architecture: Entry → Action → Repository → (Entity/Model); Service layer when warranted
 - No direct data access outside Repository
 
-A TEMPLATE rule is a **declared decision, not a repo fact**. When a project's existing code
-contradicts a template rule, the project's actual code (item 2) wins and the deviation is
+A PROJECT rule is a **declared decision, not a repo fact**. When a project's existing code
+contradicts a project rule, the project's actual code (item 2) wins and the deviation is
 recorded in the decision log (`17-agent-discipline.md`).
 
 ### PROJECT-SPECIFIC Rules
@@ -176,14 +173,14 @@ New rules discovered during a task do NOT retroactively invalidate work already 
 
 ---
 
-## Evidence Honesty for Template Rules
+## Evidence Honesty for Project-Specific Rules
 
-Because the vanilla-php template is a **template-level decision set** (not a snapshot of an
-existing repository), TEMPLATE-scope rules and the canonical snippets in
-`12-project-specific/canonical-snippets.md` are **declared canonical forms**. They are the
+Because the vanilla-php set is a **project-level decision set** (not a snapshot of an
+existing repository), PROJECT scope rules and the canonical snippets in
+`12-project-specific/canonical-snippets.md` are **declared project forms**. They are the
 reference shape to copy until the project's own code establishes a different precedent.
 
 When a project's repository already contains a real implementation of a pattern, the repository
-becomes the highest evidence source (item 2). Do not claim a template snippet is "verbatim from
-the repo": it is the declared template form. The distinction matters for honest verification
+becomes the highest evidence source (item 2). Do not claim a project snippet is "verbatim from
+the repo": it is the declared project form. The distinction matters for honest verification
 (`17-agent-discipline.md`).

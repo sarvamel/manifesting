@@ -27,11 +27,12 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
 - `README.md`, `AGENTS.md`, `ARCHITECT-GUIDE.md`, dan `VISION.md` ditulis ulang ke
   model dua lapisan tanpa engine CLI: adopsi manual oleh proyek konsumen, quality gates
   tinggal health-check, markdownlint, shellcheck, dan `bash -n`.
-- Audit anti-slop pada seluruh teks repo: em dash pada prosa, heading, dan komentar
-  penanda diganti koma, titik dua, titik, atau tanda kurung; beberapa kalimat yang
-  menjadi comma splice diperbaiki. Isi kode snippet verbatim tidak diubah kecuali
-  komentar penanda `// BAD`. Pembuka `17-agent-discipline.md` dirapikan dari
-  negative parallelism dan buzzword.
+- Audit anti-slop pada dokumen authoring aktif (root, `.opencode/`, dan template):
+  em dash pada prosa, heading, dan komentar penanda diganti koma, titik dua, titik,
+  atau tanda kurung; beberapa kalimat yang menjadi comma splice diperbaiki. Isi
+  kode snippet verbatim tidak diubah kecuali komentar penanda `// BAD`.
+  Pembuka `17-agent-discipline.md` dirapikan dari negative parallelism dan
+  buzzword.
 - Repo ditargetkan khusus opencode: dokumen authoring dan template menyebut opencode,
   bukan AI coding agent generik. Dukungan varian tool lain dihapus dari README,
   `AGENTS.md`, `ARCHITECT-GUIDE.md`, `VISION.md`, `.gitignore`, health-check, dan
@@ -41,6 +42,9 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
   path adopsi, logo, self-instruction agent, dan referensi template diselaraskan.
   `README.md` ditata ulang menjadi bagian isi repository, cara kerja, adopsi,
   komponen sistem, pembuatan set instruksi, klausa wajib, aturan repo, dan status.
+- Rename agen default menjadi `manifesting`: `default_agent` di
+  `.opencode/opencode.json`, heading di `.opencode/agents/manifesting.md`, dan
+  komentar di `.gitignore` diselaraskan ke nama baru.
 
 ## [0.4.0] - 2026-09-22
 
@@ -124,7 +128,7 @@ Rilis pertama yang di-tag (tag git `v0.2.5`).
 ### Added
 
 - Template set **`templates/vanilla-php/`** (PR #53): konstitusi `ai-instructions.md` +
-  modul 01–21 + `12-project-specific/` (`template-baseline.md` & `canonical-snippets.md`) +
+  modul 01–11 dan 13–21 + `12-project-specific/` (`template-baseline.md` & `canonical-snippets.md`) +
   README + detektor `ainstruct-detect.txt` — untuk proyek PHP vanilla dengan DI Laravel
   (Illuminate Container), pola Action + RuledActionContract.
 
@@ -136,3 +140,4 @@ Rilis pertama yang di-tag (tag git `v0.2.5`).
 
 [0.2.5]: https://github.com/wahfix/manifesting/releases/tag/v0.2.5
 [0.3.0]: https://github.com/wahfix/manifesting/releases/tag/v0.3.0
+[0.4.0]: https://github.com/wahfix/manifesting/releases/tag/v0.4.0

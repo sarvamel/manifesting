@@ -1,14 +1,14 @@
-# CANONICAL SNIPPETS: Declared Template Forms (reference to copy)
+# CANONICAL SNIPPETS: Declared Project Forms (reference to copy)
 
-This module is the **authoritative snippet bank** for the vanilla-php template. Every snippet is
-a **declared canonical form** of this template (TEMPLATE scope, `01-governance.md`), carrying a
+This module is the **authoritative snippet bank** for the vanilla-php project. Every snippet is
+a **declared project form** of this project (PROJECT scope, `01-governance.md`), carrying a
 `template canonical:` anchor. These are the reference shapes to copy **until the project's own
 code establishes a different precedent**: the project's real code then becomes the highest
 evidence source.
 
 > [!IMPORTANT]
 > Honesty marker: unlike a repo-snapshot bank, these snippets are NOT "copied unchanged from a
-> live codebase". They are the template's declared forms. Do not claim repo-verbatim status for
+> live codebase". They are the project's declared forms. Do not claim repo-verbatim status for
 > them (`17-agent-discipline.md` honesty). Every snippet in this bank is a declared form.
 
 ---
@@ -29,7 +29,7 @@ evidence source.
    in the project (`src/Abstractions/…`), do not invent signatures.
 6. **Evidence-anchored code (hallucination guard).** Before writing any code, enumerate the
    classes/methods/arguments you plan to use and verify **each one** against the project's real
-   code (or the bank, for template forms), open the file and read the real signature (return
+   code (or the bank, for project forms), open the file and read the real signature (return
    type, parameter list, defaults). A symbol you merely *believe* exists is not evidence. If
    verification fails, do not invent: find a real analogue in the bank or the repo, or stop and
    ask the operator. Memory is a guess; the code is the source of truth.

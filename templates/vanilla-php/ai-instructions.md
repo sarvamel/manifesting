@@ -57,8 +57,8 @@ Jangan hanya membaca README. Jangan menyimpulkan dari nama file. Baca seluruh mo
 | `ai-instructions/19-data-reliability.md` | Data migration safety, transaksi/locking/concurrency, queue/job reliability, media/upload lifecycle | UNIVERSAL + PROJECT |
 | `ai-instructions/20-frontend-and-contracts.md` | Frontend↔backend contract discipline, i18n, a11y & form UX, error contract | CONDITIONAL |
 | `ai-instructions/21-state-delivery-environment.md` | State machine, reproduce-everywhere, end-to-end demo verification, dependency hygiene & audit | UNIVERSAL + PROJECT |
-| `ai-instructions/12-project-specific/template-baseline.md` | Keputusan kanonik template vanilla-php (Level stack, whitelist, arsitektur) | TEMPLATE |
-| `ai-instructions/12-project-specific/canonical-snippets.md` | Bank snippet kanonik (gaya & signature yang WAJIB ditiru; dua bentuk: penuh & minimum) | TEMPLATE + PROJECT |
+| `ai-instructions/12-project-specific/template-baseline.md` | Keputusan kanonik proyek (Level stack, whitelist, arsitektur) | PROJECT |
+| `ai-instructions/12-project-specific/canonical-snippets.md` | Bank snippet kanonik (gaya & signature yang WAJIB ditiru; dua bentuk: penuh & minimum) | PROJECT |
 | `ai-instructions/12-project-specific/{project}.md` | Invarian proyek konsumen (diisi per proyek) | PROJECT-SPECIFIC |
 | `ai-instructions/README.md` | Laporan analisis & deliverable | DOKUMENTASI |
 
@@ -114,7 +114,7 @@ Instruksi eksplisit user mengalahkan semua aturan di bawah LEVEL 1. Document dev
 |-------|-------|
 | GLOBAL | Berlaku di semua proyek dan semua tugas |
 | UNIVERSAL | Berlaku untuk semua proyek yang memakai sistem ini |
-| TEMPLATE | Keputusan kanonik dari template vanilla-php (Level stack, whitelist, arsitektur dasar) |
+| PROJECT-SPECIFIC | Keputusan kanonik proyek (Level stack, whitelist, arsitektur dasar) |
 | PROJECT-SPECIFIC | Berlaku hanya bila repository cocok dengan kondisi proyek |
 | MODULE | Berlaku hanya pada bagian tertentu dari codebase |
 | LANGUAGE | Berlaku hanya pada bahasa tertentu |
@@ -179,7 +179,7 @@ Saat bekerja di proyek baru, agent WAJIB:
 5. Deteksi teknologi proyek (PHP version, PSR-4 namespace, ada/tidak DB, ada/tidak frontend, tooling yang dipilih).
 6. Deteksi konvensi project-specific di repository (pola direktori, pola penamaan, pola action/service/repository).
 7. Terapkan global rules.
-8. Terapkan aturan template/language yang berlaku (vanilla-php, PHP).
+8. Terapkan aturan proyek/language yang berlaku (vanilla-php, PHP).
 9. Terapkan aturan repository-specific (termasuk `12-project-specific/` jika cocok).
 10. Resolve conflict sesuai hierarki pada bagian 4.
 11. Bekerja mengikuti workflow bagian 8.
@@ -248,7 +248,7 @@ Sebelum menyelesaikan tugas:
 
 1. **Baca sebelum kode.** `MASTER_BUILD_SPECIFICATION.md` WAJIB dibaca sebelum menulis kode apapun: bersama konstitusi, governance, workflow, dan module proyek (protokol CRITICAL di atas).
 2. **Jika tidak tersedia, BERHENTI dan BUAT.** Jangan menebak. Tanya operator/programmer yang menugaskan secara **mendetil** (fitur, entitas, database design, konvensi, dependensi), lalu buat `MASTER_BUILD_SPECIFICATION.md` yang **lengkap, detil, dan presisi**. Konfirmasi ke operator sebelum file dianggap valid.
-3. **Spesifikasi > aturan umum.** Isi file ini berlaku sebagai definisi proyek (LEVEL 2, project-specific mandatory) dan mengalahkan aturan template/global/best-practice. Hanya instruksi eksplisit user (LEVEL 1) yang bisa mengalahkannya.
+3. **Spesifikasi > aturan umum.** Isi file ini berlaku sebagai definisi proyek (LEVEL 2, project-specific mandatory) dan mengalahkan aturan proyek/global/best-practice. Hanya instruksi eksplisit user (LEVEL 1) yang bisa mengalahkannya.
 4. **Sinkronkan.** Bila fitur berubah signifikan dan operator memintanya, perbarui file ini. Jangan menghapus/mengganti definisi tanpa konfirmasi.
 5. **Referensi lintas.** Ai-instructions ini tidak menggantikan, dan tidak boleh bertentangan dengan, isi `MASTER_BUILD_SPECIFICATION.md`; perbedaan diselesaikan via hierarki prioritas pada bagian 4.
 

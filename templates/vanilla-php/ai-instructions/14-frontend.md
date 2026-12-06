@@ -1,6 +1,6 @@
 # FRONTEND: Conditional (applies only when the project has a frontend)
 
-This module applies **only when the project has a frontend layer**. The template does not lock
+This module applies **only when the project has a frontend layer**. The project does not lock
 the frontend stack (server-rendered templates, a vanilla JS SPA, or a framework are all project
 decisions). The chosen stack is recorded in `MASTER_BUILD_SPECIFICATION.md`, never invent it.
 

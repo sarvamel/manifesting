@@ -113,7 +113,7 @@ systems. Single-concern use-case logic stays in Actions (the default).
 
 ## Contracts (part of the architecture DNA)
 
-Architectural contracts are first-class citizens of this template. They define the shape of the
+Architectural contracts are first-class citizens of this project. They define the shape of the
 layers and exist **even when there is a single implementation**. That is the point: they are the
 architecture's vocabulary, not a speculative abstraction.
 
@@ -267,7 +267,7 @@ still a class; a handler that reads no input still has a `handler()`. Only the s
 
 ## Architectural Decisions
 
-Key binding decisions for the vanilla-php template (TEMPLATE scope, recorded in
+Key binding decisions for the vanilla-php project (PROJECT scope, recorded in
 `12-project-specific/template-baseline.md`):
 
 1. **Class-Based Architecture (OOP hard rule)**: all code is wrapped in classes; no procedural
@@ -293,7 +293,7 @@ Key binding decisions for the vanilla-php template (TEMPLATE scope, recorded in
 
 **`12-project-specific/canonical-snippets.md` is the authoritative snippet bank** (Action base,
 ruled/plain actions, repositories, services, contracts, entities, bootstrap wiring, tests). Its
-snippets are the **declared canonical forms** of this template: copy them verbatim for new code
+snippets are the **declared project forms** of this project: copy them verbatim for new code
 until the project's own code establishes a different precedent. Every snippet in the bank is a
 declared form; no external codebase is cited as a second canonical.
 

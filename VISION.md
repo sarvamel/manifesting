@@ -10,8 +10,8 @@
 
 ```
 LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
-├── templates/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–21)
-└── templates/vanilla-php/  set PHP vanilla (konstitusi + modul 01–21)
+├── templates/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+└── templates/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
 
 LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 ├── AGENTS.md        self-instruction arsitek (peran, larangan, aturan git)
@@ -68,3 +68,20 @@ DIPRODUKSI → DIUJI → DIADOPSI → DISESUAIKAN
 - **Kejujuran skala**: lapisan meta adalah investasi. Nilainya terukur dari
   seberapa presisi instruksi yang diproduksi dan seberapa mulus proyek konsumen
   mengadaptasinya.
+
+## Keputusan Operasional (Anchor)
+
+Keputusan operator (2026-12-06, dicatat pada percakapan authoring ini):
+
+- Repository ini **tetap** dipertahankan sebagai **pabrik authoring instruksi**
+  (dua lapisan: L1 artefak, L2 pabrik), bukan diubah menjadi proyek konsumen.
+- Pabrik ini **dirawat dan dikembangkan dengan menggunakan dirinya sendiri**
+  (self-hosting: aturan L2 berlaku pada kerja authoring repo ini) dan dengan
+  **skill hasil produksinya**.
+- Repo ini **memproduksi skill/instruksi untuk agent AI** (target: opencode) yang
+  kemudian disalin/dipakai oleh proyek konsumen; kualitas output dibuktikan oleh
+  quality gates repo ini (`scripts/health-check.sh`, markdownlint, shellcheck, `bash -n`),
+  bukan oleh klaim.
+
+Keputusan ini mempertegas, bukan mengganti, prinsip yang sudah ada di dokumen ini
+dan di `AGENTS.md`.

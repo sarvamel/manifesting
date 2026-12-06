@@ -404,7 +404,7 @@ kebenaran tunggal bagi agent masa depan pada repository tersebut.
 
 ### B. Folder `ai-instructions/` berisi modul bernomor
 
-Salin kerangka modul 01–11 + skill kualitas 13–21 + README dari `templates/laravel/ai-instructions/`
+Salin kerangka modul 01–11 + modul topikal 13–21 + README dari `templates/laravel/ai-instructions/`
 sebagai struktur awal, lalu **tulis ulang isi setiap modul** berdasarkan bukti repository target:
 
 | File | Isi |
@@ -548,8 +548,8 @@ validitasnya**, dan **bar kelengkapannya** (bagian 6D):
 
 | Kelas | Output | Anchor bukti | Diproduksi | Horizon | Preseden |
 |---|---|---|---|---|---|
-| 1 | Project instruction set | Implementasi nyata (path file repo) | Mode repo (repository proyek sudah jadi) | Permanen (berevolusi dengan proyek) | `templates/laravel/` |
-| 2 | Framework template set | Dokumentasi resmi: `URL + versi + tanggal akses`; declared forms | Mode docs (reuse, tanpa repo jadi) | "Sampai proyek membuktikan"; override via spec; kode menang | `templates/vanilla-php/` |
+| 1 | Project instruction set | Implementasi nyata (path file repo) | Mode repo (repository proyek sudah jadi) | Permanen (berevolusi dengan proyek) | `templates/laravel/`, `templates/vanilla-php/` |
+| 2 | Framework template set | Dokumentasi resmi: `URL + versi + tanggal akses`; declared forms | Mode docs (reuse, tanpa repo jadi) | "Sampai proyek membuktikan"; override via spec; kode menang | — |
 | 3 | Greenfield project set | `MASTER_BUILD_SPECIFICATION.md` + docs pengisi konvensi | Mode docs + `--spec` (proyek tanpa kode) | **Re-grounding WAJIB saat kode lahir** |: (baru) |
 
 Pemetaan mode → kelas (dieksekusi sebagai sesi authoring, bukan engine PHP):

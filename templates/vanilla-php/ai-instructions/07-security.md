@@ -9,7 +9,7 @@ recorded in `MASTER_BUILD_SPECIFICATION.md`, never invent them.
 
 ## Authentication (project-defined, no framework auth)
 
-The template does not bundle an auth framework. The project's auth approach is decided and
+The project does not bundle an auth framework. The project's auth approach is decided and
 recorded in `MASTER_BUILD_SPECIFICATION.md`. Universal rules apply regardless of the chosen
 approach:
 
@@ -52,7 +52,7 @@ public function rules(array $payload): array
 }
 ```
 
-The validation engine is project-defined (the templated RuledAction in
+The validation engine is project-defined (the project RuledAction in
 `12-project-specific/canonical-snippets.md` ships a minimal validator; a library such as
 `respect/validation` or `illuminate/validation` MAY be adopted: record the decision in
 `MASTER_BUILD_SPECIFICATION.md`).

@@ -1,7 +1,7 @@
 # CODING STANDARDS: Style, Formatting, Conventions
 
 This file defines coding style, formatting rules, and code conventions. Some rules are universal;
-others are template or project-specific.
+others are project-specific.
 
 ---
 
@@ -14,7 +14,7 @@ others are template or project-specific.
 - **Indentation:** 4 spaces (no tabs)
 - **Line endings:** LF
 - **Final newline:** Yes
-- **Strict types:** NOT used (no `declare(strict_types=1)`, template convention; consistent with
+- **Strict types:** NOT used (no `declare(strict_types=1)`, project convention; consistent with
   the architecture DNA; the project may override in `MASTER_BUILD_SPECIFICATION.md`)
 - **PHP version:** ^8.2
 

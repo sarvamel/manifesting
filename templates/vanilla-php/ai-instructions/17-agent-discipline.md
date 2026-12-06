@@ -46,9 +46,9 @@ decisions + assumptions + what was NOT verified, surfaced to the operator in the
 - Assumptions made because the spec was silent (e.g. "assumed `created_at` column per project
   convention").
 - Anything **not verified**: honest negatives (see #3).
-- Deviations from template rules justified by existing project code (the repository wins,
+- Deviations from project rules justified by existing project code (the repository wins,
   `01-governance.md`).
-- Template-level declarations used in place of repo evidence (the canonical snippets are declared
+- Project-level declarations used in place of repo evidence (the canonical snippets are declared
   forms, not repo facts: `01-governance.md` Evidence Honesty).
 
 ---
@@ -85,7 +85,7 @@ local parity (`10-quality-gates.md`):
 
 ## Additional Discipline for Vanilla PHP Work
 
-- **No framework crutches:** this template has no framework-provided auth, ORM, CLI, or
+- **No framework crutches:** this project has no framework-provided auth, ORM, CLI, or
   validation shortcuts: a missing capability is a real decision point, not something to
   paper over with a half-baked copy. Record the gap in the decision log and propose the minimal
   path (library adoption is a project decision, `MASTER_BUILD_SPECIFICATION.md`).

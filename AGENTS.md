@@ -39,8 +39,8 @@ manifesting/
 ├── .opencode/           ← Self-hosting: skill anti-slop + team-authoring + agent
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 └── templates/           ← Set instruksi per framework (satu folder per framework/teknologi)
-    ├── laravel/         ← Template set exemplar (konstitusi + modul 01–21)
-    └── vanilla-php/     ← Template set PHP vanilla (konstitusi + modul 01–21)
+    ├── laravel/         ← Template set exemplar (konstitusi + modul 01–11 dan 13–21)
+    └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID; konstitusi + modul 01–11 dan 13–21)
 ```
 
 Template set instruksi hidup di `templates/<Framework>/ai-instructions*`. Konsumen menyalin

@@ -23,7 +23,7 @@ terhadap playbook, **bukan** kebenaran detail teknis (itu urusan role lain).
   (LEVEL 0-6), rule scope, semantic strength (MUST/SHOULD/PREFER/MAY), resolusi
   konflik, workflow wajib, onboarding, quality gates, final verification,
   referensi cepat.
-- **Modul 01-11 + skill kualitas 13-21** terisi actionable & grounded, bukan
+- **Modul 01–11 dan 13–21** terisi actionable & grounded, bukan
   stensilan; `12-project-specific/` ada bila proyek punya invariant unik; bank
   snippet kanonik ada.
 - **Klausa wajib (playbook bagian 6)**: Klausa 1 (tanpa referensi repo contoh),

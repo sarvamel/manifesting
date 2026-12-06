@@ -1,40 +1,40 @@
-# TEMPLATE BASELINE: Canonical Decisions for vanilla-php
+# PROJECT BASELINE: Canonical Decisions for vanilla-php
 
-This module records the **declared canonical decisions** of the vanilla-php template. These are
-TEMPLATE-scope rules (`01-governance.md`): deliberate architectural choices for every project
-using this template: **NOT evidence from any specific repository**. They stand until a project
+This module records the **declared project decisions** of the vanilla-php project. These are
+PROJECT scope rules (`01-governance.md`): deliberate architectural choices for the
+project using this set: **NOT evidence from any specific repository**. They stand until a project
 overrides them explicitly in `MASTER_BUILD_SPECIFICATION.md` or via a project-specific module,
 and they apply to every consumer project that installs this template.
 
 > [!IMPORTANT]
 > Honesty marker: nothing in this module is claimed to be "verbatim from a live codebase". The
-> canonical snippets in `canonical-snippets.md` are the **template's declared forms**: the
+> canonical snippets in `canonical-snippets.md` are the **project's declared forms**: the
 > reference shape to copy until the project's own code establishes a different precedent
-> (`01-governance.md` Evidence Honesty for Template Rules).
+> (`01-governance.md` Evidence Honesty for Project-Specific Rules).
 
 ---
 
-## Stack (binding at template level)
+## Stack (binding at project level)
 
 | Concern | Decision | Scope |
 |---------|----------|-------|
-| Language | PHP `^8.2` | TEMPLATE (project may tighten) |
-| Package manager | Composer | TEMPLATE |
-| Autoloading | PSR-4 (`src/` root, project-defined namespace) | TEMPLATE |
-| Framework | **None**: vanilla PHP, no full framework | TEMPLATE |
-| DI container | `illuminate/container`: **MUST** | TEMPLATE |
-| Support library | `illuminate/support` (`Str`, `Collection`), **MAY** | TEMPLATE |
-| Strict types | NOT used, no `declare(strict_types=1)` (consistent with the architecture DNA) | TEMPLATE |
+| Language | PHP `^8.2` | PROJECT (project may tighten) |
+| Package manager | Composer | PROJECT |
+| Autoloading | PSR-4 (`src/` root, project-defined namespace) | PROJECT |
+| Framework | **None**: vanilla PHP, no full framework | PROJECT |
+| DI container | `illuminate/container`: **MUST** | PROJECT |
+| Support library | `illuminate/support` (`Str`, `Collection`), **MAY** | PROJECT |
+| Strict types | NOT used, no `declare(strict_types=1)` (consistent with the architecture DNA) | PROJECT |
 | DB layer | **Not locked**: PDO, query builder, ORM, or document store per project | PROJECT decision |
 | Routing | **Not locked**: per project (front controller, router library, or none) | PROJECT decision |
 | Frontend | **Not locked**: per project; conditional modules 14/20 apply only when present | PROJECT decision |
-| Testing | PHPUnit (standalone) | TEMPLATE |
-| Static analysis | PHPStan (level per `phpstan.neon`, default 5) | TEMPLATE |
+| Testing | PHPUnit (standalone) | PROJECT |
+| Static analysis | PHPStan (level per `phpstan.neon`, default 5) | PROJECT |
 | Formatting | Pint (PSR-12-based) or php-cs-fixer: project picks | PROJECT decision |
 
 ---
 
-## Architecture Invariants (INVARIANT at template level)
+## Architecture Invariants (INVARIANT at project level)
 
 1. **All code is class-based (OOP hard rule).** Every use case is a class (`Action`); there is no
    procedural code outside a class. Even a single-method use case is a class.
@@ -75,8 +75,8 @@ The ladder decides **method weight**, never class existence.
 
 | Package | Status | Purpose |
 |---------|--------|---------|
-| `illuminate/container` | **MUST** (template) | PSR-11-style DI container; auto-resolution is the default |
-| `illuminate/support` | **MAY** (template) | `Str` string helpers, `Collection`: convenience only; not required |
+| `illuminate/container` | **MUST** (project) | PSR-11-style DI container; auto-resolution is the default |
+| `illuminate/support` | **MAY** (project) | `Str` string helpers, `Collection`: convenience only; not required |
 | Anything else | **PROJECT decision** | Adopted only when the spec whitelists it and an audit justifies it (`21-state-delivery-environment.md`) |
 
 Rule: never add a dependency outside the whitelist without a recorded project decision in
@@ -86,9 +86,9 @@ Rule: never add a dependency outside the whitelist without a recorded project de
 
 ## Project Override Mechanics
 
-- A project overrides a TEMPLATE decision by recording it in `MASTER_BUILD_SPECIFICATION.md`
+- A project overrides a project-specific decision by recording it in `MASTER_BUILD_SPECIFICATION.md`
   (e.g. "adopt `respect/validation`", "use strict types", "PDO MySQL with a migration library").
-- The override wins at LEVEL 2 (project-specific mandatory) over the LEVEL 5 template
+- The override wins at LEVEL 2 (project-specific mandatory) over the LEVEL 5 project
   convention (`ai-instructions.md` Priority System).
-- When a project's existing code contradicts a template rule, the code wins; record the deviation
+- When a project's existing code contradicts a project-specific rule, the code wins; record the deviation
   in the decision log (`17-agent-discipline.md`).

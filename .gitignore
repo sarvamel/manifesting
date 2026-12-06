@@ -3,7 +3,7 @@
 /ai-instructions/
 opencode.json
 .opencode/
-# Config authoring milik repo ini (default agent plenger + tim authoring): WAJIB ter-track.
+# Config authoring milik repo ini (default agent manifesting + tim authoring): WAJIB ter-track.
 !.opencode/
 !.opencode/opencode.json
 !.opencode/agents/

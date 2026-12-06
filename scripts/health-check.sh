@@ -198,6 +198,25 @@ for f in "${framework_dirs[@]}"; do
 done
 
 say ""
+say "== Konsistensi konfigurasi opencode =="
+
+# default_agent di .opencode/opencode.json harus menunjuk file agent yang ada
+# di .opencode/agents/ (stem dari path). Tanpa ini, rename file agent bisa
+# lari tanpa terdeteksi.
+if [[ -f .opencode/opencode.json ]]; then
+  default_agent="$(sed -n 's/.*"default_agent"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' .opencode/opencode.json | head -n 1)"
+  if [[ -z "$default_agent" ]]; then
+    fail "default_agent tidak ditemukan di .opencode/opencode.json"
+  elif [[ -f ".opencode/agents/${default_agent}.md" ]]; then
+    ok "default_agent -> ${default_agent}"
+  else
+    fail "default_agent '${default_agent}' tidak punya file .opencode/agents/${default_agent}.md"
+  fi
+else
+  fail ".opencode/opencode.json tidak ditemukan"
+fi
+
+say ""
 say "== Artefak adopsi tidak boleh ada di root =="
 
 # Artefak adopsi opencode dilarang di root authoring, KECUALI bila memang

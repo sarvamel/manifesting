@@ -39,15 +39,15 @@ manifesting/
     ├── laravel/         ← Set exemplar, berakar pada LingSID
     │   ├── ai-instructions.md            ← Konstitusi (entry point)
     │   └── ai-instructions/
-    │       ├── 01-…-21-*.md              ← Modul universal (01–11 + skill 13–21)
+    │       ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
     │       ├── 12-project-specific/      ← Invarian per proyek dan bank snippet
     │       │   ├── lingusid.md
     │       │   └── canonical-snippets.md
     │       └── README.md
-    └── vanilla-php/     ← Set PHP vanilla
+    └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID)
         ├── ai-instructions.md            ← Konstitusi (entry point)
         └── ai-instructions/
-            ├── 01-…-21-*.md              ← Modul universal (01–11 + skill 13–21)
+            ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
             ├── 12-project-specific/      ← Keputusan kanonik template dan bank snippet
             │   ├── template-baseline.md
             │   └── canonical-snippets.md
@@ -64,10 +64,12 @@ dibutuhkannya; repo ini tidak menulis ke proyek konsumen. Jangan menaruh artefak
    - `templates/laravel/` berakar pada proyek **LingSID** (Laravel 12 + Inertia/Vue 3 +
      TypeScript). Aturan arsitektur, coding standards, naming, testing, security, git, tools,
      dan quality gates diambil dari kode nyata proyek.
-   - `templates/vanilla-php/` adalah set PHP vanilla: konstitusi, modul 01–21, keputusan
+   - `templates/vanilla-php/` adalah set kelas 1 berakar pada LingSID: konstitusi, modul 01–11 dan 13–21, keputusan
      kanonik template, dan bank snippet.
-   - `canonical-snippets.md` menyimpan potongan kode verbatim dengan anchor `path:line`.
-     Snippet ini menjadi acuan format yang harus ditiru identik oleh agent berikutnya,
+   - Set berakar pada kode nyata (`templates/laravel/`) menyimpan potongan kode
+     verbatim dengan anchor `path:line`; set `templates/vanilla-php/` menyimpan
+     bentuk kanonik ter-deklarasikan (bukan verbatim), dengan anchor `template canonical:`.
+     Kedua bentuk menjadi acuan format yang harus ditiru identik oleh agent berikutnya,
      termasuk penanda pola rusak (`// BAD`) yang dilarang ditiru.
 2. **Adopsi.** Salin konstitusi dan modul yang dibutuhkan ke proyek konsumen:
 
@@ -94,7 +96,7 @@ Repo ini memakai dua komponen internal yang tidak termasuk set template di `temp
 - **Filter anti-AI-slop**: skill self-hosting `.opencode/skills/antislop*` dan gate
   `scripts/antislop-check.sh` (bagian dari health-check). Upstream MIT
   [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop), di-vendor pada
-  commit `3f6f333` (termerge di `0f08e63`).
+  commit `396f232` (termerge di `0f08e63`).
 
 Konsumen yang membutuhkan filter anti-slop menyalin `.opencode/skills/antislop*` ke
 proyeknya. Panduan pemakaian ada di modul `10-quality-gates.md` pada set yang diadopsi.
@@ -108,8 +110,7 @@ Ikuti `ARCHITECT-GUIDE.md` secara penuh. Ringkasnya:
 3. Analisis coding style, peletakan file, model fitur, testing, dan error handling.
 4. Pelajari `templates/laravel/` sebagai **reference bar**: target kualitas minimum
    (bagian 6D playbook).
-5. Buat folder `templates/<Framework>/` dengan konstitusi, modul 01–11, skill kualitas
-   13–21, dan `12-project-specific/`.
+5. Buat folder `templates/<Framework>/` dengan konstitusi, modul 01–11 dan 13–21, dan `12-project-specific/`.
 6. Tulis dengan evidence anchor dan snippet kanonik verbatim.
 7. Verifikasi diri (bagian 9 playbook).
 8. Jalankan quality gates: `bash scripts/health-check.sh`, markdownlint, shellcheck, `bash -n`.
@@ -137,5 +138,5 @@ Inggris; artefak adopsi tidak boleh berada di root repo ini.
 
 | Set | Status | Catatan |
 |-----|--------|---------|
-| `templates/laravel/` | Aktif | Berakar pada LingSID; konstitusi + modul 01–21 + invariant proyek di `12-project-specific/lingusid.md` + bank snippet kanonik; memuat protokol MASTER_BUILD_SPECIFICATION. Self-instruction arsitek (`AGENTS.md` bagian 5) mengadopsi aturan kualitas universal dari set ini. |
-| `templates/vanilla-php/` | Aktif | Set PHP vanilla: konstitusi + modul 01–21 + keputusan kanonik di `12-project-specific/template-baseline.md` + bank snippet kanonik; masuk pada rilis v0.2.5. |
+| `templates/laravel/` | Aktif | Berakar pada LingSID; konstitusi + modul 01–11 dan 13–21 + invariant proyek di `12-project-specific/lingusid.md` + bank snippet kanonik; memuat protokol MASTER_BUILD_SPECIFICATION. Self-instruction arsitek (`AGENTS.md` bagian 5) mengadopsi aturan kualitas universal dari set ini. |
+| `templates/vanilla-php/` | Aktif | Berakar pada LingSID (kelas 1): konstitusi + modul 01–11 dan 13–21 + keputusan kanonik di `12-project-specific/template-baseline.md` + bank snippet kanonik; masuk pada rilis v0.2.5. |

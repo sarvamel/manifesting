@@ -56,7 +56,7 @@ real flow works.
 Every dependency is a responsibility.
 
 - **Whitelist discipline**: dependencies are adopted only per
-  `MASTER_BUILD_SPECIFICATION.md` (template whitelist: `illuminate/container` MUST,
+  `MASTER_BUILD_SPECIFICATION.md` (project whitelist: `illuminate/container` MUST,
   `illuminate/support` MAY; anything else is a recorded project decision).
 - **Audit before adding**: `composer audit` for known vulnerabilities; check the existing
   codebase for a suitable implementation before adopting a package

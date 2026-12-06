@@ -52,7 +52,7 @@ explicitly overrides them for a specific task.
   fix the code (rename/extract/simplify), do not comment it.
 - ❌ Adding comments that re-state what the code does (chit-chat, e.g. `// increment total`).
 - ❌ Using `declare(strict_types=1)` unless the project explicitly adopts it in
-  `MASTER_BUILD_SPECIFICATION.md` (template convention is no strict types).
+  `MASTER_BUILD_SPECIFICATION.md` (project convention is no strict types).
 - ❌ Using tabs for indentation (use 4 spaces).
 - ❌ Using generic/technical names for domain concepts (`TypeService`, `DataHandler`, `Manager`;
   `Helper.php`, `Utils.php`).

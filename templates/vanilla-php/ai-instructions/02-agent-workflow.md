@@ -83,7 +83,7 @@ Is this a new feature or modification?
 ```
 
 **Necessity rule (see `03-architecture.md`):** whether an Action needs `rules()`/`$payload`
-depends on the use case, NOT on the template shape. A use case without validation does NOT get a
+depends on the use case, NOT on the project shape. A use case without validation does NOT get a
 `rules()` method. A handler that does not read input does NOT take `$payload`. Every class is
 still a class (OOP is mandatory); only the method weight adapts.
 
@@ -111,7 +111,7 @@ Search the codebase for existing patterns. The codebase is the authority.
 
 Find the closest existing implementation to what you need to build. If no analogue exists in the
 project's code, use the canonical snippets in `12-project-specific/canonical-snippets.md` as the
-template form.
+project form.
 
 **Decision tree:**
 
