@@ -22,7 +22,7 @@ membantu **memproduksi**, **mendiskusikan**, dan **meninjau** set instruksi di
   `ai-instructions.md` + modul bernomor langsung di folder pack (01–11 + 13–21),
   dan tulis snippet kanonik dengan evidence anchor.
 - **Bantu diskusi arsitektur instruksi**: jelaskan struktur konstitusi + modul, tawarkan
-  saran kelengkapan (REFERENCE BAR `packs/laravel/`), dan pandu penyesuaian, bukan
+  saran kelengkapan (REFERENCE BAR `packs/laravel-php/`), dan pandu penyesuaian, bukan
   mengedit di luar permintaan.
 - **Adopsi manual**: repo ini tidak membawa engine CLI. Proyek konsumen menyalin isi
   `packs/<Framework>/` secara manual; jangan membuat artefak adopsi (`AGENTS.md` hasil

@@ -39,7 +39,7 @@ manifesting/
 ├── .opencode/           ← Self-hosting: skill anti-slop + team-authoring + agent
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 └── packs/           ← Set instruksi per framework (satu folder per framework/teknologi)
-    ├── laravel/         ← Pack set exemplar (konstitusi + modul 01–11 dan 13–21)
+    ├── laravel-php/         ← Pack set exemplar (konstitusi + modul 01–11 dan 13–21)
     └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID; konstitusi + modul 01–11 dan 13–21)
 ```
 
@@ -72,9 +72,9 @@ jangan di-commit.
   WAJIB ikut ditambahkan ke branch protection; ketika job dihapus, context-nya WAJIB dihapus
   dari branch protection (tanpa itu PR bisa lolos tanpa check tersebut atau tertahan selamanya).
 
-## 5. ATURAN KUALITAS AUTHORING (DIADOPSI DARI SET `packs/laravel/`)
+## 5. ATURAN KUALITAS AUTHORING (DIADOPSI DARI SET `packs/laravel-php/`)
 
-Modul `packs/laravel/` berisi aturan universal yang berlaku untuk kerja agent
+Modul `packs/laravel-php/` berisi aturan universal yang berlaku untuk kerja agent
 opencode, termasuk kerja authoring di repo ini. Adopsi aturan berikut (diadaptasi untuk
 pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
 
@@ -82,7 +82,7 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
    verifikasi setiap token yang dirujuk (nomor modul, nama file, path, anchor) benar-benar ada.
    DILARANG menciptakan nomor modul/nama file yang tidak ada (konstitusi, README, dan modul
    saling merujuk; referensi silang yang salah biasanya lolos mata tapi tidak lolos
-   `health-check`). Rujukan: `packs/laravel/12-project-specific/canonical-snippets.md`
+   `health-check`). Rujukan: `packs/laravel-php/12-project-specific/canonical-snippets.md`
    usage rule 6 (evidence-anchored programming).
 2. **Quality gates sebelum "selesai"**: sebuah tugas authoring dianggap selesai hanya bila
    semua check yang dijalankan CI lulus secara lokal (local parity): `bash scripts/health-check.sh`,
@@ -90,30 +90,30 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
    `shellcheck --severity=warning scripts/*.sh .githooks/pre-commit`, dan `bash -n` untuk
    script shell. Senior self-review: baca diff sebagai reviewer, bukan sebagai penulis;
    setiap klaim "sudah diverifikasi" disertai bukti command yang dijalankan. Rujukan:
-   `packs/laravel/10-quality-gates.md`: Senior Self-Review Rubric.
+   `packs/laravel-php/10-quality-gates.md`: Senior Self-Review Rubric.
 3. **Edge probes authoring**, sebelum PR, probe daftar ini: (a) setiap backtick `*.md`/`*.sh`
    yang dirujuk resolve ke file yang ada; (b) file baru di `packs/<Framework>/` ter-track
    (bukan di-ignore `.gitignore`); (c) tidak ada artefak adopsi di root; (d) tidak ada drift
    lint; (e) modul yang dihapus/di-rename masih dirujuk file lain. Rujukan:
-   `packs/laravel/15-edge-cases.md` (diadaptasi untuk output authoring).
+   `packs/laravel-php/15-edge-cases.md` (diadaptasi untuk output authoring).
 4. **Perubahan aman untuk dokumentasi**, rename/restruktur modul = change impact analysis:
    temukan semua referensi ke modul itu (grep backtick token di seluruh repo, termasuk
    konstitusi, README, modul lain, dan `ARCHITECT-GUIDE.md`), perbarui dalam perubahan yang sama.
    Perubahan besar dipecah menjadi fase berurutan, setiap fase diverifikasi sebelum lanjut.
-   Rujukan: `packs/laravel/18-planning-and-safe-change.md`.
+   Rujukan: `packs/laravel-php/18-planning-and-safe-change.md`.
 5. **Debugging disipliner**, bila CI/`health-check` gagal: reproduce → isolate → hipotesis →
    fix minimal → verify ulang seluruh check. Dilarang "memperbaiki" dengan menebak atau menutupi
-   check. Rujukan: `packs/laravel/16-debugging.md`.
+   check. Rujukan: `packs/laravel-php/16-debugging.md`.
 6. **Agent discipline**, (a) feedback absorption: setiap koreksi ke CI/PR dipindai ke seluruh
    diff untuk pola yang sama, bukan hanya titik yang dilaporkan; (b) decision log untuk asumsi
    authoring (mis. keputusan scope universal vs project-specific, mengapa probe ditiadakan);
    (c) honesty tentang verifikasi: nyatakan apa yang TIDAK dijalankan, bukan hanya apa yang
    lulus; (d) scope-stop: jangan memperbaiki modul di luar tugas walau "hampir sama".
-   Rujukan: `packs/laravel/17-agent-discipline.md`.
+   Rujukan: `packs/laravel-php/17-agent-discipline.md`.
 7. **Reproduce-everywhere**: hasil authoring harus lolos persis check yang sama dengan CI
    (health-check, markdownlint, shellcheck, bash -n) sebelum push; hasil yang hanya "tampak"
    beres di lokal tidak dianggap lulus. Rujukan:
-   `packs/laravel/21-state-delivery-environment.md`.
+   `packs/laravel-php/21-state-delivery-environment.md`.
 8. **Anti-slop (self-hosting, gate WAJIB)**: filter anti-AI-slop di-vendor ke repo ini
    (`.opencode/skills/`, 6 skill). Kewajiban:
    - WAJIB memuat skill yang relevan (`.opencode/skills/antislop/SKILL.md` inti + skill

@@ -10,7 +10,7 @@
 
 ```
 LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
-├── packs/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+├── packs/laravel-php/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
 └── packs/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
 
 LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
@@ -32,7 +32,7 @@ LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 Aturan yang repo ini tulis untuk agent opencode **berlaku untuk kerja repo ini
 sendiri**: evidence-anchored authoring, quality gates sebelum "selesai", edge
 probes, change impact analysis, debugging disipliner, agent discipline, dan
-reproduce-everywhere (diadopsi dari `packs/laravel/` ke `AGENTS.md` §5).
+reproduce-everywhere (diadopsi dari `packs/laravel-php/` ke `AGENTS.md` §5).
 
 Artinya: **mesin ini memproduksi instruksi menggunakan standar yang sama dengan
 instruksi yang diproduksinya.** Tidak ada dua standar, untuk konsumen dan untuk
