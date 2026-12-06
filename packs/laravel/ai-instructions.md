@@ -8,9 +8,9 @@ File ini adalah **konstitusi** dari sistem instruksi untuk opencode di proyek in
 > Anda DILARANG melakukan perubahan kode, migrasi, service, controller, atau UI SEBELUM membaca:
 >
 > 1. **File ini**, konstitusi: prioritas, scope, workflow, quality gates.
-> 2. **`ai-instructions/01-governance.md`**: hierarchy, conflict resolution, rule scope.
-> 3. **`ai-instructions/02-agent-workflow.md`**: workflow wajib 10 langkah.
-> 4. **Modul proyek yang berlaku di `ai-instructions/12-project-specific/`**.
+> 2. **`01-governance.md`**: hierarchy, conflict resolution, rule scope.
+> 3. **`02-agent-workflow.md`**: workflow wajib 10 langkah.
+> 4. **Modul proyek yang berlaku di `12-project-specific/`**.
 > 5. **`MASTER_BUILD_SPECIFICATION.md` di root proyek**: spesifikasi build proyek yang detil, presisi, dan lengkap (nama, fitur, database design, konvensi, dependensi, alur bisnis). Jika file ini **tidak ada**, Anda WAJIB BERHENTI, bertanya secara mendetil kepada operator/programmer yang menugaskan, lalu **membuat file ini secara lengkap dan presisi** sebelum menulis kode apapun (lihat bagian 12).
 >
 > PELANGGARAN = KEGAGALAN TOTAL. TIDAK ADA PENGECUALIAN.
@@ -22,8 +22,8 @@ File ini adalah **konstitusi** dari sistem instruksi untuk opencode di proyek in
 Setiap agent WAJIB membaca file dalam urutan berikut:
 
 1. **Konstitusi ini**: memahami hierarki, prioritas, scope, workflow, dan gates.
-2. **`ai-instructions/01-governance.md`**: aturan meta dan resolusi konflik.
-3. **`ai-instructions/02-agent-workflow.md`**: urutan kerja wajib.
+2. **`01-governance.md`**: aturan meta dan resolusi konflik.
+3. **`02-agent-workflow.md`**: urutan kerja wajib.
 4. **Modul topikal yang relevan** (`03`–`11`, `13`–`21`) sesuai teknologi dan tugas.
 5. **Modul project-specific** (`12-project-specific/`) yang cocok dengan repository saat ini.
 6. **`MASTER_BUILD_SPECIFICATION.md`** di root proyek: spesifikasi build proyek (bagian 12). Jika tidak ada, buat terlebih dahulu via diskusi mendetil dengan operator.
@@ -37,29 +37,29 @@ Jangan hanya membaca README. Jangan menyimpulkan dari nama file. Baca seluruh mo
 | File | Topik | Scope |
 |------|-------|-------|
 | `ai-instructions.md` | **File ini: konstitusi / entry point** | GLOBAL |
-| `ai-instructions/01-governance.md` | Priority, conflict resolution, rule scope | GLOBAL |
-| `ai-instructions/02-agent-workflow.md` | Workflow wajib, decision trees, checklist fitur | GLOBAL |
-| `ai-instructions/03-architecture.md` | Layer architecture, dependency, patterns, decisions | UNIVERSAL + PROJECT |
-| `ai-instructions/04-coding-standards.md` | PHP/TypeScript/Vue style, formatting | UNIVERSAL + PROJECT |
-| `ai-instructions/05-naming.md` | Naming convention semua artifact | UNIVERSAL + PROJECT |
-| `ai-instructions/06-testing.md` | Testing strategy, pola, konvensi | UNIVERSAL + PROJECT |
-| `ai-instructions/07-security.md` | Auth, authorization, validation, secrets | UNIVERSAL + PROJECT |
-| `ai-instructions/08-git.md` | Branching, commits, version control | UNIVERSAL + PROJECT |
-| `ai-instructions/09-tools.md` | Linter, formatter, runtime, static analysis | UNIVERSAL + PROJECT |
-| `ai-instructions/10-quality-gates.md` | Quality gates, senior self-review rubric, verifikasi akhir, gate anti-AI-slop untuk output UI/copy/prosa | GLOBAL |
-| `ai-instructions/11-forbidden-behavior.md` | Larangan eksplisit (single source of truth untuk prohibitions; termasuk output AI-slop) | GLOBAL |
-| `ai-instructions/13-database.md` | Database rules: migration, relationships, factory, seeder, query, transaction, performance lens | UNIVERSAL + PROJECT |
-| `ai-instructions/14-frontend.md` | Frontend rules: Vue 3, TypeScript, Inertia, Tailwind, form handling | UNIVERSAL + PROJECT |
-| `ai-instructions/15-edge-cases.md` | Edge-case & boundary probes wajib sebelum "done" | GLOBAL |
-| `ai-instructions/16-debugging.md` | Systematic debugging loop (reproduce → isolate → hypothesize → fix → verify) | GLOBAL |
-| `ai-instructions/17-agent-discipline.md` | Feedback absorption, decision log & assumption surfacing, honesty tentang verifikasi, scope-stop & eskalasi | GLOBAL |
-| `ai-instructions/18-planning-and-safe-change.md` | Phase decomposition & incremental verification, change impact analysis, safe refactoring, test-to-break | GLOBAL |
-| `ai-instructions/19-data-reliability.md` | Data migration safety, transactions/locking/concurrency, queue/job reliability, media/upload lifecycle | UNIVERSAL + PROJECT |
-| `ai-instructions/20-frontend-and-contracts.md` | Frontend↔backend contract discipline, i18n, a11y & form UX, error contract | UNIVERSAL + PROJECT |
-| `ai-instructions/21-state-delivery-environment.md` | State machine, reproduce-everywhere, end-to-end demo verification, dependency hygiene & audit | UNIVERSAL + PROJECT |
-| `ai-instructions/12-project-specific/lingusid.md` | Aturan invarian LingSID | PROJECT-SPECIFIC |
-| `ai-instructions/12-project-specific/canonical-snippets.md` | Bank snippet kanonik verbatim LingSID (signature, abstraksi, gaya) | PROJECT-SPECIFIC |
-| `ai-instructions/README.md` | Laporan analisis & deliverable | DOKUMENTASI |
+| `01-governance.md` | Priority, conflict resolution, rule scope | GLOBAL |
+| `02-agent-workflow.md` | Workflow wajib, decision trees, checklist fitur | GLOBAL |
+| `03-architecture.md` | Layer architecture, dependency, patterns, decisions | UNIVERSAL + PROJECT |
+| `04-coding-standards.md` | PHP/TypeScript/Vue style, formatting | UNIVERSAL + PROJECT |
+| `05-naming.md` | Naming convention semua artifact | UNIVERSAL + PROJECT |
+| `06-testing.md` | Testing strategy, pola, konvensi | UNIVERSAL + PROJECT |
+| `07-security.md` | Auth, authorization, validation, secrets | UNIVERSAL + PROJECT |
+| `08-git.md` | Branching, commits, version control | UNIVERSAL + PROJECT |
+| `09-tools.md` | Linter, formatter, runtime, static analysis | UNIVERSAL + PROJECT |
+| `10-quality-gates.md` | Quality gates, senior self-review rubric, verifikasi akhir, gate anti-AI-slop untuk output UI/copy/prosa | GLOBAL |
+| `11-forbidden-behavior.md` | Larangan eksplisit (single source of truth untuk prohibitions; termasuk output AI-slop) | GLOBAL |
+| `13-database.md` | Database rules: migration, relationships, factory, seeder, query, transaction, performance lens | UNIVERSAL + PROJECT |
+| `14-frontend.md` | Frontend rules: Vue 3, TypeScript, Inertia, Tailwind, form handling | UNIVERSAL + PROJECT |
+| `15-edge-cases.md` | Edge-case & boundary probes wajib sebelum "done" | GLOBAL |
+| `16-debugging.md` | Systematic debugging loop (reproduce → isolate → hypothesize → fix → verify) | GLOBAL |
+| `17-agent-discipline.md` | Feedback absorption, decision log & assumption surfacing, honesty tentang verifikasi, scope-stop & eskalasi | GLOBAL |
+| `18-planning-and-safe-change.md` | Phase decomposition & incremental verification, change impact analysis, safe refactoring, test-to-break | GLOBAL |
+| `19-data-reliability.md` | Data migration safety, transactions/locking/concurrency, queue/job reliability, media/upload lifecycle | UNIVERSAL + PROJECT |
+| `20-frontend-and-contracts.md` | Frontend↔backend contract discipline, i18n, a11y & form UX, error contract | UNIVERSAL + PROJECT |
+| `21-state-delivery-environment.md` | State machine, reproduce-everywhere, end-to-end demo verification, dependency hygiene & audit | UNIVERSAL + PROJECT |
+| `12-project-specific/lingusid.md` | Aturan invarian LingSID | PROJECT-SPECIFIC |
+| `12-project-specific/canonical-snippets.md` | Bank snippet kanonik verbatim LingSID (signature, abstraksi, gaya) | PROJECT-SPECIFIC |
+| `README.md` | Laporan analisis & deliverable | DOKUMENTASI |
 
 > **Catatan:** `MASTER_BUILD_SPECIFICATION.md` bukan bagian dari set instruksi ini. File tersebut berada di **root repository proyek yang sedang dikerjakan** dan merupakan spesifikasi build proyek. Ia WAJIB dibaca sebelum kode (bagian 12).
 
@@ -78,10 +78,10 @@ Prinsip-prinsip berikut berlaku universal:
 7. **Preserve intent, minimalkan perubahan terkait.** Jangan perbaiki bug yang tidak berhubungan.
 8. **Audit & jejak.** Mutasi data yang penting tercatat. Jangan menghapus jejak history.
 9. **Keamanan dasar.** Tidak ada password plaintext, tidak ada rahasia di git, tidak ada `dd()/dump()` pada kode tercommit.
-10. **Disiplin git.** Jangan commit, push, atau merge langsung di `develop`/`main`. `main` hanya menerima perubahan via release PR yang disetujui dan lolos CI (detail `ai-instructions/08-git.md`). Satu fitur satu branch (dari `develop`). Commit message mengikuti conventional commits.
+10. **Disiplin git.** Jangan commit, push, atau merge langsung di `develop`/`main`. `main` hanya menerima perubahan via release PR yang disetujui dan lolos CI (detail `08-git.md`). Satu fitur satu branch (dari `develop`). Commit message mengikuti conventional commits.
 11. **Quality gates.** Static analysis lalu test yang relevan sebelum pekerjaan dianggap selesai.
 12. **Build specification first.** Tidak pernah menulis kode sebelum `MASTER_BUILD_SPECIFICATION.md` dibaca; bila tidak ada, buat via diskusi mendetil dengan operator (bagian 12).
-13. **Self-explanatory code (MUST).** Setiap baris kode WAJIB terbaca seperti manusia menjelaskan apa yang dilakukannya: nama variabel/method yang bermakna, fungsi kecil satu tanggung jawab, alur linear, sehingga tidak perlu komentar penjelas. Kode yang butuh komentar agar dimengerti HARUS diperbaiki (rename/extract/simplify), bukan dikomentari. Komentar/docblock hanya diizinkan untuk invariant bisnis yang non-obvious, rationale keputusan (`why`), dan anotasi tipe PHPDoc untuk tooling. Komentar yang mengulang isi kode (chit-chat) DILARANG. Detail: `ai-instructions/04-coding-standards.md` → Code Documentation.
+13. **Self-explanatory code (MUST).** Setiap baris kode WAJIB terbaca seperti manusia menjelaskan apa yang dilakukannya: nama variabel/method yang bermakna, fungsi kecil satu tanggung jawab, alur linear, sehingga tidak perlu komentar penjelas. Kode yang butuh komentar agar dimengerti HARUS diperbaiki (rename/extract/simplify), bukan dikomentari. Komentar/docblock hanya diizinkan untuk invariant bisnis yang non-obvious, rationale keputusan (`why`), dan anotasi tipe PHPDoc untuk tooling. Komentar yang mengulang isi kode (chit-chat) DILARANG. Detail: `04-coding-standards.md` → Code Documentation.
 
 ---
 
@@ -115,7 +115,7 @@ Instruksi eksplisit user mengalahkan semua aturan di bawah LEVEL 1. Document dev
 | FRAMEWORK | Berlaku hanya pada framework tertentu |
 | TASK | Berlaku hanya pada tipe tugas tertentu |
 
-Jangan memaksakan aturan project-specific sebagai aturan global. Detail di `ai-instructions/01-governance.md`.
+Jangan memaksakan aturan project-specific sebagai aturan global. Detail di `01-governance.md`.
 
 ---
 
@@ -155,7 +155,7 @@ UNDERSTAND → INSPECT → FIND ANALOGUES → PLAN → IMPLEMENT
 → STYLE REVIEW → FINALIZE
 ```
 
-Detail, decision trees, dan checklist fitur: `ai-instructions/02-agent-workflow.md`.
+Detail, decision trees, dan checklist fitur: `02-agent-workflow.md`.
 
 ---
 
@@ -165,8 +165,8 @@ Saat bekerja di proyek baru, agent WAJIB:
 
 1. Bila proyek baru belum repository git, WAJIB menjalankan `git init` pada langkah
    pertama, sebelum pekerjaan, branching, atau commit dimulai (Klausa 4; detail
-   `ai-instructions/08-git.md`).
-2. Load konstitusi ini + `ai-instructions/01-governance.md` + `ai-instructions/02-agent-workflow.md`.
+   `08-git.md`).
+2. Load konstitusi ini + `01-governance.md` + `02-agent-workflow.md`.
 3. Baca `MASTER_BUILD_SPECIFICATION.md` di root proyek; jika tidak ada, buat melalui diskusi mendetil dengan operator (bagian 12).
 4. Inspect repository saat ini (`routes`, `app/`, `resources/js/pages/`, `composer.json`, `package.json`, `phpunit.xml`, `phpstan.neon`, `.editorconfig`).
 5. Deteksi teknologi proyek (Laravel/Blade vs Laravel/Inertia/Vue; SQLite/MySQL; bun/npm).
@@ -197,16 +197,16 @@ Pekerjaan dianggap selesai hanya jika:
 - [ ] Scope terbatas pada fitur yang diminta.
 - [ ] Menghormati semua naming convention.
 - [ ] Tidak ada `dd()`, `dump()`, `ray()` pada kode tercommit.
-- [ ] Senior self-review rubrik dijalankan (`ai-instructions/10-quality-gates.md`), setiap kondisi ditelusuri kedua cabang; diff dibaca sebagai reviewer, bukan sebagai penulis.
-- [ ] Edge-case probes diterapkan (`ai-instructions/15-edge-cases.md`) untuk setiap code path yang disentuh; yang tidak bisa diputuskan, diangkat ke operator.
-- [ ] Setiap kelas/method/signature yang dipakai terverifikasi ada di kode nyata (evidence-anchored, `ai-instructions/12-project-specific/canonical-snippets.md` rule 6).
-- [ ] Fitur multi-layer dipecah dalam fase berurutan dan tiap fase terverifikasi sebelum lanjut (`ai-instructions/18-planning-and-safe-change.md`).
-- [ ] Kontrak frontend↔backend sinkron dalam perubahan yang sama (`ai-instructions/20-frontend-and-contracts.md`).
-- [ ] Perubahan ter-reproduksi di lingkungan bersih (lockfile, migration fresh) dan, bila menyentuh alur user, diverifikasi end-to-end (`ai-instructions/21-state-delivery-environment.md`).
-- [ ] Keputusan & asumsi tercatat dalam decision log; hal yang TIDAK diverifikasi dinyatakan eksplisit (`ai-instructions/17-agent-discipline.md`).
-- [ ] Output UI/copy/prosa bebas pola AI-slop: filter anti-slop (`.opencode/skills/antislop/SKILL.md` + skill concern) dimuat SEBELUM menulis dan Delivery Gate-nya dijalankan; bila filter tidak terpasang, ambil sistem vendor dari repo manifesting (upstream miqdadbadjuber/anti-slop, MIT) atau terapkan aturan Empty AI Vocabulary secara manual dan nyatakan ketiadaan filter di decision log (detail `ai-instructions/10-quality-gates.md`).
+- [ ] Senior self-review rubrik dijalankan (`10-quality-gates.md`), setiap kondisi ditelusuri kedua cabang; diff dibaca sebagai reviewer, bukan sebagai penulis.
+- [ ] Edge-case probes diterapkan (`15-edge-cases.md`) untuk setiap code path yang disentuh; yang tidak bisa diputuskan, diangkat ke operator.
+- [ ] Setiap kelas/method/signature yang dipakai terverifikasi ada di kode nyata (evidence-anchored, `12-project-specific/canonical-snippets.md` rule 6).
+- [ ] Fitur multi-layer dipecah dalam fase berurutan dan tiap fase terverifikasi sebelum lanjut (`18-planning-and-safe-change.md`).
+- [ ] Kontrak frontend↔backend sinkron dalam perubahan yang sama (`20-frontend-and-contracts.md`).
+- [ ] Perubahan ter-reproduksi di lingkungan bersih (lockfile, migration fresh) dan, bila menyentuh alur user, diverifikasi end-to-end (`21-state-delivery-environment.md`).
+- [ ] Keputusan & asumsi tercatat dalam decision log; hal yang TIDAK diverifikasi dinyatakan eksplisit (`17-agent-discipline.md`).
+- [ ] Output UI/copy/prosa bebas pola AI-slop: filter anti-slop (`.opencode/skills/antislop/SKILL.md` + skill concern) dimuat SEBELUM menulis dan Delivery Gate-nya dijalankan; bila filter tidak terpasang, ambil sistem vendor dari repo manifesting (upstream miqdadbadjuber/anti-slop, MIT) atau terapkan aturan Empty AI Vocabulary secara manual dan nyatakan ketiadaan filter di decision log (detail `10-quality-gates.md`).
 
-Gates tambahan project-specific: lihat `ai-instructions/10-quality-gates.md` dan module proyek.
+Gates tambahan project-specific: lihat `10-quality-gates.md` dan module proyek.
 
 ---
 
@@ -250,34 +250,34 @@ Sebelum menyelesaikan tugas:
 
 ```
 ai-instructions.md                     → File ini: konstitusi
-ai-instructions/01-governance.md       → Prioritas & resolusi konflik
-ai-instructions/02-agent-workflow.md   → Workflow wajib
-ai-instructions/03-architecture.md     → Arsitektur & pola
-ai-instructions/04-coding-standards.md → Standar kode
-ai-instructions/05-naming.md           → Konvensi penamaan
-ai-instructions/06-testing.md          → Konvensi testing
-ai-instructions/07-security.md         → Keamanan
-ai-instructions/08-git.md              → Git / version control
-ai-instructions/09-tools.md            → Penggunaan tools
-ai-instructions/10-quality-gates.md    → Quality gates
-ai-instructions/11-forbidden-behavior.md → Larangan (single source of truth)
-ai-instructions/13-database.md         → Database: migration, factory, seeder, query, performance lens
-ai-instructions/14-frontend.md         → Frontend: Vue 3, TypeScript, Inertia, Tailwind
-ai-instructions/15-edge-cases.md       → Edge-case & boundary probes sebelum "done"
-ai-instructions/16-debugging.md        → Systematic debugging loop
-ai-instructions/17-agent-discipline.md → Feedback, decision log, honesty, scope-stop
-ai-instructions/18-planning-and-safe-change.md → Decomposition, impact analysis, safe refactor, test-to-break
-ai-instructions/19-data-reliability.md → Migration safety, transaction, queue, media lifecycle
-ai-instructions/20-frontend-and-contracts.md → FE↔BE contract, i18n, a11y, error contract
-ai-instructions/21-state-delivery-environment.md → State machine, reproduce, e2e demo, dependency
-ai-instructions/12-project-specific/   → Modul project-specific
-ai-instructions/12-project-specific/canonical-snippets.md → Snippet kanonik verbatim
+01-governance.md       → Prioritas & resolusi konflik
+02-agent-workflow.md   → Workflow wajib
+03-architecture.md     → Arsitektur & pola
+04-coding-standards.md → Standar kode
+05-naming.md           → Konvensi penamaan
+06-testing.md          → Konvensi testing
+07-security.md         → Keamanan
+08-git.md              → Git / version control
+09-tools.md            → Penggunaan tools
+10-quality-gates.md    → Quality gates
+11-forbidden-behavior.md → Larangan (single source of truth)
+13-database.md         → Database: migration, factory, seeder, query, performance lens
+14-frontend.md         → Frontend: Vue 3, TypeScript, Inertia, Tailwind
+15-edge-cases.md       → Edge-case & boundary probes sebelum "done"
+16-debugging.md        → Systematic debugging loop
+17-agent-discipline.md → Feedback, decision log, honesty, scope-stop
+18-planning-and-safe-change.md → Decomposition, impact analysis, safe refactor, test-to-break
+19-data-reliability.md → Migration safety, transaction, queue, media lifecycle
+20-frontend-and-contracts.md → FE↔BE contract, i18n, a11y, error contract
+21-state-delivery-environment.md → State machine, reproduce, e2e demo, dependency
+12-project-specific/   → Modul project-specific
+12-project-specific/canonical-snippets.md → Snippet kanonik verbatim
 MASTER_BUILD_SPECIFICATION.md          → Root proyek: spesifikasi build (WAJIB dibaca)
 ```
 
 ---
 
 > **PERINGATAN TERAKHIR**: Jika Anda agent opencode yang membaca file ini, Anda WAJIB membaca
-> modul di `ai-instructions/` DAN `MASTER_BUILD_SPECIFICATION.md` (root proyek, buat terlebih
+> modul di `` DAN `MASTER_BUILD_SPECIFICATION.md` (root proyek, buat terlebih
 > dahulu jika belum ada) SEBELUM menulis kode apapun. Tidak ada pengecualian.
 > Tidak ada jalan pintas. Kepatuhan penuh terhadap konstitusi ini adalah SYARAT ABSOLUT.

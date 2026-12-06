@@ -1,4 +1,4 @@
-# Artefak adopsi manual opencode dari templates/<Framework>/, hanya untuk proyek konsumen,
+# Artefak adopsi manual opencode dari packs/<Framework>/, hanya untuk proyek konsumen,
 # DILARANG di-commit ke repository authoring ini.
 /ai-instructions/
 opencode.json

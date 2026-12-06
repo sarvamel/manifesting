@@ -127,7 +127,7 @@ Have I finished a coding task?
 
 ## Project-Specific Quality Gates
 
-For the vanilla-php template, the following gates apply unless the project overrides them in
+For the vanilla-php pack, the following gates apply unless the project overrides them in
 `MASTER_BUILD_SPECIFICATION.md`:
 
 - [ ] `./vendor/bin/phpstan analyse` passes at the level configured in `phpstan.neon`.

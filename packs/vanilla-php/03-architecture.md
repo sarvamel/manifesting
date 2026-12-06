@@ -268,7 +268,7 @@ still a class; a handler that reads no input still has a `handler()`. Only the s
 ## Architectural Decisions
 
 Key binding decisions for the vanilla-php project (PROJECT scope, recorded in
-`12-project-specific/template-baseline.md`):
+`12-project-specific/pack-baseline.md`):
 
 1. **Class-Based Architecture (OOP hard rule)**: all code is wrapped in classes; no procedural
    code outside a class. Use cases are Actions; data access is Repositories; shared logic is

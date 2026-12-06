@@ -1,7 +1,7 @@
 # OPENCODE INSTRUCTIONS: Module Map & Analysis Report
 
 This directory is the module set of the vanilla-php instruction system. Read the constitution
-(`ai-instructions.md` at the template root) first, then the modules relevant to your task.
+(`ai-instructions.md` at the pack root) first, then the modules relevant to your task.
 
 ---
 
@@ -20,7 +20,7 @@ This directory is the module set of the vanilla-php instruction system. Read the
 | `09-tools.md` | Composer, Pint, PHPStan, PHPUnit usage | UNIVERSAL + PROJECT |
 | `10-quality-gates.md` | Gates, senior self-review, anti-AI-slop gate | GLOBAL |
 | `11-forbidden-behavior.md` | Single source of truth for prohibitions | GLOBAL |
-| `12-project-specific/template-baseline.md` | Canonical vanilla-php decisions (declared, honest) | PROJECT |
+| `12-project-specific/pack-baseline.md` | Canonical vanilla-php decisions (declared, honest) | PROJECT |
 | `12-project-specific/canonical-snippets.md` | Declared snippet bank (full + minimum forms) | PROJECT |
 | `12-project-specific/{project}.md` | Project invariants (added per consumer project) | PROJECT-SPECIFIC |
 | `13-database.md` | Data access invariants (conditional on DB) | UNIVERSAL + PROJECT |
@@ -39,7 +39,7 @@ This directory is the module set of the vanilla-php instruction system. Read the
 
 1. Read `ai-instructions.md` (constitution), mandatory.
 2. Read `01-governance.md` + `02-agent-workflow.md`: mandatory.
-3. Read `12-project-specific/template-baseline.md` + `12-project-specific/canonical-snippets.md`
+3. Read `12-project-specific/pack-baseline.md` + `12-project-specific/canonical-snippets.md`
    for the project's declared decisions and reference forms.
 4. Read the topic modules relevant to the task.
 5. Read `MASTER_BUILD_SPECIFICATION.md` at the project root, and create it (via detailed
@@ -52,7 +52,7 @@ This directory is the module set of the vanilla-php instruction system. Read the
 - **Scope labels** are used consistently per `01-governance.md`: GLOBAL, UNIVERSAL, PROJECT-SPECIFIC,
   PROJECT-SPECIFIC, CONDITIONAL, MODULE, LANGUAGE.
 - **Declared, not repurposed evidence.** The vanilla-php set is a project instruction set: its canonical
-  decisions (`template-baseline.md`) and snippets (`canonical-snippets.md`) are declared forms,
+  decisions (`pack-baseline.md`) and snippets (`canonical-snippets.md`) are declared forms,
   honestly marked, NOT verbatim repo extracts. The moment a consumer project has real code, that
   code becomes the highest evidence source (`01-governance.md`).
 - **Not locked by the project (project decisions):** DB layer, routing, frontend stack, validation
@@ -64,9 +64,9 @@ This directory is the module set of the vanilla-php instruction system. Read the
 
 ## Consumer Project Notes
 
-When this set is adopted into a consumer project (manual copy):
+When this set is adopted into a consumer project:
 
-- Copy the set to the consumer project root: `AGENTS.md` + `ai-instructions/`.
+- Pull this repo (or fetch latest), then copy the needed pack to the consumer project root: `AGENTS.md` + `ai-instructions/`.
 - Create `MASTER_BUILD_SPECIFICATION.md` at the consumer project root (or confirm the existing
   one), it is the project's authoritative definition and takes precedence over set rules.
 - Add a `12-project-specific/{project}.md` module for project invariants as the project matures.

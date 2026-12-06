@@ -4,7 +4,7 @@ This module records the **declared project decisions** of the vanilla-php projec
 PROJECT scope rules (`01-governance.md`): deliberate architectural choices for the
 project using this set: **NOT evidence from any specific repository**. They stand until a project
 overrides them explicitly in `MASTER_BUILD_SPECIFICATION.md` or via a project-specific module,
-and they apply to every consumer project that installs this template.
+and they apply to every consumer project that installs this pack.
 
 > [!IMPORTANT]
 > Honesty marker: nothing in this module is claimed to be "verbatim from a live codebase". The

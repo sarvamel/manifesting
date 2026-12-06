@@ -70,7 +70,7 @@ Is this a new feature or modification?
 ├── New feature
 │   ├── Does the project have an existing analogue for this feature type?
 │   │   ├── YES → Go to Step 3 (Find Analogues)
-│   │   └── NO → Identify required layers, check template conventions
+│   │   └── NO → Identify required layers, check pack conventions
 │   └── Does it need validation?
 │       ├── YES → Use RuledAction (implements RuledActionContract, define rules())
 │       └── NO → Use regular Action (NO rules() method, never add dead code)

@@ -153,7 +153,7 @@ Some rules are marked as INVARIANT or IMMUTABLE. These rules:
 - Are marked with `[INVARIANT]` in their definition.
 - Must be preserved across all projects where they apply.
 
-For the vanilla-php template, the following are INVARIANT until a project explicitly overrides
+For the vanilla-php pack, the following are INVARIANT until a project explicitly overrides
 them via `MASTER_BUILD_SPECIFICATION.md`:
 
 - All code is class-based; no procedural code outside a class.

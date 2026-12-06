@@ -14,7 +14,7 @@ decisions). The chosen stack is recorded in `MASTER_BUILD_SPECIFICATION.md`, nev
 ## Stack (Binding)
 
 The frontend stack is a **project decision**, recorded in `MASTER_BUILD_SPECIFICATION.md`:
-server-rendered templates (e.g. plain PHP templates), a JS SPA, or a hybrid. The template only
+server-rendered templates (e.g. plain PHP templates), a JS SPA, or a hybrid. This pack only
 binds the following invariants:
 
 - **Business logic lives in the backend** (Actions/Services). Templates/JS never implement domain
@@ -28,11 +28,11 @@ binds the following invariants:
 ## Directory Organization (illustrative, per project decision)
 
 When a frontend exists, follow the project's recorded layout (e.g. `public/` for served
-templates/assets, `resources/` for source assets). Examples:
+packs/assets, `resources/` for source assets). Examples:
 
 ```
 public/
-├── index.php            ← front controller (or template entry)
+├── index.php            ← front controller (or view entry)
 ├── assets/              ← compiled/served static assets
 └── uploads/             ← only non-sensitive public uploads (07-security.md)
 ```
