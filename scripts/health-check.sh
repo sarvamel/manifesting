@@ -11,7 +11,11 @@
 #   3. No generated OpenCode adoption artifacts are present in the repo root.
 #   4. Pack structure completeness (constitution, README, module set
 #      01-11 and 13-21, and 12-project-specific/canonical-snippets.md).
-#   5. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
+#   5. Mandatory constitution sections + mandatory clauses per pack
+#      (larangan kerja langsung di main, commit message ringkas/konvensional,
+#      git init wajib, protokol MASTER_BUILD_SPECIFICATION di lokasi kritis).
+#   6. Pack list sync: every detected pack is mentioned in README.md and AGENTS.md.
+#   7. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
 #      pola marketing/AI-slop (buzzword, klaim tanpa bukti, frase generik).
 #
 # Frameworks are auto-discovered: any non-hidden directory under packs/
@@ -107,6 +111,90 @@ for f in "${pack_dirs[@]}"; do
 
   if [[ $structure_ok -eq 1 ]]; then
     ok "$f: konstitusi + README + 20 modul + bank snippet"
+  fi
+done
+
+say ""
+say "== Kepatuhan section & klausa wajib (per pack) =="
+
+for f in "${pack_dirs[@]}"; do
+  pack_ok=1
+  constitution="$f/ai-instructions.md"
+  governance="$f/01-governance.md"
+  workflow="$f/02-agent-workflow.md"
+  gitmod="$f/08-git.md"
+  gates="$f/10-quality-gates.md"
+  forbidden="$f/11-forbidden-behavior.md"
+
+  # Section wajib konstitusi (struktur minimum, lihat ARCHITECT-GUIDE.md / klausa playbook).
+  for pat in     '\[!CRITICAL\]'     'FILE MAP'     'PRIORITY SYSTEM'     'LEVEL 0'     'LEVEL 1'     'SEMANTIC STRENGTH'     'WORKFLOW WAJIB'     'QUALITY GATES'     'FINAL VERIFICATION'     'REFERENSI CEPAT'     'MASTER_BUILD_SPECIFICATION'; do
+    if ! grep -qE "$pat" "$constitution" 2>/dev/null; then
+      fail "klausa/section $f: konstitusi tidak memuat pola wajib: $pat"
+      pack_ok=0
+    fi
+  done
+
+  # Klausa 2: larangan kerja/commit/push/merge langsung di main (konstitusi + modul git).
+  if ! grep -qiE 'commit, push, atau merge langsung di .*main|langsung di (branch )?.*main|DILARANG .*main' "$constitution" 2>/dev/null; then
+    fail "klausa 2 $f: konstitusi tidak menyatakan larangan kerja langsung di main"
+    pack_ok=0
+  fi
+  if ! grep -qiE 'commit, push, atau merge langsung|DO NOT .*commit .*main|langsung ke .*main|main .*ONLY .*PR|accepts changes ONLY via .*PR' "$gitmod" 2>/dev/null; then
+    fail "klausa 2 $f: 08-git.md tidak menyatakan larangan kerja langsung di main/flow PR"
+    pack_ok=0
+  fi
+
+  # Klausa 3: commit message ringkas/concise + format konvensional.
+  if ! grep -qiE 'ringkas|concise' "$gitmod" 2>/dev/null || ! grep -qiE 'commit message|Conventional Commits|conventional commit' "$gitmod" 2>/dev/null; then
+    fail "klausa 3 $f: 08-git.md tidak menyatakan commit message ringkas/konvensional"
+    pack_ok=0
+  fi
+
+  # Klausa 4: git init wajib bila proyek belum repo git (konstitusi + modul git).
+  if ! grep -q 'git init' "$constitution" 2>/dev/null; then
+    fail "klausa 4 $f: konstitusi tidak menyatakan kewajiban git init"
+    pack_ok=0
+  fi
+  if ! grep -q 'git init' "$gitmod" 2>/dev/null; then
+    fail "klausa 4 $f: 08-git.md tidak menyatakan kewajiban git init"
+    pack_ok=0
+  fi
+
+  # Klausa 5: protokol MASTER_BUILD_SPECIFICATION wajib di lokasi kritis.
+  for target in "$constitution" "$governance" "$workflow" "$gates" "$forbidden"; do
+    if [[ ! -f "$target" ]]; then
+      continue
+    fi
+    if ! grep -q 'MASTER_BUILD_SPECIFICATION' "$target" 2>/dev/null; then
+      fail "klausa 5 $f: $(basename "$target") tidak memuat MASTER_BUILD_SPECIFICATION"
+      pack_ok=0
+    fi
+  done
+  # Referensi cepat konstitusi harus menunjuk MASTER_BUILD_SPECIFICATION.
+  if ! awk '/REFERENSI CEPAT/{found=1} found{print}' "$constitution" | grep -q 'MASTER_BUILD_SPECIFICATION' 2>/dev/null; then
+    fail "klausa 5 $f: referensi cepat konstitusi tidak menunjuk MASTER_BUILD_SPECIFICATION"
+    pack_ok=0
+  fi
+
+  if [[ $pack_ok -eq 1 ]]; then
+    ok "$f: section konstitusi + larangan main + commit ringkas + git init + protokol spec (klausa 2-5) terdeteksi"
+  fi
+done
+
+say ""
+say "== Sinkronisasi daftar pack (README & AGENTS) =="
+
+for f in "${pack_dirs[@]}"; do
+  pack_name="$(basename "$f")"
+  if grep -F "packs/${pack_name}" README.md >/dev/null 2>&1; then
+    ok "README.md menyebut packs/${pack_name}"
+  else
+    fail "README.md tidak menyebut packs/${pack_name}"
+  fi
+  if grep -F "packs/${pack_name}" AGENTS.md >/dev/null 2>&1 || grep -F "${pack_name}/" AGENTS.md >/dev/null 2>&1; then
+    ok "AGENTS.md menyebut packs/${pack_name}"
+  else
+    fail "AGENTS.md tidak menyebut packs/${pack_name}"
   fi
 done
 
