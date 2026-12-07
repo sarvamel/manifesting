@@ -8,6 +8,13 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
 
 ## [Unreleased]
 
+### Added
+
+- Pack set **`packs/laravel-rust/`**: konstitusi `ai-instructions.md` + modul 01–11 dan
+  13–21 + keputusan kanonik di `12-project-specific/pack-baseline.md` + bank snippet kanonik
+  ber-anchor. Menargetkan `laravel-rust` 0.1.6 dengan frontend Inertia + React + TypeScript +
+  Tailwind; DNA pack `laravel-php/` diterjemahkan ke mekanisme Rust.
+
 ### Removed
 
 - WebUI (`ainstruct webui`): direktori `web/`, `src/Web/`, `WebuiCommand`,

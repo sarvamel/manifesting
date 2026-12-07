@@ -11,7 +11,8 @@
 ```
 LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
 ├── packs/laravel-php/      set instruksi berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
-└── packs/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+├── packs/vanilla-php/  set kelas 1 berakar pada LingSID (konstitusi + modul 01–11 dan 13–21)
+└── packs/laravel-rust/ set laravel-rust 0.1.6 + Inertia/React/TypeScript (konstitusi + modul 01–11 dan 13–21)
 
 LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 ├── AGENTS.md        self-instruction arsitek (peran, larangan, aturan git)

@@ -40,7 +40,8 @@ manifesting/
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 └── packs/           ← Set instruksi per framework (satu folder per framework/teknologi)
     ├── laravel-php/         ← Pack set exemplar (konstitusi + modul 01–11 dan 13–21)
-    └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID; konstitusi + modul 01–11 dan 13–21)
+    ├── vanilla-php/     ← Set kelas 1 (berakar pada LingSID; konstitusi + modul 01–11 dan 13–21)
+    └── laravel-rust/    ← Set laravel-rust 0.1.6 + Inertia/React/TypeScript (konstitusi + modul 01–11 dan 13–21)
 ```
 
 Pack set instruksi hidup langsung di `packs/<Framework>/` (konstitusi `ai-instructions.md`

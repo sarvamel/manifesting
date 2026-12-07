@@ -43,7 +43,14 @@ manifesting/
     │   │   ├── lingusid.md
     │   │   └── canonical-snippets.md
     │   └── README.md
-    └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID)
+    ├── vanilla-php/     ← Set kelas 1 (berakar pada LingSID)
+    │   ├── ai-instructions.md            ← Konstitusi (entry point)
+    │   ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
+    │   ├── 12-project-specific/      ← Keputusan kanonik pack dan bank snippet
+    │   │   ├── pack-baseline.md
+    │   │   └── canonical-snippets.md
+    │   └── README.md
+    └── laravel-rust/     ← Set laravel-rust 0.1.6 + Inertia/React/TypeScript
         ├── ai-instructions.md            ← Konstitusi (entry point)
         ├── modul 01–11, 13–21      ← Modul universal (01–11 + 13–21)
         ├── 12-project-specific/      ← Keputusan kanonik pack dan bank snippet
@@ -64,6 +71,11 @@ dibutuhkannya; repo ini tidak menulis ke proyek konsumen. Jangan menaruh artefak
      dan quality gates diambil dari kode nyata proyek.
    - `packs/vanilla-php/` adalah set kelas 1 yang juga berakar pada LingSID: konstitusi,
      modul 01-11 dan 13-21, keputusan kanonik pack, dan bank snippet.
+   - `packs/laravel-rust/` adalah set untuk aplikasi Rust di framework `laravel-rust` 0.1.6
+     dengan frontend Inertia + React + TypeScript + Tailwind. DNA pack `laravel-php/` dibawa
+     alih: aturan yang portabel dipertahankan, aturan khas runtime PHP diterjemahkan ke mekanisme
+     Rust, dan setiap snippet kanonik diberi padanan Rust dengan anchor `[repo]`, `[docs 0.1.6]`,
+     atau `[declared]`.
    - Set yang berakar pada kode nyata (`packs/laravel-php/`) menyimpan potongan kode verbatim
      dengan anchor `path:line`. `packs/vanilla-php/` menyimpan bentuk kanonik yang
      dideklarasikan (bukan verbatim) dengan anchor `pack canonical:`. Keduanya jadi acuan
@@ -151,3 +163,4 @@ Inggris; artefak adopsi tidak boleh berada di root repo ini.
 |-----|--------|---------|
 | `packs/laravel-php/` | Aktif | Berakar pada LingSID; konstitusi + modul 01–11 dan 13–21 + invariant proyek di `12-project-specific/lingusid.md` + bank snippet kanonik; memuat protokol MASTER_BUILD_SPECIFICATION. Self-instruction arsitek (`AGENTS.md` bagian 5) mengadopsi aturan kualitas universal dari set ini. |
 | `packs/vanilla-php/` | Aktif | Berakar pada LingSID (kelas 1): konstitusi + modul 01–11 dan 13–21 + keputusan kanonik di `12-project-specific/pack-baseline.md` + bank snippet kanonik; masuk pada rilis v0.2.5. |
+| `packs/laravel-rust/` | Aktif | Berakar pada `laravel-rust` 0.1.6 dan aplikasi acuan; konstitusi + modul 01–11 dan 13–21 + keputusan kanonik di `12-project-specific/pack-baseline.md` + bank snippet kanonik ber-anchor; memuat protokol MASTER_BUILD_SPECIFICATION. |
