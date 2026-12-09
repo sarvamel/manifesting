@@ -114,7 +114,13 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
    (health-check, markdownlint, shellcheck, bash -n) sebelum push; hasil yang hanya "tampak"
    beres di lokal tidak dianggap lulus. Rujukan:
    `packs/laravel-php/21-state-delivery-environment.md`.
-8. **Anti-slop (self-hosting, gate WAJIB)**: filter anti-AI-slop di-vendor ke repo ini
+8. **Backup kerja ke `/tmp` sebelum operasi berisiko (WAJIB)**: sebelum menjalankan perintah
+   yang dapat membuang atau menyulitkan pemulihan perubahan (contoh: `git stash`, `git reset --hard`,
+   `git checkout` yang menimpa file, `git clean`, atau refactor besar), **WAJIB** membuat salinan
+   working state yang relevan ke `/tmp` (mis. arsip tar/zip dari folder kerja atau salinan file
+   yang diubah) dan mencatat path backup di ringkasan kerja. Tujuan: mencegah kehilangan pekerjaan.
+   Ini bukan pengganti commit di branch kerja; tetap ikuti alur PR.
+9. **Anti-slop (self-hosting, gate WAJIB)**: filter anti-AI-slop di-vendor ke repo ini
    (`.opencode/skills/`, 6 skill). Kewajiban:
    - WAJIB memuat skill yang relevan (`.opencode/skills/antislop/SKILL.md` inti + skill
      per concern) SEBELUM menulis/mengaudit UI, copy/teks, layout responsive, atau
