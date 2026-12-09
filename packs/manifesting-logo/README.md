@@ -1,48 +1,44 @@
 # Pack: manifesting-logo
 
-Set instruksi ini membantu agent **menjelajahi sebuah repository (repo target)**, mengekstrak
-**nama, filosofi, tujuan, dan fungsi** proyek, lalu menghasilkan **rekomendasi brand/logotype**
-berupa teks/markdown: arah gaya, tipografi/font (dengan alasan), palet arah, dan panduan
-penerapan ringkas. Output utama adalah **rekomendasi**, bukan file gambar final.
+This pack helps an agent inspect a **target repository**, extract verifiable **name, philosophy/purpose, and functions** from repo files, then produce **brand/logotype and typography recommendations** in Markdown. The primary output is guidance (not final image files) unless the user explicitly requests preview artifacts.
 
-## Apa yang dihasilkan
+## What you produce
 
-- Ringkasan positioning repo (nama, tagline/tesis jika ada, tujuan, fungsi, audiens implisit).
-- Rekomendasi **logotype/wordmark direction** (bentuk, bobot, spasi huruf, mood) yang konsisten
-  dengan jejak visual repo bila ada (mis. `assets/logo.svg`).
-- Rekomendasi **font/typography** (1–3 pilihan utama + fallback + alasan berbasis evidence dari
-  repo: README, VISION, docs, gaya copy, stack frontend).
-- Catatan implementasi: contoh pemakaian (heading/body), jarak aman, dan hal yang dihindari.
+- Evidence-backed snapshot: project name, short description, goals/purpose, functions/capabilities, audience/context (only what files support).
+- Logotype/wordmark direction aligned with observed visual anchors in the target repo (if any).
+- Typography recommendations (1–3 primary choices + fallbacks) with rationale tied to evidence (tone, stack, docs/frontend context, script/language needs).
+- Optional preview artifacts only if requested; if created, you **must** follow the HTTP preview rule below.
 
-## Aturan preview via HTTP (wajib saat ada artefak preview)
+## HTTP preview rule (mandatory if preview artifacts exist)
 
-Jika pekerjaan menghasilkan **artefak preview logo** (mis. `preview/logo-preview.html`,
-`preview/logo.svg`, atau halaman HTML sederhana), agent **wajib**:
+If you create any preview artifact (e.g. `preview/logo-preview.html`, a preview SVG opened via a local page):
 
-1. Menyimpan artefak preview di dalam repo kerja yang sedang dibahas (lokasi yang jelas,
-   mis. `preview/` atau folder yang disepakati) dan menyebut path-nya.
-2. Memberikan **instruksi preview via HTTP lokal** yang bisa dijalankan langsung, contoh:
+1. State the exact file path(s) created.
+2. Give a runnable local server command:
 
    ```bash
-   cd <folder-yang-berisi-preview> && python3 -m http.server 4173
+   cd <folder-containing-previews> && python3 -m http.server 4173
    ```
 
-   lalu buka `http://127.0.0.1:4173/<file-preview>.html` (atau path yang sesuai).
+3. Give the full URL (for example `http://127.0.0.1:4173/logo-preview.html`).
+4. State: “Preview is for review only, not a final deliverable unless confirmed.”
 
-3. Menyatakan bahwa preview **bukan artefak final** kecuali pengguna mengonfirmasi.
+If no preview artifacts are created, do not invent links.
 
-Jika tidak ada artefak preview yang dihasilkan, bagian ini tidak berlaku.
+## Evidence rules (non-negotiable)
 
-## Cara pakai (ringkas)
+- Do not invent facts. Cite repo paths for every claim (e.g. `README.md`, `VISION.md`, `docs/…`, `package.json`).
+- If information is missing, write: **“not found in repo.”**
+- Label **observed** vs **inferred**. Inferences must be clearly marked and tied to observed signals.
 
-1. Salin isi pack ini ke proyek konsumen sesuai pola manifesting (lihat `README.md` root repo
-   manifesting).
-2. Arahkan agent ke **repo target** yang akan dianalisis (path lokal atau konteks repo aktif).
-3. Agent mengikuti `ai-instructions.md` dan modul terkait, lalu mengeluarkan dokumen
-   rekomendasi (markdown).
+## Font and licensing notes
 
-## Batasan
+- Suggest practical font stacks (web-safe/system and/or common open-source options) when helpful.
+- Do **not** claim a font is “free” or “licensed for X” unless the repo states it; otherwise say: **“verify license before distribution/use.”**
+- Note script/language requirements (e.g. non-Latin) if relevant to the repo audience.
 
-- Tidak menggantikan desainer; rekomendasi bersifat panduan berbasis bukti dari repo.
-- Jangan mengarang fakta (nama proyek, lisensi, tujuan) di luar yang tertulis di repo target.
-- Jika informasi tidak ditemukan, nyatakan “tidak ditemukan di repo” daripada menebak.
+## Boundaries
+
+- This pack does not replace a designer; it produces evidence-based guidance.
+- Do not claim legal/trademark clearance.
+- If the target repo already has a logo/brand assets, treat them as anchors unless the user asks to evolve/rebrand; recommend refinements with justification.
