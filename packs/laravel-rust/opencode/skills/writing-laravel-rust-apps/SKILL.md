@@ -54,7 +54,7 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 | Resource handlers | `src/http/handlers/` |
 | Reusable HTTP middleware | `src/http/middleware/` |
 | Custom validation rules | Inline in the handler file if used once; `src/rules.rs` or `src/rules/` if reused |
-| Models, factories & policies | `src/models/` (keep each model's factory, enums, and policy in the model's file) |
+| Models, factories & policies | `src/models/` (one public struct or enum per file; a model's factory, enum, and policy each get their own file) |
 | Reusable domain actions | `src/actions/` (group by domain as it grows, e.g., `src/actions/billing/`) |
 | Queued jobs & job middleware | `src/jobs/` |
 | Workflows | `src/workflows/` |
@@ -64,7 +64,7 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 | Feature flags | `src/features.rs` |
 | Console commands & schedule | `src/console/` (`src/console/mod.rs` for the schedule) |
 | Container services & API clients | `src/services/` |
-| Shared value objects, enums, custom errors & custom drivers | `src/support/` (organized by domain when needed, e.g., `src/support/billing/`) |
+| Shared value objects, enums, custom errors & custom drivers | `src/support/` (one type or one function per file; organized by domain when needed, e.g., `src/support/billing/`) |
 
 ## 3. Resource-Oriented, Lean Handlers
 

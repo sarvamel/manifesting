@@ -87,8 +87,10 @@ Load a skill from `opencode/skills/` when the task matches its description. Inst
    mixed modules in the `src/` root or in a generic `common`, `misc`, or `tmp` module. Group by
    domain inside a layer once a second domain exists. A new directory is allowed only when a real
    responsibility has no existing home, and it is added to the section 1 table in the same change.
-   `support/` and `helpers/` hold small pure functions grouped per concern; catch-all helper
-   modules stay forbidden.
+   One implementation per file: one public type per file in `models/`, one public function per file
+   in `actions/`, one command per file in `console/`, one pure function per file in `support/`
+   (grouped into concern subdirectories when there is more than one). Catch-all helper modules stay
+   forbidden. Detail: `03-architecture.md` section 10.
 
 ## PRIORITY SYSTEM
 
