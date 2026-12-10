@@ -1,0 +1,86 @@
+# 05 — Naming
+
+Scope: UNIVERSAL + PROJECT-SPECIFIC. Names for application artifacts, framework concepts, and the
+three package identities.
+
+## 1. Rust identifiers
+
+| Artifact | Convention | Example |
+| --- | --- | --- |
+| Type, struct, enum, trait | `UpperCamelCase`, domain noun | `PostPolicy`, `InvoiceExport` |
+| Function, method, module, file | `snake_case`, verb for operations | `publish_post`, `handle_inertia_requests` |
+| Local variable | `snake_case`, specific | `published_posts`, not `data` |
+| Constant / static | `SCREAMING_SNAKE_CASE` | `MAX_ATTEMPTS` |
+| Predicate | `is_`, `has_`, `can_`, `should_` | `is_expired`, `can_update` |
+| Handler module | plural resource noun | `published_posts.rs`, `project_archives.rs` |
+| Test file | resource or behavior | `tests/posts.rs`, `tests/published_posts.rs` |
+| Migration file | timestamped snake_case description | `2026_10_27_143000_create_posts_table.rs` |
+
+Rules:
+
+- Name types with domain nouns, operations with verbs.
+- Drop the repeated noun when the module or receiver already supplies it: `actions::posts::publish`
+  reads better than `actions::posts::publish_post` when the module is the domain.
+- Keep function names short when context is clear.
+- Do not use generic names: `process`, `handle_data`, `manager`, `mgr`, `helper`, `util`.
+- Keep a model, its enums, its policy, and its factory in `src/models/<model>.rs`, ordered model,
+  policy, factory, and re-export from `src/models/mod.rs`.
+
+## 2. Routes and URLs
+
+- Resource routes use the plural resource noun.
+- Handler names match the seven actions: `index`, `show`, `create`, `store`, `edit`, `update`,
+  `destroy`.
+- Non-CRUD operations become sub-resources, not custom verbs on the parent resource.
+- Route URLs are generated with route helpers in tests and redirects, not hardcoded path strings
+  where a helper exists.
+
+## 3. Database names
+
+- Tables are plural `snake_case`.
+- Columns are `snake_case`.
+- Foreign keys are `<singular>_id`.
+- Index names describe the columns and purpose; keep them under the database identifier limit.
+- Framework-managed tables use the framework macros rather than hand-written schemas.
+
+## 4. Configuration and environment
+
+- Environment variables use a project-specific uppercase prefix, for example `ACME_GREETING`.
+- Config struct fields are `snake_case` and match the concept they configure.
+- Do not use generic unprefixed names such as `GREETING` or `APP_MODE`.
+
+## 5. The three package identities
+
+A package created from the everything template has three names. Keep them distinct and apply the
+same pattern to every reference.
+
+| Identity | Example | Used for |
+| --- | --- | --- |
+| GitHub repository | `acme-laravel-rust` | clone URL, repository metadata, checkout directory |
+| Crate | `acme-laravel` | Cargo dependency, `cargo -p`, imports (`acme_laravel`) |
+| Self-reference | `acme` | commands (`acme:greet`), env prefix (`ACME_*`), route and view namespaces, `AcmeServiceProvider`, `AcmeConfig` |
+
+The initialization script derives the self-reference by removing a trailing `-laravel`; pass the
+second argument when that default is wrong.
+
+## 6. Skill and module names
+
+- Skill IDs are lowercase kebab-case and match their directory.
+- Module files keep the pack's numbered naming: `01-governance.md` through `21-*.md`, with 12 reserved
+  for project-specific files.
+- Do not rename a module without updating every reference in the pack, the README, and the root
+  repository index.
+
+## 7. Prohibited names
+
+- `helpers`, `common`, `utils` as catch-all modules.
+- `manager`, `service` as a suffix when a domain noun would be clearer.
+- Abbreviations that are not established in the project.
+- Names that encode a temporary state (`new`, `old`, `v2`) without a migration reason.
+
+## 8. Verification
+
+- New identifiers follow the table.
+- Package names use all three identities correctly.
+- No generic catch-all module was introduced.
+- Cross-references to renamed modules were updated everywhere.

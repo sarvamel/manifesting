@@ -1,0 +1,99 @@
+# 01 — Governance
+
+Scope: GLOBAL. Defines where truth comes from, how rules are scoped, and which invariants cannot be
+traded away.
+
+## 1. Source-of-truth hierarchy
+
+| Rank | Source | Use |
+| --- | --- | --- |
+| 1 | Operator instruction in the current task | Overrides every rule below. |
+| 2 | `MASTER_BUILD_SPECIFICATION.md` and project specs | Domain, stack, entities, business flows, conventions. |
+| 3 | Consumer project implementation and tests | Real behavior; wins over docs-derived rules. |
+| 4 | This pack (constitution, modules, `12-project-specific/`) | Application and package conventions. |
+| 5 | Installed `laravel-rust` bundled docs | Framework API for the exact version. |
+| 6 | https://laravel.com/rust/docs | Public docs index; WEAK until confirmed. |
+| 7 | Generic Rust or web practice | Last resort. |
+
+Evidence direction: implementation > repeated pattern > tests > configuration > documentation >
+comments > naming conventions > generic advice.
+
+## 2. Rule scope
+
+- GLOBAL: git safety, evidence, quality gates, honesty. Always applies.
+- UNIVERSAL: Rust style, handler structure, testing, security. Applies to every Laravel for Rust
+  project unless the project proves a different convention.
+- PROJECT-SPECIFIC: skeleton and package-template invariants. Applies only to the matching project.
+- TASK: database, frontend, queues, upgrade. Applies only when the task touches that subsystem.
+
+## 3. Confidence classes
+
+| Class | Meaning | Example in this pack |
+| --- | --- | --- |
+| CONFIRMED | Repeated in the skeleton repository or template | Handlers live in `src/http/handlers/`; models keep factory and policy in the same file. |
+| STRONG INFERENCE | Several examples, not stated explicitly | Sub-resource handler modules for non-CRUD operations. |
+| WEAK | Docs or a single example | Exact validation DSL details for a different `laravel-rust` version. |
+| UNKNOWN | Not enough evidence | Deployment topology or application-specific domain rules. |
+
+Do not convert WEAK or UNKNOWN into an absolute instruction. Write the uncertainty down and tell the
+agent what to inspect before choosing.
+
+## 4. Invariants
+
+These MUST hold in every project using this pack:
+
+1. **Docs before API.** Read the version-matched framework docs before using or changing a framework
+   API. Never guess from Laravel PHP or another Rust framework.
+2. **Spec before greenfield code.** A greenfield project MUST have a complete
+   `MASTER_BUILD_SPECIFICATION.md` before implementation starts.
+3. **No direct work on `main`.** Work happens on a feature branch; changes reach `main` only through
+   a pull request.
+4. **Forward-only migrations.** Never edit or rename a migration that has run in a shared or
+   production environment; add a new migration.
+5. **Explicit authorization.** Authentication is not authorization and validation is not
+   authorization. Protected actions check a policy or gate.
+6. **Typed input only.** Use Laravel's `Valid<T>` and `Query<T>`; do not bypass validation with Axum
+   extractors.
+7. **No secrets in props or JSON.** Password hashes and remember tokens are skipped during
+   serialization.
+8. **Package driver neutrality.** A package does not choose the application's database driver.
+9. **Test isolation.** Tests use the project's isolated test database and factories; no manual table
+   cleanup.
+10. **Honest verification.** A report states which gates ran and which did not.
+
+## 5. Conflict resolution protocol
+
+1. Name the conflicting sources and quote the evidence for each.
+2. Apply the hierarchy. Operator beats spec; spec beats pack; code beats docs.
+3. If the conflict is same-level and evidence does not decide it, STOP and ask the operator.
+4. Record the decision in the task summary: chosen rule, rejected rule, reason.
+5. Never resolve a conflict by silently editing a vendored skill or an unrelated module.
+
+## 6. Decision log
+
+For non-trivial choices, record:
+
+- task and date;
+- assumption made;
+- evidence used (file path, doc guide, commit);
+- alternative rejected and why;
+- verification performed.
+
+Keep the log in the task report or the project's own notes. Do not create unsolicited documentation
+files in the consumer repository.
+
+## 7. Evidence anchors for this pack
+
+| Topic | Anchor |
+| --- | --- |
+| Skeleton layout and conventions | https://github.com/laravel/rust/blob/0.x/AGENTS.md |
+| Skeleton dependencies and versions | https://github.com/laravel/rust/blob/0.x/Cargo.toml |
+| Application patterns | https://github.com/laravel/rust/tree/0.x/.agents/skills |
+| Package template conventions | https://github.com/sarvamel/everything-laravel-rust |
+| Framework docs index | https://laravel.com/rust/docs |
+
+## 8. Verification
+
+- Every rule that changes behavior cites a source or the project's own code.
+- No rule is marked CONFIRMED on docs evidence alone.
+- Conflicts are recorded, not hidden.

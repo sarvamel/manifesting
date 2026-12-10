@@ -39,7 +39,11 @@ manifesting/
 ├── .opencode/           ← Self-hosting: skill anti-slop + team-authoring + agent
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 └── packs/           ← Set instruksi per framework (satu folder per framework/teknologi)
-    ├── laravel-php/         ← Pack set exemplar (konstitusi + modul 01–11 dan 13–21)
+    ├── laravel-php/     ← Pack set exemplar (konstitusi + modul 01–11 dan 13–21)
+    ├── laravel-rust/    ← Laravel for Rust + template package everything (konstitusi + modul + 9 skill)
+    ├── manifesting-logo/         ← Pack logo/wordmark berbasis bukti repository
+    ├── manifesting-logo-from-repo/ ← Pack spesifikasi logo dari repository target
+    ├── manifesting-my-logo/      ← Pack logo baru dengan DNA visual ekosistem
     └── vanilla-php/     ← Set kelas 1 (berakar pada LingSID; konstitusi + modul 01–11 dan 13–21)
 ```
 
