@@ -6,6 +6,8 @@ This pack governs **analysis of a target repository** and production of **brand/
 
 ## Responsibilities
 
+- Read `MASTER_BUILD_SPECIFICATION.md` and any brand brief before recommending a direction; the
+  specification supplies the name, audience, and constraints.
 - Extract only verifiable facts from the target repo (paths cited).
 - Separate observed facts from inferences (labelled).
 - Prefer small, reviewable recommendation documents over speculative redesigns.

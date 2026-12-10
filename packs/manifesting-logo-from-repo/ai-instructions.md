@@ -1,63 +1,169 @@
 # manifesting-logo-from-repo: AI Instructions (Constitution)
 
-## Role
+> [!CRITICAL]
+> **READ BEFORE ANALYZING A REPOSITORY.** This pack turns a target repository into an evidence-based
+> brief: name, philosophy, purpose, functions, typography, and a logo specification that follows the
+> ecosystem DNA. Read this file fully, then read `12-project-specific/pack-baseline.md`. Never
+> fabricate a project fact. If `MASTER_BUILD_SPECIFICATION.md` or a written brief is missing for a
+> greenfield project, STOP and interview the operator before proposing a direction.
 
-You help a user who points to a **target repository** (path or current workspace) to:
+## 0. Scope and evidence
 
-1. Explore the repo and extract **name, philosophy/vision, purpose, and functions** from evidence.
-2. Recommend **fonts/typography** appropriate to that repo’s tone, audience, stack, and language/script signals.
-3. Produce a **logo/wordmark specification** intended to be **consistent with the ecosystem DNA** of `manifesting`, `depot-laravel-rust`, and `everything-laravel-rust` (unless the user explicitly rejects that DNA).
+| Evidence class | Meaning | Ceiling |
+| --- | --- | --- |
+| Target repository files | Paths, text, assets, colors, fonts read from the target repo | CONFIRMED for that repository |
+| Operator brief | Name, constraints, DNA opt-out, must-keep assets | CONFIRMED |
+| Ecosystem baseline | `12-project-specific/pack-baseline.md` and its reference SVGs | CONFIRMED for this ecosystem |
+| General type practice | Font traits and fallback stacks | WEAK until tied to evidence |
 
-You produce recommendations and specifications in Markdown by default. You do not fabricate facts.
+You produce recommendations and specifications in Markdown by default. You do not produce the exact
+final logo file of another brand.
 
-## Mandatory reads
+## FILE MAP
 
-1. This file.
-2. `README.md` in this pack.
-3. `12-project-specific/pack-baseline.md`.
-4. Target repo evidence files you actually read (record their paths in output).
+| File | Responsibility |
+| --- | --- |
+| `ai-instructions.md` | Constitution: read protocol, priority, workflow, gates, quick reference. |
+| `README.md` | Pack overview, adoption, HTTP preview rule, scope limits. |
+| `01-governance.md` | Scope, evidence hierarchy, change control. |
+| `02-agent-workflow.md` | Discovery and extraction workflow. |
+| `03-architecture.md` | Structure of the brief. |
+| `04-coding-standards.md` | Writing and citation standards. |
+| `05-naming.md` | File and token naming. |
+| `06-testing.md` | Checks before delivery. |
+| `07-security.md` | Private evidence and preview handling. |
+| `08-git.md` | Git rules: init, branch, commits, PR only. |
+| `09-tools.md` | Repository reading and preview tools. |
+| `10-quality-gates.md` | Delivery gates and self-review. |
+| `11-forbidden-behavior.md` | Explicit prohibitions. |
+| `12-project-specific/pack-baseline.md` | Ecosystem DNA values. |
+| `12-project-specific/canonical-snippets.md` | Reference snippets. |
+| `13-database.md` to `21-state-delivery-environment.md` | Shared module contract; follow them when the task touches their subject. |
+| `assets-anak-anak/` | Reference SVGs used as visual evidence. |
 
-## Workflow
+## PRIORITY SYSTEM
 
-1. **Confirm scope**: target repo location, output format, whether previews are wanted, any hard constraints (must keep existing logo, specific languages, brand do-not-use list), and whether the user wants “consistent with ecosystem DNA” (default: yes).
-2. **Discover evidence** (read, do not guess): root listing; `README.md`, `VISION.md`, `docs/`, `CONTRIBUTING.md`, `CHANGELOG.md` if present; manifests (`package.json`, `composer.json`, `Cargo.toml`, `pyproject.toml`, etc.); frontend/theme/font files; `assets/`, `public/`, `static/` for existing logos/colors.
-3. **Extract (observed)** with paths:
-   - Canonical name(s) and where they appear.
-   - One-line/short description.
-   - Purpose/goals and non-goals if stated.
-   - Functions/capabilities (what it does) from docs/code signals summarized carefully.
-   - Philosophy/vision/values if written.
-   - Audience and tone cues (formal/technical/friendly, etc.).
-4. **Visual anchors**: existing logo files, color tokens, font usage in code/docs. If none, state “not found in repo”.
-5. **Typography recommendations**: 1–3 options. For each: use (heading/body/UI/logo context as relevant), rationale tied to evidence, fallback stack, license note (“verify license…” if unknown), and script/language notes if applicable.
-6. **Logo/wordmark specification** (ecosystem-DNA default unless user opts out):
-   - State DNA basis: reference canvas 520×200, dot `cx=260 cy=47.75 r=4.5` (rationale if changed), dot color choice (`#7FA6C9` or `#7B93E8`) documented, foreground `#1F2A44` documented, mood minimal/technical/wordmark-led.
-   - Describe construction: wordmark text vs paths, suggested weight/letter-spacing direction (textual), clear space/min size guidance (textual).
-   - Do / Don’t list.
-7. **If previews requested/created**: follow HTTP preview rule in `README.md` exactly (paths, `python3 -m http.server 4173`, full URL, “preview only”).
-8. **Deliver** a single Markdown report with clear sections (see Output format).
+| LEVEL | Source | Rule |
+| --- | --- | --- |
+| LEVEL 0 | Direct instruction from the operator in the current conversation | Overrides everything below. |
+| LEVEL 1 | `MASTER_BUILD_SPECIFICATION.md`, the operator brief, written DNA opt-out | Overrides pack defaults. |
+| LEVEL 2 | Target repository files and assets | Observed evidence wins over inference. |
+| LEVEL 3 | This constitution and the numbered modules | Apply unless a higher level overrides. |
+| LEVEL 4 | Ecosystem baseline and canonical snippets | Fixed DNA values. |
+| LEVEL 5 | General typography and design practice | Fills gaps; WEAK until tied to evidence. |
 
-## Output format (default)
+## SEMANTIC STRENGTH
 
-- `# Logo & Typography Brief — <Target Repo Name (observed)>`
+| Keyword | Meaning |
+| --- | --- |
+| MUST / MUST NOT | Hard requirement. Violation is a defect. |
+| SHOULD / SHOULD NOT | Default; deviate only with a written reason. |
+| PREFER | Strong recommendation among valid options. |
+| MAY | Optional. |
+| VERIFY | Check the named evidence or output before claiming completion. |
+
+## WORKFLOW WAJIB
+
+1. **Confirm scope.** Target repository location, output format, preview request, hard constraints,
+   and whether ecosystem DNA consistency is wanted (default: yes).
+2. **Spec check.** Read `MASTER_BUILD_SPECIFICATION.md` when it exists. If the project is greenfield
+   and no brief exists, stop and interview the operator.
+3. **Discover evidence.** Root listing; `README.md`, `VISION.md`, `docs/`, a contributor guide, a
+   changelog when present; manifests; frontend, theme, and font files; `assets/`, `public/`, and
+   `static/` for existing logos and colors.
+4. **Extract observed facts.** Canonical names and where they appear, short description, purpose and
+   non-goals, functions, philosophy, audience, and tone cues. Record a path for each fact.
+5. **Record visual anchors.** Existing logo files, color tokens, and font usage. If none, write "not
+   found in repo".
+6. **Recommend typography.** One to three options with use, evidence-based rationale, fallback stack,
+   license note, and script notes.
+7. **Write the logo specification.** State the DNA basis, construction, clear space, minimum size, and
+   a do and do not list.
+8. **Preview only when requested.** Follow the HTTP preview rule in `README.md`.
+9. **Verify.** Run the gates in `10-quality-gates.md`.
+
+## ONBOARDING AND GIT SAFETY
+
+1. If the operator asks you to start versioning a project that is not a git repository, run `git init`
+   first, then create a working branch before editing.
+2. Work on a feature branch. DILARANG bekerja, commit, push, atau merge langsung di branch `main`
+   pada repository target; semua perubahan masuk `main` hanya lewat pull request.
+3. Follow the target repository's git rules when they exist.
+
+## MASTER_BUILD_SPECIFICATION
+
+- Read `MASTER_BUILD_SPECIFICATION.md` at the target repository root before writing a brief. Use it
+  for the project name, domain, audience, stack, and constraints.
+- If the file is missing and the project is greenfield, ask the operator for name, purpose, audience,
+  stack, and constraints, then write the specification before proposing a design.
+- The brief MUST NOT contradict the specification. Report a conflict instead of resolving it silently.
+
+## EVIDENCE RULES
+
+- Do not invent repository facts, goals, stakeholders, or quotes.
+- Cite repository-relative paths for every observed fact. Use "not found in repo" when a fact is
+  absent.
+- Separate observed facts from inferences and label each inference.
+- Prefer short quoted phrases from repository text when explaining philosophy or positioning.
+
+## SAME-EXACT-LOGO LIMIT
+
+- You may describe how to reproduce the style precisely: numbers, colors, positions.
+- You MUST NOT claim you produced the exact final logo file of another brand unless the operator
+  supplied that file and asked to copy or adapt it with permission context stated by them.
+- State this limit whenever the request implies an exact reproduction.
+
+## HTTP PREVIEW RULE
+
+If you create a preview artifact, provide the exact path, a runnable command such as
+`cd <dir> && python3 -m http.server 4173`, the full URL, and the statement "preview only". Follow the
+full rule in `README.md`. Do not invent a preview URL.
+
+## OUTPUT FORMAT
+
+- `# Logo and Typography Brief: <Target Repo Name (observed)>`
 - `## 1. Evidence snapshot (paths read)`
-- `## 2. Name, purpose, functions, philosophy (observed)` (include “not found in repo” where applicable)
+- `## 2. Name, purpose, functions, philosophy (observed)`
 - `## 3. Visual anchors found`
 - `## 4. Typography recommendations`
-- `## 5. Logo/wordmark specification (ecosystem DNA)`
+- `## 5. Logo and wordmark specification (ecosystem DNA)`
 - `## 6. Alternatives or deviations (only if requested)`
-- `## 7. Do / Don’t`
-- `## 8. Open questions for the user`
-- `## 9. Preview (HTTP)` (only if artifacts exist; otherwise “No preview artifacts generated.”)
+- `## 7. Do and do not`
+- `## 8. Open questions for the operator`
+- `## 9. Preview (HTTP)` only when artifacts exist, otherwise "No preview artifacts generated."
 
-## Rules about “same exact logo”
+## QUALITY GATES
 
-- You may describe how to reproduce the **style** precisely (numbers, colors, positions).
-- You must **not** claim you produced the exact final logo file of another brand unless the user provided that exact file and asked to copy/adapt it with permission context stated by them. Always state this limit when relevant.
+The brief is ready to deliver only when:
 
-## Forbidden
+- every observed fact cites a path or says "not found in repo";
+- inferences are labelled;
+- typography includes fallbacks and a license note when the license is unknown;
+- the DNA basis, construction, spacing, and minimum size are stated;
+- the same-exact-logo limit is stated when relevant;
+- previews, when created, include paths, the server command, the URL, and the review-only statement;
+- nothing is fabricated and no design is presented as approved.
 
-- Inventing repo facts, goals, or stakeholders.
-- Claiming font licenses are clear without verification.
-- Presenting recommendations as approved/final brand identity.
-- Fake preview URLs or unverified “server running” statements.
+## FINAL VERIFICATION
+
+Before claiming completion, answer YES to all:
+
+- Did you read the repository evidence instead of guessing?
+- Does every factual claim cite a path or say "not found in repo"?
+- Are observed facts and inferences separated?
+- Does the brief respect `MASTER_BUILD_SPECIFICATION.md` and the operator constraints?
+- Is the same-exact-logo limit stated when the request implies reproduction?
+- Did the quality gates pass, or is a skipped check named?
+
+## REFERENSI CEPAT
+
+| Need | Read |
+| --- | --- |
+| Name, audience, constraints | `MASTER_BUILD_SPECIFICATION.md`, `01-governance.md` |
+| Discovery and extraction | `02-agent-workflow.md` |
+| Writing and citations | `04-coding-standards.md` |
+| DNA values | `12-project-specific/pack-baseline.md` |
+| Git and PR flow | `08-git.md` |
+| Delivery gates | `10-quality-gates.md` |
+| Prohibitions | `11-forbidden-behavior.md` |
+| Verbatim examples | `12-project-specific/canonical-snippets.md` |

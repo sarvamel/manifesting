@@ -1,0 +1,216 @@
+# 12 — Project-Specific: everything-laravel-rust Package Template
+
+Scope: PROJECT-SPECIFIC. Creating and maintaining a Laravel for Rust package from the
+`everything-laravel-rust` template.
+
+Evidence: https://github.com/sarvamel/everything-laravel-rust, commit `39654e5`, release
+`everything-laravel` 0.1.1 (2026-12-07), retrieved 2026-12-10.
+
+## 1. Identity
+
+| Field | Value |
+| --- | --- |
+| Repository | `everything-laravel-rust` (clone URL, checkout directory) |
+| Crate | `everything-laravel` (`cargo -p`, `everything_laravel` imports) |
+| Self-reference | `everything` (commands, env prefix, namespaces, `EverythingServiceProvider`, `EverythingConfig`) |
+| Framework pin | `laravel-rust` 0.1.6 |
+| Edition / MSRV | 2024 / Rust 1.99 |
+| License | MIT |
+
+The template pins an older framework than the upstream skeleton (`laravel-rust` 0.3). Read the
+installed crate's docs before applying a skill example that was written against a newer version.
+
+## 2. Start from a copy
+
+```sh
+cp -r everything-laravel-rust my-package-rust
+cd my-package-rust
+scripts/init-package.sh my-package
+```
+
+Rules:
+
+- Never run the script in the pristine template; it refuses unless `Cargo.toml` says
+  `name = "everything-laravel"`.
+- Names must be kebab-case (`^[a-z][a-z0-9-]*$`).
+- The self-reference defaults to the crate name with a trailing `-laravel` removed.
+- Pass the self-reference explicitly when the default is wrong:
+  `scripts/init-package.sh acme-laravel acme`.
+- The script rewrites the crate, library, repository, provider, config type, command, env prefix,
+  route and view namespaces, asset name, tests, docs, and CI.
+- It avoids GNU-only `sed -i` and Bash 4 case conversion, so it runs on macOS Bash 3.2.
+
+## 3. Layout
+
+| Path | Responsibility |
+| --- | --- |
+| `src/lib.rs` | Public API and doctest |
+| `src/config.rs` | Typed configuration section |
+| `src/console.rs` | Discovered command |
+| `src/error.rs` | Typed error with an HTTP status |
+| `src/greeting.rs` | Singleton service |
+| `src/http.rs` | Route handlers and query extraction |
+| `src/models.rs` | Model and factory |
+| `src/provider.rs` | Config, migrations, routes, views, assets, schedule, errors |
+| `database/migrations/` | Package migrations |
+| `resources/views/` | Namespaced views |
+| `public/` | Assets served under `/vendor/<self>/` |
+| `tests/common/mod.rs` | Test application and database switch |
+| `tests/database/migrations/` | Host tables needed by tests |
+| `tests/template.rs` | Package integration tests |
+| `playground/` | Real application wired to the package |
+| `docs/` | Package documentation |
+| `docker-compose.yml` | PostgreSQL 18, MySQL 8.4, Redis |
+| `justfile` | Development recipes |
+
+## 4. Provider wiring
+
+The provider registers each capability the package needs. After renaming, keep the wiring and replace
+the sample domain:
+
+```rust
+app.views()
+    .namespace("everything", laravel::embed!("resources/views"));
+
+app.routing()
+    .assets("everything", laravel::embed!("public"))
+    .web(|route| {
+        route.get("/everything", crate::http::greet);
+        route.get("/everything/{name}", crate::http::greet_name);
+    });
+```
+
+Command discovery uses the crate name:
+
+```rust
+#[command("everything:greet")]
+pub async fn greet(
+    #[arg(long)]
+    name: Option<String>,
+    greeting: Inject<Greeting>,
+    console: &mut Console,
+) -> laravel::Result<()> {
+    let message = greeting.for_name(name.as_deref())?;
+
+    console.line(message.as_str());
+
+    Ok(())
+}
+```
+
+The provider calls `app.discover(env!("CARGO_CRATE_NAME"))`; the initialization script rewrites the
+crate name and command prefix together.
+
+## 5. Configuration and services
+
+```rust
+#[derive(Clone, Debug, Section)]
+pub struct EverythingConfig {
+    #[env("EVERYTHING_GREETING", default = "Hello from everything")]
+    pub greeting: String,
+}
+
+#[singleton]
+async fn greeting(config: Section<EverythingConfig>) -> laravel::Result<Greeting> {
+    Ok(Greeting::new(config.greeting.clone()))
+}
+```
+
+- Use a package-specific prefix; never a generic name such as `GREETING`.
+- Override config in tests with `common::configure().with_envs(...)`, not by touching the shell.
+- Resolve services with `Inject<T>`.
+- Use `#[bind]` when every resolution must build a fresh value.
+
+## 6. Application integration
+
+```toml
+[dependencies]
+everything-laravel = "0.2"
+```
+
+```rust
+use laravel::Application;
+
+Application::configure()
+    .with_providers(|providers| {
+        providers.add(everything_laravel::EverythingServiceProvider);
+    })
+```
+
+The package does not select a database driver. The application enables `database-postgres`,
+`database-sqlite`, or `database-mysql` on its own `laravel-rust` dependency.
+
+For local development, use a path dependency from the playground or a temporary patch:
+
+```toml
+[patch.crates-io]
+everything-laravel = { path = "../everything-laravel-rust" }
+```
+
+Do not commit the patch unless the application intentionally tracks the local checkout.
+
+## 7. Test matrix
+
+```sh
+just test            # SQLite in memory + doctests
+just test-pg         # PostgreSQL 18 on 127.0.0.1:5433
+just test-mysql      # MySQL 8.4 on 127.0.0.1:3307
+just test-playground # playground smoke tests
+just test-template   # copy, init, build, and test the copy
+just lint            # fmt --check + clippy -D warnings
+just docs            # rustdoc with warnings denied
+just publish-dry-run # cargo publish --dry-run
+just ci              # lint + test + playground + docs + dry run
+just ci-full         # ci + PostgreSQL + MySQL + template initialization
+```
+
+- SQLite is the default and needs no Docker.
+- PostgreSQL and MySQL use `TEST_DATABASE_URL` and the matching Cargo feature.
+- `refresh_database` gives each test an isolated database copy; the database users need permission to
+  create databases.
+- The template test proves the initialization script produces a crate that still builds and passes
+  after renaming.
+- The playground is a real application for migrations, routes, middleware, policies, and HTTP checks.
+
+## 8. Release path
+
+Choose one before the first release.
+
+**Template-only**
+
+- Add `publish = false` to `[package]`.
+- Remove or disable the publish job; keep the release workflow if you want GitHub releases.
+- Remove crates.io install text from the docs and README.
+
+**Published crate**
+
+- Bump `version` and add a `CHANGELOG.md` entry.
+- Raise the `laravel-rust` floor only after testing against the new release.
+- Run the full checks, then `cargo package -p <crate> --list`.
+- Tag `vX.Y.Z`; the workflow verifies the tag against `Cargo.toml`.
+- Publishing to crates.io requires the `CARGO_REGISTRY_TOKEN` secret and `PUBLISH_CRATE=true`; without
+  the variable the workflow stops at the GitHub release.
+
+The archive must include `src/`, `database/migrations/`, `resources/views/`, `public/`, `docs/`,
+`README.md`, LICENSE.md, `CHANGELOG.md`, and `build.rs`. It must exclude `target/`, `.env`, and
+`playground/`.
+
+## 9. Footguns
+
+- Running the initialization script in the template checkout.
+- Adding a database driver to the package's default dependency set.
+- Committing `playground/.env` or a temporary crate patch.
+- Skipping `just test-template` after a rename.
+- Tagging without a passing dry run.
+- Assuming the template's `laravel-rust` version matches the newest docs.
+
+## 10. Checklist
+
+- [ ] Template copied; the initialization script run with the right names.
+- [ ] Manifest reviewed (`description`, `repository`, `keywords`, `include`, `publish`).
+- [ ] Sample domain replaced.
+- [ ] Provider registrations updated.
+- [ ] Tests pass on SQLite.
+- [ ] PostgreSQL, MySQL, playground, and template tests run when available.
+- [ ] Release path chosen and documented.
+- [ ] `just test-template` passes after any name or provider change.
