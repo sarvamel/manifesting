@@ -154,6 +154,11 @@ Application::configure()
 A package MUST NOT select the application's database driver. The application enables the driver on
 its own `laravel-rust` dependency.
 
+Packages follow the placement rules in section 1 and section 10. The template sample keeps one file
+per capability; promote `src/http.rs` to `src/http/handlers/` and `src/http/middleware/` at the
+second handler, and do the same for actions, services, and models. Declare every new module in
+`src/lib.rs` and its parent `mod.rs`.
+
 Canonical package registrations (verbatim from the template, anchor:
 https://github.com/sarvamel/everything-laravel-rust/blob/main/docs/usage.md):
 

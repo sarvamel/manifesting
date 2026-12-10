@@ -196,6 +196,23 @@ Before claiming completion, answer YES to all:
 | Prohibitions | `11-forbidden-behavior.md` |
 | Verbatim examples | `12-project-specific/canonical-snippets.md` |
 
+## TAXONOMY (artifact placement)
+
+Outputs stay in the directory that matches their purpose; do not mix them at the repository root
+unless the operator names that exact path.
+
+| Artifact | Location |
+| --- | --- |
+| Recommendation document | `docs/brand/<repo>-brand.md`, or the path the operator names |
+| Reference SVGs used as evidence | `assets/` |
+| HTML or SVG previews | `previews/` (review-only) |
+| Screenshots and exports | not produced unless requested |
+
+- One purpose per directory. Do not create `misc/`, `tmp/`, or a mixed `assets/` dump.
+- When the target repository already has a brand or docs directory, follow it and state the path.
+- This rule covers artifacts. Packs that generate application code apply the same principle to
+  source directories.
+
 ## RELATIONSHIP TO OTHER PACKS
 
 This pack covers brand and logo discovery from repositories. It does not replace engineering packs

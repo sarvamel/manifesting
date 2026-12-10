@@ -155,6 +155,18 @@ Before claiming completion, answer YES to all:
 - Is the same-exact-logo limit stated when the request implies reproduction?
 - Did the quality gates pass, or is a skipped check named?
 
+## TAXONOMY (artifact placement)
+
+| Artifact | Location |
+| --- | --- |
+| Brief (name, purpose, functions, typography, logo spec) | `docs/brand/<repo>.md`, or the path the operator names |
+| Reference SVGs used as evidence | `assets/` |
+| Previews | `previews/` (review-only) |
+| Evidence notes | inside the brief, not a separate dump file |
+
+- One purpose per directory. Do not create `misc/`, `tmp/`, or a mixed `assets/` dump.
+- When the target repository already has a brand or docs directory, follow it and state the path.
+
 ## REFERENSI CEPAT
 
 | Need | Read |

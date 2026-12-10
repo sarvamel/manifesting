@@ -359,14 +359,30 @@ KLAUSA 5: PROTOKOL MASTER_BUILD_SPECIFICATION (WAJIB BACA SEBELUM KODE)
   spec yang lengkap dan presisi WAJIB ada SEBELUM set instruksi ditulis, dan re-grounding
   set terhadap kode nyata WAJIB dilakukan saat kode lahir. Pelanggaran atau re-grounding
   yang ditunda = KEGAGALAN TOTAL.
+
+KLAUSA 6: TAKSONOMI PENEMPATAN FILE (ANTI-MENUMPUK)
+- Set instruksi hasil generasi MUST memuat aturan taksonomi direktori: setiap file kode
+  ditempatkan di direktori sesuai tanggung jawabnya (entry/handler, action, service,
+  repository, model/entity, contract, support/helpers, dan layer lain yang dipakai stack),
+  lalu dikelompokkan per konteks domain di dalam layer.
+- Aturan MUST melarang menumpuk file campuran di root source atau di direktori generik
+  (`misc/`, `common/`, `tmp/`) dan melarang kelas/modul catch-all generik (`Helper`,
+  `Utils`, `Service` tanpa domain). `support/`/`helpers/` hanya untuk fungsi murni kecil
+  yang dikelompokkan per concern.
+- Set MUST menyatakan bahwa direktori top-level baru hanya dibuat bila ada tanggung jawab
+  nyata yang belum punya rumah, dan dicatat di `MASTER_BUILD_SPECIFICATION.md` (kelas 1/3)
+  atau di tabel layout pack (kelas 2).
+- Konstitusi MUST memuat klausa ini dan tabel tanggung jawab → direktori; modul
+  `03-architecture.md` MUST memuat tabel yang sama atau menunjuk ke tabel di konstitusi.
 ```
 
 Klausa 2–4 wajib dituangkan secara eksplisit di konstitusi (`ai-instructions.md`) dan modul
 `08-git.md` hasil generasi. Klausa 5 wajib dituangkan secara eksplisit di konstitusi,
 `01-governance.md` (urutan/LEVEL prioritas), `02-agent-workflow.md` (langkah 0:
 baca spec sebelum kode), `10-quality-gates.md`, `11-forbidden-behavior.md`, dan referensi
-cepat. Klausa 1 adalah aturan perilaku Anda saat menulis; pelanggarannya = kegagalan total.
-Verifikasi kepatuhan klausa ini ada di bagian 9.
+cepat. Klausa 6 wajib dituangkan secara eksplisit di konstitusi dan `03-architecture.md`
+(tabel tanggung jawab → direktori). Klausa 1 adalah aturan perilaku Anda saat menulis;
+pelanggarannya = kegagalan total. Verifikasi kepatuhan klausa ini ada di bagian 9.
 
 Buat folder baru dengan nama **nama teknologi/framework repository target** (mis. `packs/laravel-php/`), berisi:
 
@@ -507,6 +523,8 @@ terhadap checklist kelengkapan berikut (semua WAJIB ada):
 - **Modul `12-project-specific/`** dengan invariants proyek bila ada keunikan.
 - **Bank snippet terpusat** `canonical-snippets.md` (diwajibkan di 6C) + snippet inline.
 - **Invarian & gates proyek** diuji dari bukti nyata repository, plus klausa wajib.
+- **Taksonomi penempatan file (Klausa 6)**: konstitusi memuat tabel taksonomi (atau rujukannya di `03-architecture.md`) dan
+  larangan menumpuk file di root/generic directory.
 - **Evidence anchors** di setiap aturan penting; tidak ada `path` yang dipalsukan.
 - **Distribusi yang benar**, ke proyek konsumen saja, bukan repo authoring ini (lihat 10 & 11).
 
@@ -523,6 +541,8 @@ BELUM SELESAI dan wajib diperkaya sebelum dianggap selesai.
   mana kanonik/opsional; konklusi berbasis docs = ceiling `WEAK` (bukan CONFIRMED).
 - **Bank snippet** boleh berisi potongan verbatim dari docs (dengan anchor URL+versi);
   tidak wajib dari repo target.
+- **Taksonomi penempatan file (Klausa 6)**: konstitusi memuat tabel taksonomi (atau rujukannya di `03-architecture.md`) dan
+  larangan menumpuk file di root/generic directory.
 - **Batas horizon eksplisit**: "sampai proyek membuktikan". Kode proyek riil yang
   bertentangan dengan docs menang; override via spec proyek diperbolehkan.
 - Set tanpa honesty marker / tanpa declared forms / tanpa batas horizon = BELUM SELESAI.
@@ -533,6 +553,8 @@ BELUM SELESAI dan wajib diperkaya sebelum dianggap selesai.
   proyek; seluruh modul grounded di spec + docs pengisi konvensi (anchor URL+versi+tanggal).
 - **Konstitusi + modul 01–11** terisi sesuai spec; aturan yang belum bisa diputuskan
   ditandai "menunggu keputusan/kode", bukan diisi tebakan.
+- **Taksonomi penempatan file (Klausa 6)**: konstitusi memuat tabel taksonomi (atau rujukannya di `03-architecture.md`) dan
+  larangan menumpuk file di root/generic directory.
 - **Re-grounding terjadwal**: kewajiban tertulis di konstitusi & `10-quality-gates.md`;
   saat kode lahir, set WAJIB di-audit ulang terhadap implementasi nyata (konversi ke
   kelas 1 atau pembaruan anchor).
@@ -653,14 +675,17 @@ Sebelum menyelesaikan, pastikan jawaban berikut semuanya YA:
 - **Keamanan**: Pola legacy dibedakan dari pola kanonik?
 - **Kebebasan dari repository contoh**: Tidak ada satu pun nama/path/pola/evidence dari
   repository contoh yang muncul di bagian manapun dari set instruksi hasil generasi?
-- **Klausa wajib**: Klausa 1–5 (per bagian 6) tertulis eksplisit dan output sudah
+- **Klausa wajib**: Klausa 1–6 (per bagian 6) tertulis eksplisit dan output sudah
   diverifikasi terhadapnya? (klausa non-main, summary commit, git init, protokol
-  MASTER_BUILD_SPECIFICATION wajib-baca/cipta-before-code).
+  MASTER_BUILD_SPECIFICATION wajib-baca/cipta-before-code, taksonomi penempatan file).
 - **Anti-slop**: Output authoring bebas pola AI-slop (gate `scripts/antislop-check.sh`
   lulus)? Delivery Gate antislop sudah dijalankan sebelum mengklaim "selesai"?
 - **Protokol spec**: Klausa 5 tertulis eksplisit di konstitusi + modul 01/02/10/11 +
   referensi cepat? Alur "file spec tidak ada → STOP + tanya operator mendetil → buat file
   lengkap → baru kode" terdokumentasi jelas?
+- **Taksonomi penempatan (Klausa 6)**: konstitusi menyatakan aturan penempatan file dan
+  `03-architecture.md` memuat atau menunjuk tabel tanggung jawab → direktori? Larangan root/generic
+  directory dan catch-all class/module tertulis eksplisit?
 - **Reference bar**: Set memenuhi bar level kelasnya (bagian 6D)? Kelas 1: setara/lebih
   tinggi dari `packs/laravel-php/`, bank snippet terpusat ada dan berisi cakupan minimum
   (6C), tidak lebih tipis/generik dari acuan. Kelas 2: honesty marker (URL+versi+tanggal),

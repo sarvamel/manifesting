@@ -63,6 +63,40 @@ Rules:
 | `docker-compose.yml` | PostgreSQL 18, MySQL 8.4, Redis |
 | `justfile` | Development recipes |
 
+### Taxonomy for a new package
+
+The template ships one file per capability (`src/http.rs`, `src/models.rs`, `src/greeting.rs`) as a
+starting sample. A package that grows past that sample MUST adopt the application taxonomy from
+`03-architecture.md` section 1 instead of growing flat files:
+
+| Responsibility | Directory |
+| --- | --- |
+| HTTP handlers | `src/http/handlers/` |
+| HTTP middleware | `src/http/middleware/` |
+| Reusable domain actions | `src/actions/` (group by domain) |
+| Container services and API clients | `src/services/` |
+| Models, factories, policies | `src/models/` |
+| Jobs and workflows | `src/jobs/`, `src/workflows/` |
+| Events and listeners | `src/events/`, `src/listeners/` |
+| Mail and notifications | `src/mail/`, `src/notifications/` |
+| Reusable validation rules | `src/rules/` |
+| Small pure functions per concern | `src/support/` or `src/helpers/` |
+| Provider wiring | `src/provider.rs` |
+| Migrations, views, assets | `database/migrations/`, `resources/views/`, `public/` |
+| Tests | `tests/` (`tests/common/`, `tests/database/migrations/`, feature tests) |
+
+Rules:
+
+- Promote the sample file to a directory at the second file of that responsibility: `src/http.rs`
+  becomes `src/http/handlers/` plus `src/http/middleware/`; do not append unrelated handlers to one
+  growing file.
+- One responsibility per directory; group by domain inside a layer once a second domain exists.
+- Do not create `src/common/`, `src/misc/`, or `src/utils/`. Catch-all `helpers` modules that mix
+  unrelated functions are forbidden; `support/`/`helpers/` hold small pure functions per concern.
+- Declare every new module in `src/lib.rs` and its parent `mod.rs`; an undeclared module is not
+  compiled and its attributes never run.
+- Record the package layout in `docs/` once the package ships more than the sample domain.
+
 ## 4. Provider wiring
 
 The provider registers each capability the package needs. After renaming, keep the wiring and replace
@@ -214,3 +248,4 @@ The archive must include `src/`, `database/migrations/`, `resources/views/`, `pu
 - [ ] PostgreSQL, MySQL, playground, and template tests run when available.
 - [ ] Release path chosen and documented.
 - [ ] `just test-template` passes after any name or provider change.
+- [ ] Package files follow the taxonomy in section 3; no flat-file dumping in `src/`.

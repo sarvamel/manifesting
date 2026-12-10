@@ -143,6 +143,11 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
     ada tanggung jawab nyata, dan layout bagian 3 diperbarui dalam perubahan yang sama.
     `support/`/`helpers/` hanya untuk fungsi kecil yang dikelompokkan per concern; skrip atau kelas
     catch-all generik DILARANG.
+11. **Taksonomi wajib untuk setiap pack baru (MUST)**: setiap pack baru di `packs/<Framework>/`
+    WAJIB memuat Klausa 6 `ARCHITECT-GUIDE.md` — aturan penempatan file di konstitusi dan tabel
+    tanggung jawab → direktori di `03-architecture.md`. Aturan ini memastikan kode yang dihasilkan
+    agent tidak menumpuk di satu direktori. `scripts/health-check.sh` menolak pack tanpa pola
+    taksonomi di konstitusi (klausa 6).
 
 ### Enforcement (di repo ini)
 
