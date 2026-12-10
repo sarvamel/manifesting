@@ -1,5 +1,7 @@
 # 03 — Output Architecture
 
+Placement: the brief and its preview artifacts follow the TAXONOMY table in `ai-instructions.md`.
+
 Structure the report as:
 
 1. Evidence snapshot (paths)

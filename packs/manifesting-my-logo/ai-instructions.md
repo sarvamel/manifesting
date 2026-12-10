@@ -135,6 +135,18 @@ Before claiming completion, answer YES to all:
 - Is the preview status honest?
 - Are the quality gates satisfied or their gaps named?
 
+## TAXONOMY (artifact placement)
+
+| Artifact | Location |
+| --- | --- |
+| Logo specification | `docs/brand/<brand>.md`, or the path the operator names |
+| SVG source | `assets/<brand>/` |
+| Previews | `previews/` (review-only) |
+| Reference DNA SVGs | `assets-anak-anak/` (read-only in this pack) |
+
+- One purpose per directory. Do not create `misc/`, `tmp/`, or mixed asset dumps.
+- When the target project already has a brand or assets directory, follow it and state the path.
+
 ## REFERENSI CEPAT
 
 | Need | Read |

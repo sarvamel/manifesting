@@ -1,5 +1,8 @@
 # 03 — Recommendation Structure
 
+Placement: the output document and its preview artifacts follow the TAXONOMY table in
+`ai-instructions.md`.
+
 Organize the final recommendation document in this order (adapt headings if the user asks):
 
 1. **Repo snapshot (evidence)** — paths read, key facts.

@@ -123,6 +123,40 @@ Real contexts: `Sid` (village data), `Web` (public content), `Dashboard`, `Setti
 
 ---
 
+## Directory DNA (placement by purpose)
+
+Placement is part of the architecture, not a preference: every file lives in the directory that
+matches its responsibility. Paths that do not exist yet are created with the first file that
+belongs there.
+
+| Responsibility | Directory |
+| --- | --- |
+| Thin HTTP entry (handlers) | `app/Http/Controllers/{Context}/` |
+| Request validation | `app/Http/Requests/{Context}/` |
+| Use-case orchestration | `app/Actions/{Context}/` |
+| Cross-cutting domain logic | `app/Services/{Context}/` |
+| Data access | `app/Repositories/{Context}/` |
+| Eloquent models | `app/Models/{Context}/` |
+| Architectural interfaces | `app/Contracts/` |
+| Base classes and traits | `app/Abstractions/` |
+| Enums, exceptions, policies, middleware | `app/Enums/`, `app/Exceptions/`, `app/Policies/`, `app/Http/Middleware/` |
+| Small pure functions grouped per concern | `app/Support/{Concern}/` or `app/Helpers/{Concern}/` |
+| Standard Laravel layers when used | `app/Jobs/`, `app/Events/`, `app/Listeners/`, `app/Mail/` |
+
+Rules:
+
+- One responsibility per directory. Do not put mixed files in the `app/` root or in a generic
+  `misc/`, `common/`, or `tmp/` directory.
+- Group by domain context inside each layer once a second context exists
+  (`app/Actions/Web/…`, `app/Actions/Sid/…`).
+- A new top-level directory is allowed only when a real responsibility has no existing home; add
+  it to this table and to `MASTER_BUILD_SPECIFICATION.md` in the same change.
+- `app/Support/` and `app/Helpers/` hold small pure functions grouped per concern. Catch-all
+  classes (`Helper.php`, `Utils.php`, `Service.php` without a domain) remain forbidden.
+- A file that fits no row is a design question, not a reason to create `misc/`.
+
+---
+
 ## Supporting Layers
 
 | Layer | Location | Purpose |

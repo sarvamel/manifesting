@@ -176,8 +176,14 @@ for f in "${pack_dirs[@]}"; do
     pack_ok=0
   fi
 
+  # Klausa 6: taksonomi penempatan file (anti-menumpuk) wajib di konstitusi.
+  if ! grep -qiE 'Directory DNA|TAXONOM|penempatan (direktori|file|artefak|kode)' "$constitution" 2>/dev/null; then
+    fail "klausa 6 $f: konstitusi tidak memuat aturan taksonomi penempatan file"
+    pack_ok=0
+  fi
+
   if [[ $pack_ok -eq 1 ]]; then
-    ok "$f: section konstitusi + larangan main + commit ringkas + git init + protokol spec (klausa 2-5) terdeteksi"
+    ok "$f: section konstitusi + larangan main + commit ringkas + git init + protokol spec + taksonomi (klausa 2-6) terdeteksi"
   fi
 done
 

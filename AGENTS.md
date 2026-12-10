@@ -136,6 +136,18 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
      pola yang terdeteksi WAJIB dibereskan dengan bukti, bukan di-allowlist diam-diam
      (hanya konten vendor yang dikecualikan di dalam script).
    Aturan lengkap hidup di skill, bukan di-rewrite di sini.
+10. **DNA penempatan authoring (MUST)**: setiap file baru di repo ini WAJIB berada di direktori
+    sesuai peruntukannya — pack di `packs/<Framework>/`, gate di `scripts/`, hook di `.githooks/`,
+    skill di `.opencode/skills/<nama>/`, CI di `.github/workflows/`. DILARANG menaruh file campuran
+    di root atau di folder generik (`misc/`, `common/`, `tmp/`). Direktori baru hanya dibuat bila
+    ada tanggung jawab nyata, dan layout bagian 3 diperbarui dalam perubahan yang sama.
+    `support/`/`helpers/` hanya untuk fungsi kecil yang dikelompokkan per concern; skrip atau kelas
+    catch-all generik DILARANG.
+11. **Taksonomi wajib untuk setiap pack baru (MUST)**: setiap pack baru di `packs/<Framework>/`
+    WAJIB memuat Klausa 6 `ARCHITECT-GUIDE.md` — aturan penempatan file di konstitusi dan tabel
+    tanggung jawab → direktori di `03-architecture.md`. Aturan ini memastikan kode yang dihasilkan
+    agent tidak menumpuk di satu direktori. `scripts/health-check.sh` menolak pack tanpa pola
+    taksonomi di konstitusi (klausa 6).
 
 ### Enforcement (di repo ini)
 

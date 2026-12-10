@@ -75,6 +75,34 @@ the provider registering each capability the package needs. In `src/provider.rs`
 Applications install the crate and add the provider in their `src/app.rs`. The package does not
 own the application's driver choice.
 
+### Package layout taxonomy
+
+The template ships one file per capability (`src/http.rs`, `src/models.rs`, `src/greeting.rs`).
+Once the package grows past the sample, adopt the application taxonomy instead of growing flat
+files:
+
+| Responsibility | Directory |
+| --- | --- |
+| HTTP handlers / middleware | `src/http/handlers/`, `src/http/middleware/` |
+| Domain actions | `src/actions/` (group by domain) |
+| Container services and API clients | `src/services/` |
+| Models, factories, policies | `src/models/` |
+| Jobs, workflows, events, listeners | `src/jobs/`, `src/workflows/`, `src/events/`, `src/listeners/` |
+| Mail, notifications, rules | `src/mail/`, `src/notifications/`, `src/rules/` |
+| Small pure functions per concern | `src/support/` or `src/helpers/` |
+| Provider wiring | `src/provider.rs` |
+| Migrations, views, assets | `database/migrations/`, `resources/views/`, `public/` |
+
+Rules:
+
+- Promote `src/http.rs` to `src/http/handlers/` plus `src/http/middleware/` at the second file of
+  that responsibility; do not append unrelated handlers to one growing file.
+- One responsibility per directory, then group by domain inside a layer.
+- No `src/common/`, `src/misc/`, or `src/utils/`; `support/`/`helpers/` hold small pure functions
+  per concern only.
+- Declare every new module in `src/lib.rs` and its parent `mod.rs`.
+- Record the layout in `docs/` once the package ships more than the sample domain.
+
 ## 5. Match the Template's Conventions
 
 - Typed configuration with a package-specific env prefix. Do not read env vars in handlers.
