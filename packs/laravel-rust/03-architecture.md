@@ -13,7 +13,7 @@ and `everything-laravel-rust` (`src/provider.rs`, `README.md`).
 | Route definitions | `src/routes/web.rs`, `src/routes/api.rs`, `src/routes/channels.rs` |
 | Resource handlers | `src/http/handlers/` |
 | Reusable HTTP middleware | `src/http/middleware/` |
-| Models, factories, policies | `src/models/` — one public type per file |
+| Models, factories, policies | `src/models/` — one model per file; an enum that types a model column lives in that model's file, an input or value type lives in `src/support/` |
 | Reusable domain actions | `src/actions/` — one public function per file, grouped by domain as it grows |
 | Queued jobs and job middleware | `src/jobs/` |
 | Workflows | `src/workflows/` |
@@ -159,8 +159,9 @@ Packages follow the placement rules in section 1 and section 10. The template sa
 per capability; promote `src/http.rs` to `src/http/handlers/` and `src/http/middleware/` at the
 second handler, and do the same for actions, services, and models. Promotion is not only a directory
 move: split the source to the file granularity in section 10. A promoted directory holding one file
-with several types keeps the original defect under a new path. Declare every new module in
-`src/lib.rs` and its parent `mod.rs`.
+with several types keeps the original defect under a new path. In `src/models/` that means one model
+per file; the enums that type a model's columns stay in the model's file instead of becoming files of
+their own. Declare every new module in `src/lib.rs` and its parent `mod.rs`.
 
 Canonical package registrations (verbatim from the template, anchor:
 https://github.com/sarvamel/everything-laravel-rust/blob/main/docs/usage.md):
@@ -202,7 +203,9 @@ attributes never run.
 - Custom verb functions on an existing resource handler.
 - Catch-all `helpers`, `common`, or `utils` modules that mix unrelated concerns (section 10 defines
   the allowed narrow `support/`/`helpers/` case).
-- Several public structs or enums in one file under `src/models/`.
+- Several models in one file under `src/models/`.
+- A standalone file under `src/models/` for an enum, input DTO, or value object; the enum belongs in
+  the model's file and the value type belongs in `src/support/`.
 - Several unrelated functions in one `src/support/` file, or a `helpers.rs` that collects them.
 - A module root (`lib.rs`, `mod.rs`) that accumulates domain operations instead of declaring modules
   and re-exporting.
@@ -213,7 +216,9 @@ attributes never run.
 
 - Can every new file be located from the table in section 1?
 - Is every new module declared?
-- Does every file hold exactly one public item, per section 10.2?
+- Does `src/models/` hold one model per file, with no enum, input DTO, or value object as a file of
+  its own?
+- Does every other file hold exactly one implementation, per section 10.2?
 - Does the handler stay within the four-step shape?
 - Do dependencies point in the allowed direction?
 
@@ -231,9 +236,9 @@ file that belongs there.
   `src/http/handlers/billing/…`).
 - A new directory is allowed only when a real responsibility has no existing home; add it to the
   table in section 1 in the same change.
-- `src/support/` and `src/helpers/` hold small pure functions. They are split per file, not
-  collected into one module. Catch-all modules that mix unrelated helpers, common utilities, or
-  utils remain forbidden.
+- `src/support/` and `src/helpers/` hold small pure functions, split per file, plus the input and
+  value types the application accepts. They are not collected into one module. Catch-all modules that
+  mix unrelated helpers, common utilities, or utils remain forbidden.
 - A file that fits no row is a design question, not a reason to create `common/`.
 
 ### 10.2 File granularity
@@ -242,19 +247,20 @@ One implementation per file. A growing file is a misplaced directory, not a styl
 
 | Directory | One file holds | File name |
 | --- | --- | --- |
-| `src/models/` | one public struct or enum, plus its inherent `impl` blocks | the type in snake_case (`stock_level.rs`) |
+| `src/models/` | one model, plus the enums that type its columns and its inherent `impl` blocks | the model in snake_case (`stock_movement.rs`) |
 | `src/actions/` | one public function | the function (`publish_post.rs`) |
 | `src/console/` | one `#[command]` function | the command verb (`expire.rs`) |
-| `src/support/` | one small pure function | the function (`normalize_sku.rs`) |
+| `src/support/` | one small pure function, or one input/value type under `types/` | the function (`normalize_sku.rs`) |
 | `src/services/` | one public method | the method (`charge.rs`) |
 | module roots | declarations, re-exports, and at most one type with its constructor | `mod.rs`, `lib.rs` |
 
-- A second public type in `models/`, a second public function in `actions/` or `support/`, or a
-  second command in `console/` starts a new file. Do not append to a growing file.
+- Only a model stands alone as a file in `src/models/`. A second model starts a new file. An enum
+  that types a model column lives in that model's file; an input DTO or value object belongs in
+  `src/support/`, not `src/models/`.
+- A second public function in `actions/` or `support/`, or a second command in `console/`, starts a
+  new file. Do not append to a growing file.
 - A private helper used by one caller stays in that caller's file. A helper shared by several
   callers gets its own file, named after the helper.
-- A model's enum, factory, and policy each get their own file. Do not nest them inside the model
-  file.
 - `mod.rs` and `lib.rs` declare modules and re-export. They hold no domain operations.
 - Group by concern at the directory level, not inside a file: `src/support/stock/normalize_sku.rs`
   and `src/support/stock/normalize_location.rs` are two files in one concern directory.
@@ -271,7 +277,7 @@ src/
 ├── error.rs
 ├── models/
 │   ├── mod.rs             declarations and re-exports
-│   ├── <type>.rs          one public struct or enum each
+│   ├── <model>.rs         one model each, with the enums that type its columns
 │   └── ...
 ├── actions/
 │   └── <domain>/
@@ -284,8 +290,10 @@ src/
 │       ├── mod.rs         type and constructor
 │       └── <method>.rs    one public method each
 └── support/
-    └── <concern>/
-        └── <function>.rs  one pure function each
+    ├── <concern>/
+    │   └── <function>.rs  one pure function each
+    └── types/
+        └── <type>.rs      input and value types, never models
 ```
 
 Record the realised tree in the package's own `docs/` directory (one architecture page) once the

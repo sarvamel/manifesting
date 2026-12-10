@@ -54,7 +54,7 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 | Resource handlers | `src/http/handlers/` |
 | Reusable HTTP middleware | `src/http/middleware/` |
 | Custom validation rules | Inline in the handler file if used once; `src/rules.rs` or `src/rules/` if reused |
-| Models, factories & policies | `src/models/` (one public struct or enum per file; a model's factory, enum, and policy each get their own file) |
+| Models, factories & policies | `src/models/` (one model per file, with its model-specific enums and policy in the same file; an input DTO or value object goes to `src/support/`) |
 | Reusable domain actions | `src/actions/` (group by domain as it grows, e.g., `src/actions/billing/`) |
 | Queued jobs & job middleware | `src/jobs/` |
 | Workflows | `src/workflows/` |

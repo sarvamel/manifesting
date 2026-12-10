@@ -75,7 +75,7 @@ starting sample. A package that grows past that sample MUST adopt the applicatio
 | HTTP middleware | `src/http/middleware/` |
 | Reusable domain actions | `src/actions/` (group by domain) |
 | Container services and API clients | `src/services/` |
-| Models, factories, policies | `src/models/` |
+| Models, factories, policies | `src/models/` (one model per file) |
 | Jobs and workflows | `src/jobs/`, `src/workflows/` |
 | Events and listeners | `src/events/`, `src/listeners/` |
 | Mail and notifications | `src/mail/`, `src/notifications/` |
@@ -90,12 +90,14 @@ Rules:
 - Promote the sample file to a directory at the second file of that responsibility: `src/http.rs`
   becomes `src/http/handlers/` plus `src/http/middleware/`; do not append unrelated handlers to one
   growing file.
-- One implementation per file: one public type per file in `src/models/`, one command per file in
-  `src/console/`, one pure function per file in `src/support/`. A promoted directory that still
-  holds one file with several types has not been split.
+- One implementation per file: one model per file in `src/models/` (an enum that types a model column
+  stays in that model's file; an input DTO or value object lives in `src/support/`), one command per
+  file in `src/console/`, one pure function per file in `src/support/`. A promoted directory that
+  still holds one file with several models has not been split.
 - One responsibility per directory; group by domain inside a layer once a second domain exists.
 - Do not create `src/common/`, `src/misc/`, or `src/utils/`. Catch-all `helpers` modules that mix
-  unrelated functions are forbidden; `support/`/`helpers/` hold one small pure function per file.
+  unrelated functions are forbidden; `support/`/`helpers/` hold one small pure function per file,
+  plus the input and value types the package accepts.
 - Declare every new module in `src/lib.rs` and its parent `mod.rs`; an undeclared module is not
   compiled and its attributes never run.
 - Record the package layout in `docs/` once the package ships more than the sample domain.
