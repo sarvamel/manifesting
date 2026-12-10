@@ -1,5 +1,6 @@
 # 02 — Agent Workflow
 
+0. Read `MASTER_BUILD_SPECIFICATION.md` and any brief in the target repo. If the project is greenfield and the brief is missing, stop and interview the operator before designing.
 1. Confirm target repo path/workspace, output needs, preview request, and whether ecosystem DNA consistency is desired (default yes).
 2. Read evidence files (README, VISION/docs, manifests, assets, frontend/theme/font configs).
 3. Extract observed facts with paths; mark inferences explicitly.
