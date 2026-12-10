@@ -13,16 +13,17 @@ and `everything-laravel-rust` (`src/provider.rs`, `README.md`).
 | Route definitions | `src/routes/web.rs`, `src/routes/api.rs`, `src/routes/channels.rs` |
 | Resource handlers | `src/http/handlers/` |
 | Reusable HTTP middleware | `src/http/middleware/` |
-| Models, factories, policies | `src/models/` |
-| Reusable domain actions | `src/actions/` (group by domain as it grows) |
+| Models, factories, policies | `src/models/` — one public type per file |
+| Reusable domain actions | `src/actions/` — one public function per file, grouped by domain as it grows |
 | Queued jobs and job middleware | `src/jobs/` |
 | Workflows | `src/workflows/` |
 | Mailables | `src/mail/` |
 | Notifications | `src/notifications.rs` or `src/notifications/` |
 | Events and listeners | `src/events/` and `src/listeners/` |
 | Feature flags | `src/features.rs` |
-| Console commands and schedule | `src/console/` (`src/console/mod.rs` for the schedule) |
-| Container services and API clients | `src/services/` |
+| Console commands and schedule | `src/console/` — one command per file; `src/console/mod.rs` for the schedule |
+| Container services and API clients | `src/services/` — one public method per file |
+| Small pure functions | `src/support/` — one function per file, grouped by concern when there is more than one |
 | Custom validation rules | one-off inline in the handler; reusable in `src/rules.rs` or `src/rules/` |
 | Inertia pages | `resources/js/pages/` |
 | Package wiring | `src/provider.rs` |
@@ -156,7 +157,9 @@ its own `laravel-rust` dependency.
 
 Packages follow the placement rules in section 1 and section 10. The template sample keeps one file
 per capability; promote `src/http.rs` to `src/http/handlers/` and `src/http/middleware/` at the
-second handler, and do the same for actions, services, and models. Declare every new module in
+second handler, and do the same for actions, services, and models. Promotion is not only a directory
+move: split the source to the file granularity in section 10. A promoted directory holding one file
+with several types keeps the original defect under a new path. Declare every new module in
 `src/lib.rs` and its parent `mod.rs`.
 
 Canonical package registrations (verbatim from the template, anchor:
@@ -199,6 +202,10 @@ attributes never run.
 - Custom verb functions on an existing resource handler.
 - Catch-all `helpers`, `common`, or `utils` modules that mix unrelated concerns (section 10 defines
   the allowed narrow `support/`/`helpers/` case).
+- Several public structs or enums in one file under `src/models/`.
+- Several unrelated functions in one `src/support/` file, or a `helpers.rs` that collects them.
+- A module root (`lib.rs`, `mod.rs`) that accumulates domain operations instead of declaring modules
+  and re-exporting.
 - A second way to do a job that a sibling file already does one way.
 - Unsolicited documentation files in the consumer repository.
 
@@ -206,14 +213,17 @@ attributes never run.
 
 - Can every new file be located from the table in section 1?
 - Is every new module declared?
+- Does every file hold exactly one public item, per section 10.2?
 - Does the handler stay within the four-step shape?
 - Do dependencies point in the allowed direction?
 
-## 10. Directory DNA (placement by purpose)
+## 10. Directory DNA (placement by purpose and file granularity)
 
 Placement is part of the architecture, not a preference: every file lives in the directory that
 matches its responsibility from section 1. Paths that do not exist yet are created with the first
 file that belongs there.
+
+### 10.1 Directory rules
 
 - One responsibility per directory. Do not put mixed modules in the `src/` root or in a generic
   `common`, `misc`, or `tmp` module.
@@ -221,6 +231,62 @@ file that belongs there.
   `src/http/handlers/billing/…`).
 - A new directory is allowed only when a real responsibility has no existing home; add it to the
   table in section 1 in the same change.
-- `src/support/` and `src/helpers/` hold small pure functions grouped per concern. Catch-all
-  modules that mix unrelated helpers, common utilities, or utils remain forbidden.
+- `src/support/` and `src/helpers/` hold small pure functions. They are split per file, not
+  collected into one module. Catch-all modules that mix unrelated helpers, common utilities, or
+  utils remain forbidden.
 - A file that fits no row is a design question, not a reason to create `common/`.
+
+### 10.2 File granularity
+
+One implementation per file. A growing file is a misplaced directory, not a style choice.
+
+| Directory | One file holds | File name |
+| --- | --- | --- |
+| `src/models/` | one public struct or enum, plus its inherent `impl` blocks | the type in snake_case (`stock_level.rs`) |
+| `src/actions/` | one public function | the function (`publish_post.rs`) |
+| `src/console/` | one `#[command]` function | the command verb (`expire.rs`) |
+| `src/support/` | one small pure function | the function (`normalize_sku.rs`) |
+| `src/services/` | one public method | the method (`charge.rs`) |
+| module roots | declarations, re-exports, and at most one type with its constructor | `mod.rs`, `lib.rs` |
+
+- A second public type in `models/`, a second public function in `actions/` or `support/`, or a
+  second command in `console/` starts a new file. Do not append to a growing file.
+- A private helper used by one caller stays in that caller's file. A helper shared by several
+  callers gets its own file, named after the helper.
+- A model's enum, factory, and policy each get their own file. Do not nest them inside the model
+  file.
+- `mod.rs` and `lib.rs` declare modules and re-export. They hold no domain operations.
+- Group by concern at the directory level, not inside a file: `src/support/stock/normalize_sku.rs`
+  and `src/support/stock/normalize_location.rs` are two files in one concern directory.
+- Declare every new module in `lib.rs` and its parent `mod.rs`; an undeclared module is not
+  compiled and its attributes never run.
+
+### 10.3 Canonical package tree
+
+```text
+src/
+├── lib.rs                 module declarations and re-exports
+├── provider.rs
+├── config.rs
+├── error.rs
+├── models/
+│   ├── mod.rs             declarations and re-exports
+│   ├── <type>.rs          one public struct or enum each
+│   └── ...
+├── actions/
+│   └── <domain>/
+│       └── <verb_noun>.rs one public function each
+├── console/
+│   ├── mod.rs             schedule and command registration
+│   └── <command>.rs       one command each
+├── services/
+│   └── <service>/
+│       ├── mod.rs         type and constructor
+│       └── <method>.rs    one public method each
+└── support/
+    └── <concern>/
+        └── <function>.rs  one pure function each
+```
+
+Record the realised tree in the package's own `docs/` directory (one architecture page) once the
+package ships more than the sample domain, and update it in the same change that moves a file.

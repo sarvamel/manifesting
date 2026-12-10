@@ -71,16 +71,37 @@ second argument when that default is wrong.
 - Do not rename a module without updating every reference in the pack, the README, and the root
   repository index.
 
-## 7. Prohibited names
+## 7. Source file names
+
+One implementation per file, and the file carries that implementation's name:
+
+| Directory | File name |
+| --- | --- |
+| `src/models/` | the type in snake_case: `stock_level.rs` for `StockLevel` |
+| `src/actions/` | the function: `publish_post.rs` |
+| `src/console/` | the command verb: `expire.rs` |
+| `src/support/` | the function: `normalize_sku.rs` |
+| `src/services/` | the public method: `charge.rs` |
+
+- A file holding two public types or two public functions is named after neither; split it.
+- Module roots keep the framework name `mod.rs` and hold declarations, re-exports, and at most one
+  type with its constructor.
+- File names are `snake_case`; directory names use the layer or domain noun, not abbreviations.
+
+## 8. Prohibited names
 
 - `helpers`, `common`, `utils` as catch-all modules.
+- A file that holds two public types or two unrelated functions.
+- A file named after a directory (`models.rs`, `helpers.rs`) when it aggregates several
+  implementations.
 - `manager`, `service` as a suffix when a domain noun would be clearer.
 - Abbreviations that are not established in the project.
 - Names that encode a temporary state (`new`, `old`, `v2`) without a migration reason.
 
-## 8. Verification
+## 9. Verification
 
 - New identifiers follow the table.
+- Every source file holds one implementation and is named after it.
 - Package names use all three identities correctly.
 - No generic catch-all module was introduced.
 - Cross-references to renamed modules were updated everywhere.

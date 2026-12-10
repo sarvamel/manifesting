@@ -80,7 +80,7 @@ starting sample. A package that grows past that sample MUST adopt the applicatio
 | Events and listeners | `src/events/`, `src/listeners/` |
 | Mail and notifications | `src/mail/`, `src/notifications/` |
 | Reusable validation rules | `src/rules/` |
-| Small pure functions per concern | `src/support/` or `src/helpers/` |
+| Small pure functions | `src/support/` or `src/helpers/` (one function per file, grouped by concern) |
 | Provider wiring | `src/provider.rs` |
 | Migrations, views, assets | `database/migrations/`, `resources/views/`, `public/` |
 | Tests | `tests/` (`tests/common/`, `tests/database/migrations/`, feature tests) |
@@ -90,9 +90,12 @@ Rules:
 - Promote the sample file to a directory at the second file of that responsibility: `src/http.rs`
   becomes `src/http/handlers/` plus `src/http/middleware/`; do not append unrelated handlers to one
   growing file.
+- One implementation per file: one public type per file in `src/models/`, one command per file in
+  `src/console/`, one pure function per file in `src/support/`. A promoted directory that still
+  holds one file with several types has not been split.
 - One responsibility per directory; group by domain inside a layer once a second domain exists.
 - Do not create `src/common/`, `src/misc/`, or `src/utils/`. Catch-all `helpers` modules that mix
-  unrelated functions are forbidden; `support/`/`helpers/` hold small pure functions per concern.
+  unrelated functions are forbidden; `support/`/`helpers/` hold one small pure function per file.
 - Declare every new module in `src/lib.rs` and its parent `mod.rs`; an undeclared module is not
   compiled and its attributes never run.
 - Record the package layout in `docs/` once the package ships more than the sample domain.
