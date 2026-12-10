@@ -32,10 +32,12 @@ cross-reference it.
 - MUST NOT add speculative repositories, manager wrappers, or trait layers around direct model
   queries.
 - MUST NOT create catch-all `helpers`, `common`, or `utils` modules.
-- MUST NOT put more than one public struct or enum in a file under `src/models/`.
+- MUST NOT put more than one model in a file under `src/models/`.
+- MUST NOT give an enum, input DTO, or value object its own file under `src/models/`; the enum stays
+  in the model's file and the value type belongs in `src/support/`.
 - MUST NOT put more than one unrelated function in a file under `src/support/`.
 - MUST NOT append a second implementation to a file that already holds one; create the file named
-  after the new implementation.
+  after the new implementation. The enums that type a model's columns stay in the model's file.
 - MUST NOT add a file without declaring its module in `lib.rs` or the relevant `mod.rs`.
 - MUST NOT introduce a second way to do something a sibling file already does one way.
 

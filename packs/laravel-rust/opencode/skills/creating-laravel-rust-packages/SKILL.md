@@ -97,12 +97,14 @@ Rules:
 
 - Promote `src/http.rs` to `src/http/handlers/` plus `src/http/middleware/` at the second file of
   that responsibility; do not append unrelated handlers to one growing file.
-- One implementation per file: one public type per file in `src/models/`, one command per file in
-  `src/console/`, one pure function per file in `src/support/`. Promotion without splitting leaves
-  the defect in a new directory.
+- One implementation per file: one model per file in `src/models/` (an enum that types a model column
+  stays in that model's file; an input DTO or value object lives in `src/support/`), one command per
+  file in `src/console/`, one pure function per file in `src/support/`. Promotion without splitting
+  leaves the defect in a new directory.
 - One responsibility per directory, then group by domain inside a layer.
 - No `src/common/`, `src/misc/`, or `src/utils/`; `support/`/`helpers/` hold one small pure function
-  per file, grouped into concern subdirectories when there is more than one.
+  per file, grouped into concern subdirectories when there is more than one, plus the input and value
+  types the package accepts.
 - Declare every new module in `src/lib.rs` and its parent `mod.rs`.
 - Record the layout in `docs/` once the package ships more than the sample domain.
 

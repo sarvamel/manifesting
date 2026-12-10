@@ -73,17 +73,21 @@ second argument when that default is wrong.
 
 ## 7. Source file names
 
-One implementation per file, and the file carries that implementation's name:
+One implementation per file, and the file carries that implementation's name. In `src/models/` only a
+model is a file of its own:
 
 | Directory | File name |
 | --- | --- |
-| `src/models/` | the type in snake_case: `stock_level.rs` for `StockLevel` |
+| `src/models/` | the model in snake_case: `stock_movement.rs` for `StockMovement`, including the `MovementKind` enum it types |
 | `src/actions/` | the function: `publish_post.rs` |
 | `src/console/` | the command verb: `expire.rs` |
-| `src/support/` | the function: `normalize_sku.rs` |
+| `src/support/` | the function: `normalize_sku.rs`, or the input/value type under `types/` |
 | `src/services/` | the public method: `charge.rs` |
 
-- A file holding two public types or two public functions is named after neither; split it.
+- A file holding two public functions is named after neither; split it. Two models belong in two
+  files; a model and the enum it types share one.
+- An enum that types a model column is not a file of its own under `src/models/`. An input DTO or
+  value object lives in `src/support/`, never in `src/models/`.
 - Module roots keep the framework name `mod.rs` and hold declarations, re-exports, and at most one
   type with its constructor.
 - File names are `snake_case`; directory names use the layer or domain noun, not abbreviations.
@@ -91,7 +95,8 @@ One implementation per file, and the file carries that implementation's name:
 ## 8. Prohibited names
 
 - `helpers`, `common`, `utils` as catch-all modules.
-- A file that holds two public types or two unrelated functions.
+- A file that holds two models or two unrelated functions.
+- An enum, input DTO, or value object with its own file under `src/models/`.
 - A file named after a directory (`models.rs`, `helpers.rs`) when it aggregates several
   implementations.
 - `manager`, `service` as a suffix when a domain noun would be clearer.
@@ -101,7 +106,8 @@ One implementation per file, and the file carries that implementation's name:
 ## 9. Verification
 
 - New identifiers follow the table.
-- Every source file holds one implementation and is named after it.
+- Every file under `src/models/` is a model; every other source file holds one implementation and is
+  named after it.
 - Package names use all three identities correctly.
 - No generic catch-all module was introduced.
 - Cross-references to renamed modules were updated everywhere.
