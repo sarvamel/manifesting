@@ -81,6 +81,14 @@ Load a skill from `opencode/skills/` when the task matches its description. Inst
    and subsystem fakes.
 7. **One capability, one skill.** Load the narrowest skill for the task; do not carry every rule
    into every prompt.
+8. **Purpose-based placement (directory DNA).** Every file lives in the directory that matches its
+   responsibility from `03-architecture.md` section 1 (`http/handlers`, `http/middleware`, `models`,
+   `actions`, `jobs`, `services`, `events`, `listeners`, `routes`, `console`, `rules`). Do not put
+   mixed modules in the `src/` root or in a generic `common`, `misc`, or `tmp` module. Group by
+   domain inside a layer once a second domain exists. A new directory is allowed only when a real
+   responsibility has no existing home, and it is added to the section 1 table in the same change.
+   `support/` and `helpers/` hold small pure functions grouped per concern; catch-all helper
+   modules stay forbidden.
 
 ## PRIORITY SYSTEM
 

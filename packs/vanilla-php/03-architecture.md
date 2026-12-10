@@ -171,6 +171,36 @@ namespace must be recorded in `MASTER_BUILD_SPECIFICATION.md`.
 
 ---
 
+## Directory DNA (penempatan per peruntukan)
+
+Aturan ini wajib: setiap file berada di direktori yang sesuai tanggung jawabnya. Path yang belum
+ada dibuat bersama file pertama yang memang milik tanggung jawab itu.
+
+| Tanggung jawab | Direktori |
+| --- | --- |
+| Entry transport (HTTP handler / CLI) | `src/Entry/` |
+| Orkestrasi use case | `src/Actions/{Context}/` |
+| Logika lintas use case | `src/Services/{Context}/` |
+| Data access | `src/Repositories/{Context}/` |
+| Entity + invariant | `src/Entities/{Context}/` |
+| Kontrak arsitektur | `src/Contracts/` |
+| Base class | `src/Abstractions/` |
+| Composition root | `src/Bootstrap/` |
+| Fungsi murni kecil per concern | `src/Support/{Concern}/` atau `src/Helpers/{Concern}/` |
+
+- Satu tanggung jawab per direktori. DILARANG menumpuk file campuran di root `src/` atau di
+  direktori generik (`misc/`, `common/`, `tmp/`).
+- Konteks domain dicerminkan di dalam tiap layer setelah konteks kedua muncul
+  (`src/Actions/Auth/…`, `src/Actions/Billing/…`).
+- Direktori top-level baru hanya dibuat bila ada tanggung jawab nyata yang belum punya rumah, dan
+  ditambahkan ke tabel ini serta ke `MASTER_BUILD_SPECIFICATION.md` pada perubahan yang sama.
+- `src/Support/` dan `src/Helpers/` untuk fungsi murni kecil per concern; kelas catch-all
+  (`Helper.php`, `Utils.php`, `Service.php` tanpa domain) tetap DILARANG.
+- File yang tidak cocok dengan satu baris tabel adalah pertanyaan desain, bukan alasan membuat
+  `misc/`.
+
+---
+
 ## Dependency Direction Rules
 
 ```

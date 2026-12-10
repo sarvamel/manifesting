@@ -192,7 +192,8 @@ attributes never run.
 
 - Speculative repository traits or manager wrappers around direct model queries.
 - Custom verb functions on an existing resource handler.
-- Catch-all `helpers`, `common`, or `utils` modules.
+- Catch-all `helpers`, `common`, or `utils` modules that mix unrelated concerns (section 10 defines
+  the allowed narrow `support/`/`helpers/` case).
 - A second way to do a job that a sibling file already does one way.
 - Unsolicited documentation files in the consumer repository.
 
@@ -202,3 +203,19 @@ attributes never run.
 - Is every new module declared?
 - Does the handler stay within the four-step shape?
 - Do dependencies point in the allowed direction?
+
+## 10. Directory DNA (placement by purpose)
+
+Placement is part of the architecture, not a preference: every file lives in the directory that
+matches its responsibility from section 1. Paths that do not exist yet are created with the first
+file that belongs there.
+
+- One responsibility per directory. Do not put mixed modules in the `src/` root or in a generic
+  `common`, `misc`, or `tmp` module.
+- Group by domain inside a layer once a second domain exists (`src/actions/publishing/…`,
+  `src/http/handlers/billing/…`).
+- A new directory is allowed only when a real responsibility has no existing home; add it to the
+  table in section 1 in the same change.
+- `src/support/` and `src/helpers/` hold small pure functions grouped per concern. Catch-all
+  modules that mix unrelated helpers, common utilities, or utils remain forbidden.
+- A file that fits no row is a design question, not a reason to create `common/`.
