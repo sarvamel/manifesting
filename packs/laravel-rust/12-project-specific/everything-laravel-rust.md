@@ -23,9 +23,9 @@ installed crate's docs before applying a skill example that was written against 
 ## 2. Start from a copy
 
 ```sh
-cp -r everything-laravel-rust my-package-rust
-cd my-package-rust
-scripts/init-package.sh my-package
+cp -r everything-laravel-rust nanasmuda-laravel-rust
+cd nanasmuda-laravel-rust
+scripts/init-package.sh nanasmuda-laravel nanasmuda
 ```
 
 Rules:
@@ -33,9 +33,12 @@ Rules:
 - Never run the script in the pristine template; it refuses unless `Cargo.toml` says
   `name = "everything-laravel"`.
 - Names must be kebab-case (`^[a-z][a-z0-9-]*$`).
+- The stem MUST be exactly two concatenated words that read as a fruit, tree, flower, food, or drink
+  name, accepted by the operator, and not `active` or `retired` in `package-names.md` before
+  acceptance. Detail: `05-naming.md` section 5.1.
 - The self-reference defaults to the crate name with a trailing `-laravel` removed.
 - Pass the self-reference explicitly when the default is wrong:
-  `scripts/init-package.sh acme-laravel acme`.
+  `scripts/init-package.sh nanasmuda-laravel nanasmuda`.
 - The script rewrites the crate, library, repository, provider, config type, command, env prefix,
   route and view namespaces, asset name, tests, docs, and CI.
 - It avoids GNU-only `sed -i` and Bash 4 case conversion, so it runs on macOS Bash 3.2.
@@ -249,7 +252,9 @@ The archive must include `src/`, `database/migrations/`, `resources/views/`, `pu
 
 ## 10. Checklist
 
+- [ ] Package stem accepted by the operator and recorded in `package-names.md`.
 - [ ] Template copied; the initialization script run with the right names.
+- [ ] Crate, repository, and self-reference derive from the accepted stem.
 - [ ] Manifest reviewed (`description`, `repository`, `keywords`, `include`, `publish`).
 - [ ] Sample domain replaced.
 - [ ] Provider registrations updated.

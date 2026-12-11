@@ -84,6 +84,12 @@ cross-reference it.
 ## 9. Packages
 
 - MUST NOT run the template initialization script in the pristine template checkout.
+- MUST NOT create or rename a package crate whose stem is not exactly two concatenated lowercase
+  words that read as a fruit, tree, flower, food, or drink name.
+- MUST NOT reuse a stem that is `active` or `retired` in `12-project-specific/package-names.md`, or a
+  trivial mutation of one.
+- MUST NOT treat a package name as accepted before the operator confirms it and the name is recorded
+  in the registry. Self-acceptance is a fatal error.
 - MUST NOT add a database driver feature to the package's default dependency set.
 - MUST NOT publish a package without a passing dry run.
 - MUST NOT publish to crates.io or any other registry, set `PUBLISH_CRATE=true`, push a publish

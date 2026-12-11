@@ -1,7 +1,7 @@
 # 05 — Naming
 
-Scope: UNIVERSAL + PROJECT-SPECIFIC. Names for application artifacts, framework concepts, and the
-three package identities.
+Scope: UNIVERSAL + PROJECT-SPECIFIC. Names for application artifacts, framework concepts, the
+mandatory two-word package stem, and the three package identities.
 
 ## 1. Rust identifiers
 
@@ -45,23 +45,65 @@ Rules:
 
 ## 4. Configuration and environment
 
-- Environment variables use a project-specific uppercase prefix, for example `ACME_GREETING`.
+- Environment variables use a project-specific uppercase prefix, for example `NANASMUDA_GREETING`.
 - Config struct fields are `snake_case` and match the concept they configure.
 - Do not use generic unprefixed names such as `GREETING` or `APP_MODE`.
 
 ## 5. The three package identities
 
-A package created from the everything template has three names. Keep them distinct and apply the
-same pattern to every reference.
+A package created from the everything template has three names. Keep them distinct and derive all
+three from one accepted stem. The examples use the registered stem `nanasmuda`; the ledger is
+`12-project-specific/package-names.md`.
 
 | Identity | Example | Used for |
 | --- | --- | --- |
-| GitHub repository | `acme-laravel-rust` | clone URL, repository metadata, checkout directory |
-| Crate | `acme-laravel` | Cargo dependency, `cargo -p`, imports (`acme_laravel`) |
-| Self-reference | `acme` | commands (`acme:greet`), env prefix (`ACME_*`), route and view namespaces, `AcmeServiceProvider`, `AcmeConfig` |
+| GitHub repository | `nanasmuda-laravel-rust` | clone URL, repository metadata, checkout directory |
+| Crate | `nanasmuda-laravel` | Cargo dependency, `cargo -p`, imports (`nanasmuda_laravel`) |
+| Self-reference | `nanasmuda` | commands (`nanasmuda:greet`), env prefix (`NANASMUDA_*`), route and view namespaces, `NanasmudaServiceProvider`, `NanasmudaConfig` |
 
 The initialization script derives the self-reference by removing a trailing `-laravel`; pass the
 second argument when that default is wrong.
+
+### 5.1 Package stem: two concatenated food or botanical words
+
+Organization policy, source: operator instruction (2026-12-11). This rule is not framework-derived.
+
+A package stem MUST be exactly two words, concatenated with no separator, lowercase ASCII letters
+only, and MUST read as a fruit, tree, flower, food, or drink name.
+
+- Shape: `^[a-z]+$`. No hyphen, underscore, space, digit, or uppercase letter inside the stem.
+- The two-word split is semantic, not visible in the string: `nanasmuda` is `nanas` + `muda`,
+  `matchalatte` is `matcha` + `latte`.
+- The compound MUST read as a fruit, tree, flower, food, or drink name. A modifier plus a domain
+  word is allowed (`dark` + `cocho`, `butter` + `scotch`, `everything` + `bagel`); the compound
+  carries the domain, not each component.
+- The stem MUST read as an edible or botanical compound, not as a company, product, or framework
+  name. Prefer the surprising pairing over the tidy one; the operator decides whether a pairing is
+  absurd enough.
+- The template fixes the suffix: crate `<stem>-laravel`, repository `<stem>-laravel-rust`,
+  self-reference `<stem>`. The two-word rule applies to the stem, not to the `-laravel` suffix.
+
+Accepted examples from the registry: `nanasmuda`, `salakpondoh`, `ayamgoreng`, `butterscotch`,
+`matchalatte`, `manggoyakult`, `thaitea`, `darkcocho`. The registry also lists `reference` ideas
+derived from ecosystem names (`everythingbagel`, `depotduren`, `manifestmochi`, `sarvamelon`); they
+are inspiration, not reserved stems.
+
+Before proposing a stem:
+
+1. Read the registry at `12-project-specific/package-names.md`.
+2. Reject a stem that is `active` or `retired`. A `reference` row may be proposed; it is not
+   reserved.
+3. Propose the stem to the operator with its two components, its domain, and the three derived
+   identities. Wait for explicit acceptance. An agent MUST NOT accept its own name.
+
+After acceptance, record the stem in `MASTER_BUILD_SPECIFICATION.md` and add it to the canonical
+registry (or promote its `reference` row to `active`) in the same change. In a consumer project,
+send the new row to the manifesting repository through a pull request; a private ledger that drifts
+from the canonical file is not a registry.
+
+A package name that breaks the shape, reuses an `active` or `retired` stem, or skips operator
+acceptance is a fatal error. STOP before creating or renaming the package. Detail:
+`01-governance.md` invariant 15 and `11-forbidden-behavior.md` section 9.
 
 ## 6. Skill and module names
 
@@ -102,6 +144,10 @@ model is a file of its own:
 - `manager`, `service` as a suffix when a domain noun would be clearer.
 - Abbreviations that are not established in the project.
 - Names that encode a temporary state (`new`, `old`, `v2`) without a migration reason.
+- A package stem that is not a two-word compound that reads as a fruit, tree, flower, food, or drink
+  name.
+- A package stem that is `active` or `retired` in `12-project-specific/package-names.md`.
+- A company, product, or framework name used as a package stem.
 
 ## 9. Verification
 
@@ -109,5 +155,7 @@ model is a file of its own:
 - Every file under `src/models/` is a model; every other source file holds one implementation and is
   named after it.
 - Package names use all three identities correctly.
+- Every package stem is a two-word food or botanical compound, was not `active` or `retired` in the
+  registry before acceptance, and is recorded as `active` after it.
 - No generic catch-all module was introduced.
 - Cross-references to renamed modules were updated everywhere.

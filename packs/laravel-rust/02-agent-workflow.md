@@ -23,7 +23,7 @@ Scope: GLOBAL. The mandatory sequence for every task, plus decision trees for co
 | Job, event, schedule, workflow | `19-data-reliability.md`, skill `queues-and-workflows` |
 | Inertia page or React component | `14-frontend.md`, `20-frontend-and-contracts.md`, skill `inertia-frontend` |
 | Tests | `06-testing.md`, skill `testing-laravel-rust-apps` |
-| Package creation | `12-project-specific/everything-laravel-rust.md`, skill `creating-laravel-rust-packages` |
+| Package creation | `12-project-specific/everything-laravel-rust.md`, `12-project-specific/package-names.md`, skill `creating-laravel-rust-packages` |
 | Framework upgrade | `21-state-delivery-environment.md`, skill `upgrading-laravel-rust` |
 
 ### Step 2 — Read version-matched docs
@@ -157,6 +157,10 @@ check.
 
 ### Package checklist
 
+- [ ] Stem accepted by the operator: two concatenated words that read as a fruit, tree, flower,
+      food, or drink name, and not `active` or `retired` in `12-project-specific/package-names.md`
+      before acceptance.
+- [ ] Registry row added or promoted to `active` with the accepted stem.
 - [ ] Template copied and initialized with the template's initialization script.
 - [ ] Sample domain replaced.
 - [ ] Provider registrations updated.

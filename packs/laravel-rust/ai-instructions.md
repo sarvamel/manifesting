@@ -38,6 +38,14 @@
 > build or lint pass. Fix the cause, or stop and report the warning. Silencing a warning to get
 > green output is a fatal error, not a style choice. Detail: `01-governance.md` invariant 14,
 > `04-coding-standards.md` section 1, and `11-forbidden-behavior.md` section 10.
+>
+> **PACKAGE CRATE NAMES ARE TWO-WORD FOOD OR BOTANICAL COMPOUNDS.** A package crate stem MUST be
+> exactly two concatenated lowercase words that read as a fruit, tree, flower, food, or drink name,
+> for example `nanasmuda` or `matchalatte`, and MUST NOT be `active` or `retired` in
+> `12-project-specific/package-names.md` before the operator accepts it. The crate is
+> `<stem>-laravel`, the repository is `<stem>-laravel-rust`, and the self-reference is `<stem>`.
+> A name that breaks this rule is a fatal error: STOP before creating or renaming the package.
+> Detail: `05-naming.md` section 5.1 and `01-governance.md` invariant 15.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 
@@ -69,7 +77,7 @@ the docs for the version the consumer actually installed.
 | `02-agent-workflow.md` | Mandatory workflow and decision points, from spec check to diff review. |
 | `03-architecture.md` | Application and package structure, handler/action/service/job boundaries, dependency direction. |
 | `04-coding-standards.md` | Rust style, error handling, comments, formatting, clippy. |
-| `05-naming.md` | Names for types, functions, files, routes, env prefixes, and the three package identities. |
+| `05-naming.md` | Names for types, functions, files, routes, env prefixes, the mandatory two-word package stem, and the three package identities. |
 | `06-testing.md` | Feature tests, fakes, database isolation, direct job/schedule tests, package matrix. |
 | `07-security.md` | Authentication, authorization, validation, secrets, mass assignment, SQL, rate limits. |
 | `08-git.md` | Branching, concise conventional commits, PR-only main, git init, upgrade hygiene. |
@@ -78,6 +86,7 @@ the docs for the version the consumer actually installed.
 | `11-forbidden-behavior.md` | Explicit prohibitions; single source of truth for MUST NOT. |
 | `12-project-specific/laravel-rust-skeleton.md` | Invariants of the `laravel/rust` skeleton. |
 | `12-project-specific/everything-laravel-rust.md` | Package creation with the everything template. |
+| `12-project-specific/package-names.md` | Canonical ledger of accepted two-word package stems. |
 | `12-project-specific/canonical-snippets.md` | Verbatim snippet bank with evidence anchors. |
 | `13-database.md` | Models, typed queries, relationships, migrations, factories. |
 | `14-frontend.md` | Inertia v3, React, TypeScript, Tailwind v4. |
@@ -246,6 +255,9 @@ Before claiming completion, answer YES to all:
 - Did the applicable quality gates run and pass?
 - Did the operator explicitly confirm the registry publish for this exact crate and version (when
   the task publishes)?
+- When the task creates or renames a package, is the stem a two-word fruit, tree, flower, food, or
+  drink name that was not `active` or `retired` in the registry before acceptance and is recorded
+  as `active` after it?
 - Is the diff limited to the requested scope?
 - Does the report state what was not run?
 
@@ -267,6 +279,7 @@ Before claiming completion, answer YES to all:
 | Models and migrations | `13-database.md`, skill `database-and-models` |
 | Inertia and React | `14-frontend.md`, `20-frontend-and-contracts.md`, skill `inertia-frontend` |
 | Package creation | `12-project-specific/everything-laravel-rust.md`, skill `creating-laravel-rust-packages` |
+| Package crate naming | `05-naming.md` section 5.1, `12-project-specific/package-names.md` |
 | Registry publish confirmation | `21-state-delivery-environment.md` section 6, `11-forbidden-behavior.md` section 9 |
 | Upgrade | skill `upgrading-laravel-rust`, `21-state-delivery-environment.md` |
 | Verbatim examples | `12-project-specific/canonical-snippets.md` |

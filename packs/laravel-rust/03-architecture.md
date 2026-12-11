@@ -148,7 +148,7 @@ use laravel::Application;
 
 Application::configure()
     .with_providers(|providers| {
-        providers.add(acme_laravel::AcmeServiceProvider);
+        providers.add(nanasmuda_laravel::NanasmudaServiceProvider);
     })
 ```
 
