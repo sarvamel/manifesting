@@ -41,11 +41,12 @@
 >
 > **PACKAGE CRATE NAMES ARE TWO-WORD FOOD OR BOTANICAL COMPOUNDS.** A package crate stem MUST be
 > exactly two concatenated lowercase words that read as a fruit, tree, flower, food, or drink name,
-> for example `nanasmuda` or `matchalatte`, and MUST NOT be `active` or `retired` in
-> `12-project-specific/package-names.md` before the operator accepts it. The crate is
-> `<stem>-laravel`, the repository is `<stem>-laravel-rust`, and the self-reference is `<stem>`.
-> A name that breaks this rule is a fatal error: STOP before creating or renaming the package.
-> Detail: `05-naming.md` section 5.1 and `01-governance.md` invariant 15.
+> for example `nanasmuda` or `matchalatte`, and MUST pass the naturalness screen: absurd in
+> combination, natural in grammar (`kopisusu` passes, `durianterbang` fails). It MUST NOT be
+> `active` or `retired` in `12-project-specific/package-names.md` before the operator accepts it.
+> The crate is `<stem>-laravel`, the repository is `<stem>-laravel-rust`, and the self-reference is
+> `<stem>`. A name that breaks this rule is a fatal error: STOP before creating or renaming the
+> package. Detail: `05-naming.md` section 5.1 and `01-governance.md` invariant 15.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 
@@ -86,7 +87,7 @@ the docs for the version the consumer actually installed.
 | `11-forbidden-behavior.md` | Explicit prohibitions; single source of truth for MUST NOT. |
 | `12-project-specific/laravel-rust-skeleton.md` | Invariants of the `laravel/rust` skeleton. |
 | `12-project-specific/everything-laravel-rust.md` | Package creation with the everything template. |
-| `12-project-specific/package-names.md` | Canonical ledger of accepted two-word package stems. |
+| `12-project-specific/package-names.md` | Canonical ledger and naturalness screen for two-word package stems. |
 | `12-project-specific/canonical-snippets.md` | Verbatim snippet bank with evidence anchors. |
 | `13-database.md` | Models, typed queries, relationships, migrations, factories. |
 | `14-frontend.md` | Inertia v3, React, TypeScript, Tailwind v4. |
@@ -256,8 +257,8 @@ Before claiming completion, answer YES to all:
 - Did the operator explicitly confirm the registry publish for this exact crate and version (when
   the task publishes)?
 - When the task creates or renames a package, is the stem a two-word fruit, tree, flower, food, or
-  drink name that was not `active` or `retired` in the registry before acceptance and is recorded
-  as `active` after it?
+  drink name that passes the naturalness screen, was not `active` or `retired` in the registry before
+  acceptance, and is recorded as `active` after it?
 - Is the diff limited to the requested scope?
 - Does the report state what was not run?
 

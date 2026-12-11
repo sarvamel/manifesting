@@ -158,8 +158,8 @@ check.
 ### Package checklist
 
 - [ ] Stem accepted by the operator: two concatenated words that read as a fruit, tree, flower,
-      food, or drink name, and not `active` or `retired` in `12-project-specific/package-names.md`
-      before acceptance.
+      food, or drink name, pass the naturalness screen (absurd in combination, natural in grammar),
+      and are not `active` or `retired` in `12-project-specific/package-names.md` before acceptance.
 - [ ] Registry row added or promoted to `active` with the accepted stem.
 - [ ] Template copied and initialized with the template's initialization script.
 - [ ] Sample domain replaced.

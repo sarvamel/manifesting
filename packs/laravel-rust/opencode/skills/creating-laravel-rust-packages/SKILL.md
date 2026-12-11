@@ -42,10 +42,12 @@ scripts/init-package.sh nanasmuda-laravel nanasmuda
 ```
 
 The stem MUST be exactly two concatenated lowercase words that read as a fruit, tree, flower, food,
-or drink name (`nanasmuda`, `matchalatte`, `darkcocho`), and MUST NOT be `active` or `retired` in the
-package-name registry before the operator accepts it. Read `05-naming.md` section 5.1 and
-`12-project-specific/package-names.md` before proposing a name, and record the accepted stem as
-`active` after confirmation. A name that breaks this rule is a fatal error: stop before scaffolding.
+or drink name (`nanasmuda`, `matchalatte`, `darkcocho`), pass the naturalness screen (absurd in
+combination, natural in grammar; `kopisusu` passes, `durianterbang` fails), and MUST NOT be `active`
+or `retired` in the package-name registry before the operator accepts it. Read `05-naming.md`
+section 5.1 and `12-project-specific/package-names.md` before proposing a name, and record the
+accepted stem as `active` after confirmation. A name that breaks this rule is a fatal error: stop
+before scaffolding.
 
 Keep the three names distinct:
 

@@ -28,7 +28,10 @@ A package stem MUST:
 - read as an edible or botanical compound, not as a company, product, or framework name. The
   operator decides whether a pairing is absurd enough; prefer the surprising pairing over the tidy
   one;
-- be absent from the `active` and `retired` rows in section 4. Those stems are never reused; a
+- pass the naturalness screen in section 3: absurd in combination, natural in grammar, and readable
+  as a plausible dish, drink, preparation, or produce variety (`kopisusu`, `tempekecap`,
+  `jambupotong`), never as word salad or a fantasy phrase (`durianterbang`, `nasikaca`);
+- be absent from the `active` and `retired` rows in section 5. Those stems are never reused; a
   `reference` row is an idea, not a reservation, and may be proposed for acceptance.
 
 The template fixes the suffix. The three identities derive from one accepted stem:
@@ -43,16 +46,40 @@ The template fixes the suffix. The three identities derive from one accepted ste
 `nanasmuda` becomes `NanasmudaServiceProvider`, not `NanasMudaServiceProvider`. The two-word split is
 semantic, not visible in the identifier.
 
-## 3. Propose and accept a name
+## 3. Naturalness screen
 
-1. Read section 4 and reject any stem that is `active` or `retired`. A `reference` row may be
+Shape and domain are not enough. A stem MUST also pass the naturalness screen: absurd in
+combination, natural in grammar. A native speaker must read it as something a person could order,
+buy at a market, or name as a produce variety.
+
+PASS: `kopisusu` (coffee with milk), `ayamgoreng` (fried chicken), `tempekecap` (tempeh in soy
+sauce), `jambupotong` (cut guava), `kopijahe` (ginger coffee).
+
+FAIL: `durianterbang` (`terbang` = to fly: not edible, not a preparation or an attribute of
+durian), `nasikaca` (`kaca` = glass: inedible).
+
+Check the second word. It must be one of:
+
+- edible (`susu`, `kecap`, `jahe`, `gula`);
+- a preparation (`goreng`, `bakar`, `panggang`, `potong`);
+- a natural state or attribute (`muda`, `merah`, `manis`, `biru`);
+- a complementary ingredient that naturally pairs with the first word (`susu` with `kopi`, `jahe`
+  with `kopi`).
+
+Random juxtaposition, fantasy images, animals, objects, and abstract nouns fail even when the shape
+is correct. A real dish, drink, or variety name passes even when the pairing surprises
+(`tempekecap`, `jambupotong`). Absurdity is the goal; word salad is not.
+
+## 4. Propose and accept a name
+
+1. Read section 5 and reject any stem that is `active` or `retired`. A `reference` row may be
    proposed; it is not reserved.
 2. Pick two components that form a fruit, tree, flower, food, or drink compound and join them.
-   Check the shape with the command in section 5.
+   Check the shape and the naturalness screen before proposing.
 3. Propose the stem to the operator with its two components, its domain, and the three derived
    identities. Wait for explicit acceptance. An agent MUST NOT accept its own name.
 4. After acceptance, record the stem in `MASTER_BUILD_SPECIFICATION.md` and add the row to
-   section 4 in the same change. If a `reference` row already carries the stem, change its status to
+   section 5 in the same change. If a `reference` row already carries the stem, change its status to
    `active` and set the acceptance date instead of adding a duplicate.
 5. Initialize the package with `scripts/init-package.sh <stem>-laravel <stem>`.
 
@@ -65,7 +92,7 @@ A crate name that breaks the shape, reuses an `active` or `retired` stem, or ski
 acceptance is a fatal error. STOP before creating or renaming the package. Detail: `05-naming.md`
 section 5.1, `01-governance.md` invariant 15, and `11-forbidden-behavior.md` section 9.
 
-## 4. Names
+## 5. Names
 
 | Stem | Components | Domain | Crate | Note | Status | Accepted |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,14 +105,12 @@ section 5.1, `01-governance.md` invariant 15, and `11-forbidden-behavior.md` sec
 | `thaitea` | thai + tea | drink | `thaitea-laravel` | operator | active | 2026-12-11 |
 | `darkcocho` | dark + cocho | food | `darkcocho-laravel` | operator | active | 2026-12-11 |
 | `everythingbagel` | everything + bagel | food | `everythingbagel-laravel` | ecosystem idea | reference | 2026-12-11 |
-| `depotduren` | depot + duren | fruit | `depotduren-laravel` | ecosystem idea | reference | 2026-12-11 |
-| `manifestmochi` | manifest + mochi | food | `manifestmochi-laravel` | ecosystem idea | reference | 2026-12-11 |
-| `sarvamelon` | sarva + melon | fruit | `sarvamelon-laravel` | ecosystem idea | reference | 2026-12-11 |
 
-Rows marked `ecosystem idea` take a word from an ecosystem name (`everything-laravel-rust`,
-`depot-laravel-rust`, `manifesting`, `sarvamel`) and pair it with a food or botanical word. They are
-inspiration, not reserved names. The ledger records the stem, not the source repository, so a
-package repository never names a package above it (`01-governance.md` invariant 13).
+`everythingbagel` takes `everything` as a modifier, the real name of a bagel style, so it passes the
+naturalness screen. The earlier ideas `depotduren`, `manifestmochi`, and `sarvamelon` were removed:
+`depot` is a place, `manifest` an abstract noun, and `sarva` a fragment, so each fails the
+naturalness screen. The ledger records the stem, not the source repository, so a package repository
+never names a package above it (`01-governance.md` invariant 13).
 
 Status values:
 
@@ -98,7 +123,7 @@ Status values:
 The date column records when the stem was accepted or, for a `reference` row, when it was recorded,
 in `YYYY-MM-DD`.
 
-## 5. Shape and registry check
+## 6. Shape and registry check
 
 Run from the manifesting repository root before proposing a stem:
 
@@ -116,12 +141,14 @@ A ledger hit is not automatically a rejection. Read the row: `active` or `retire
 The two-word split and the domain are a semantic check: read the stem and name the two components.
 The shape check cannot see a missing second word.
 
-## 6. Verification
+## 7. Verification
 
 - The stem matches `^[a-z]+$` and holds exactly two concatenated words. The registry row records the
   split.
 - The compound reads as a fruit, tree, flower, food, or drink name, and the registry row records the
   split.
+- The stem passes the naturalness screen: the second word is edible, a preparation, a natural state,
+  or a complementary ingredient.
 - The stem was not `active` or `retired` before acceptance, and the row became `active` after it.
 - The crate, repository, and self-reference derive from the same accepted stem.
 - `just test-template` passes after the rename or initialization.

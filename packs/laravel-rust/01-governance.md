@@ -82,13 +82,14 @@ These MUST hold in every project using this pack:
     within scope, STOP and report the warning; suppression is a fatal error.
     Contract clause: `04-coding-standards.md` section 1 and `11-forbidden-behavior.md` section 10.
 15. **Two-word package stems.** A package crate stem MUST be exactly two concatenated words that
-    read as a fruit, tree, flower, food, or drink name, lowercase letters only, and MUST NOT be
-    `active` or `retired` in the canonical registry before the operator accepts it. The crate is
-    `<stem>-laravel`, the repository is `<stem>-laravel-rust`, and the self-reference is `<stem>`. A
-    name that breaks the shape, reuses an `active` or `retired` stem, or skips operator acceptance
-    is a fatal error; STOP before creating or renaming the package. Contract clause:
-    `05-naming.md` section 5.1, `12-project-specific/package-names.md`, and
-    `11-forbidden-behavior.md` section 9.
+    read as a fruit, tree, flower, food, or drink name, pass the naturalness screen (absurd in
+    combination, natural in grammar; `kopisusu` passes, `durianterbang` fails), use lowercase
+    letters only, and MUST NOT be `active` or `retired` in the canonical registry before the
+    operator accepts it. The crate is `<stem>-laravel`, the repository is `<stem>-laravel-rust`,
+    and the self-reference is `<stem>`. A name that breaks the shape, fails the naturalness screen,
+    reuses an `active` or `retired` stem, or skips operator acceptance is a fatal error; STOP before
+    creating or renaming the package. Contract clause: `05-naming.md` section 5.1,
+    `12-project-specific/package-names.md`, and `11-forbidden-behavior.md` section 9.
 
 ## 5. Conflict resolution protocol
 

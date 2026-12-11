@@ -34,8 +34,9 @@ Rules:
   `name = "everything-laravel"`.
 - Names must be kebab-case (`^[a-z][a-z0-9-]*$`).
 - The stem MUST be exactly two concatenated words that read as a fruit, tree, flower, food, or drink
-  name, accepted by the operator, and not `active` or `retired` in `package-names.md` before
-  acceptance. Detail: `05-naming.md` section 5.1.
+  name, pass the naturalness screen (`kopisusu` yes, `durianterbang` no), be accepted by the
+  operator, and not be `active` or `retired` in `package-names.md` before acceptance. Detail:
+  `05-naming.md` section 5.1.
 - The self-reference defaults to the crate name with a trailing `-laravel` removed.
 - Pass the self-reference explicitly when the default is wrong:
   `scripts/init-package.sh nanasmuda-laravel nanasmuda`.

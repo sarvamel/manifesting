@@ -50,7 +50,8 @@ scripts/init-package.sh nanasmuda-laravel nanasmuda
 ```
 
 A package stem is two concatenated words that read as a fruit, tree, flower, food, or drink name;
-check `05-naming.md` section 5.1 and `12-project-specific/package-names.md` before proposing a name.
+it must also pass the naturalness screen (absurd in combination, natural in grammar). Check
+`05-naming.md` section 5.1 and `12-project-specific/package-names.md` before proposing a name.
 
 The template pins `laravel-rust` 0.1.6. The skeleton skills in this folder were captured against
 `laravel-rust` 0.3. Before applying an API from a skill to the template, run the docs-path script

@@ -69,7 +69,7 @@ second argument when that default is wrong.
 Organization policy, source: operator instruction (2026-12-11). This rule is not framework-derived.
 
 A package stem MUST be exactly two words, concatenated with no separator, lowercase ASCII letters
-only, and MUST read as a fruit, tree, flower, food, or drink name.
+only, MUST read as a fruit, tree, flower, food, or drink name, and MUST pass the naturalness screen.
 
 - Shape: `^[a-z]+$`. No hyphen, underscore, space, digit, or uppercase letter inside the stem.
 - The two-word split is semantic, not visible in the string: `nanasmuda` is `nanas` + `muda`,
@@ -80,13 +80,17 @@ only, and MUST read as a fruit, tree, flower, food, or drink name.
 - The stem MUST read as an edible or botanical compound, not as a company, product, or framework
   name. Prefer the surprising pairing over the tidy one; the operator decides whether a pairing is
   absurd enough.
+- The stem MUST pass the naturalness screen: absurd in combination, natural in grammar. The second
+  word must be edible, a preparation (`goreng`, `bakar`, `potong`), a natural state or attribute
+  (`muda`, `merah`, `manis`), or a complementary ingredient (`susu`, `jahe`, `kecap`). `kopisusu`,
+  `tempekecap`, and `jambupotong` pass; `durianterbang` and `nasikaca` fail. Word salad is not
+  absurdity.
 - The template fixes the suffix: crate `<stem>-laravel`, repository `<stem>-laravel-rust`,
   self-reference `<stem>`. The two-word rule applies to the stem, not to the `-laravel` suffix.
 
 Accepted examples from the registry: `nanasmuda`, `salakpondoh`, `ayamgoreng`, `butterscotch`,
-`matchalatte`, `manggoyakult`, `thaitea`, `darkcocho`. The registry also lists `reference` ideas
-derived from ecosystem names (`everythingbagel`, `depotduren`, `manifestmochi`, `sarvamelon`); they
-are inspiration, not reserved stems.
+`matchalatte`, `manggoyakult`, `thaitea`, `darkcocho`. The registry also lists the `reference` idea
+`everythingbagel`; it is inspiration, not a reserved stem.
 
 Before proposing a stem:
 
@@ -146,6 +150,8 @@ model is a file of its own:
 - Names that encode a temporary state (`new`, `old`, `v2`) without a migration reason.
 - A package stem that is not a two-word compound that reads as a fruit, tree, flower, food, or drink
   name.
+- A stem that fails the naturalness screen: an inedible, animal, object, or abstract second word, or
+  word salad (`durianterbang`, `nasikaca`).
 - A package stem that is `active` or `retired` in `12-project-specific/package-names.md`.
 - A company, product, or framework name used as a package stem.
 
@@ -155,7 +161,7 @@ model is a file of its own:
 - Every file under `src/models/` is a model; every other source file holds one implementation and is
   named after it.
 - Package names use all three identities correctly.
-- Every package stem is a two-word food or botanical compound, was not `active` or `retired` in the
-  registry before acceptance, and is recorded as `active` after it.
+- Every package stem is a two-word food or botanical compound, passes the naturalness screen, was not
+  `active` or `retired` in the registry before acceptance, and is recorded as `active` after it.
 - No generic catch-all module was introduced.
 - Cross-references to renamed modules were updated everywhere.

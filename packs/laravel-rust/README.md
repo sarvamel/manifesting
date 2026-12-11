@@ -39,7 +39,7 @@ project confirms them. Real project code wins over this pack.
 | `01-*.md` … `21-*.md` | Instruction modules (01–11 and 13–21). |
 | `12-project-specific/laravel-rust-skeleton.md` | Skeleton invariants. |
 | `12-project-specific/everything-laravel-rust.md` | Package template workflow. |
-| `12-project-specific/package-names.md` | Canonical ledger of accepted two-word package stems. |
+| `12-project-specific/package-names.md` | Canonical ledger and naturalness screen for two-word package stems. |
 | `12-project-specific/canonical-snippets.md` | Verbatim snippet bank with anchors. |
 | `opencode/skills/` | Eight skills vendored from `laravel/rust` plus one package-creation skill authored here. |
 
@@ -80,10 +80,11 @@ scripts/init-package.sh nanasmuda-laravel nanasmuda
 
 Read `12-project-specific/everything-laravel-rust.md` and load the
 `creating-laravel-rust-packages` skill before changing the provider or tests. A package stem is two
-concatenated words that read as a fruit, tree, flower, food, or drink name; read
-`05-naming.md` section 5.1 and check `12-project-specific/package-names.md` before proposing a name.
-The template test (`just test-template`) proves that renaming still builds; run it after name
-changes.
+concatenated words that read as a fruit, tree, flower, food, or drink name, and it must pass the
+naturalness screen (absurd in combination, natural in grammar; `kopisusu` passes, `durianterbang`
+fails). Read `05-naming.md` section 5.1 and check `12-project-specific/package-names.md` before
+proposing a name. The template test (`just test-template`) proves that renaming still builds; run it
+after name changes.
 
 ## Limits
 

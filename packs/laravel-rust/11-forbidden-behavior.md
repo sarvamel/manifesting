@@ -86,6 +86,8 @@ cross-reference it.
 - MUST NOT run the template initialization script in the pristine template checkout.
 - MUST NOT create or rename a package crate whose stem is not exactly two concatenated lowercase
   words that read as a fruit, tree, flower, food, or drink name.
+- MUST NOT use a stem that fails the naturalness screen: an inedible, animal, object, or abstract
+  second word, or word salad (`durianterbang`, `nasikaca`).
 - MUST NOT reuse a stem that is `active` or `retired` in `12-project-specific/package-names.md`, or a
   trivial mutation of one.
 - MUST NOT treat a package name as accepted before the operator confirms it and the name is recorded
