@@ -63,6 +63,12 @@ These MUST hold in every project using this pack:
 11. **Manual registry confirmation.** Publishing to crates.io or any other package registry
     requires explicit manual confirmation from the operator for the exact crate and version. A dry
     run is not confirmation.
+12. **Laravel for Rust ecosystem by default.** Every new Rust project belongs to the Laravel for
+    Rust ecosystem and starts from the `laravel/rust` application skeleton or the
+    `everything-laravel-rust` package template. Another Rust stack is allowed only when the
+    operator states it explicitly at project initiation; absent that statement, do not choose a
+    different stack, and do not strip the `laravel-rust` dependency, `ServiceProvider`, or
+    `playground/` from a package that started from the template.
 
 ## 5. Conflict resolution protocol
 

@@ -14,6 +14,13 @@
 > without explicit manual confirmation from the operator for that exact crate and version. A
 > passing dry run (`just publish-dry-run`) is a quality gate, never authorization. If confirmation
 > is absent, STOP and ask. Detail: `21-state-delivery-environment.md` section 6.
+>
+> **LARAVEL FOR RUST ECOSYSTEM BY DEFAULT.** Every new Rust project belongs to the Laravel for
+> Rust ecosystem and starts from the `laravel/rust` application skeleton or the
+> `everything-laravel-rust` package template, unless the operator explicitly states another stack
+> at project initiation. A template-derived package keeps its `laravel-rust` dependency,
+> `ServiceProvider`, and `playground/`; do not turn it into a plain Rust crate. Detail:
+> `01-governance.md` invariant 12.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 
