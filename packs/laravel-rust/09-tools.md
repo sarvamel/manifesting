@@ -93,6 +93,10 @@ just db-down
 
 `just ci-full` needs Docker for PostgreSQL, MySQL, and the template test.
 
+`just publish-dry-run` builds and checks the package without publishing. It is not authorization to
+publish; an actual registry publish needs the operator's manual confirmation for the exact crate and
+version (`21-state-delivery-environment.md` section 6).
+
 ## 7. Version control
 
 ```sh

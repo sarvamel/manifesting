@@ -24,6 +24,12 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
 
 ### Changed
 
+- Pack `laravel-rust`: rilis ke registry (crates.io atau registry lain) wajib konfirmasi manual
+  operator untuk crate dan versi yang tepat sebelum `cargo publish`, tag pemicu publish, atau
+  `PUBLISH_CRATE=true`; dry run bukan otorisasi. Aturan ditambahkan di konstitusi,
+  `01-governance.md`, `02-agent-workflow.md`, `08-git.md`, `09-tools.md`, `10-quality-gates.md`,
+  `11-forbidden-behavior.md`, `21-state-delivery-environment.md`, modul template, dan skill
+  `creating-laravel-rust-packages`.
 - `README.md`, `AGENTS.md`, `ARCHITECT-GUIDE.md`, dan `VISION.md` ditulis ulang ke
   model dua lapisan tanpa engine CLI: adopsi manual oleh proyek konsumen, quality gates
   tinggal health-check, markdownlint, shellcheck, dan `bash -n`.

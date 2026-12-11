@@ -58,6 +58,10 @@ just publish-dry-run
 Run `just ci` for the pull-request set and `just ci-full` when Docker is available. `just
 test-template` is mandatory after changing names, provider wiring, or the initialization script.
 
+A dry run is not publish authorization. Publishing to a registry is a separate step that requires
+explicit manual confirmation from the operator for the exact crate and version; see
+`21-state-delivery-environment.md` section 6.
+
 ## 6. Upgrade gates
 
 After a framework upgrade:
@@ -112,6 +116,7 @@ Do not say "all tests pass" when only a subset ran.
 - [ ] Spec read and updated if needed.
 - [ ] Version-matched docs read for every framework API used.
 - [ ] Applicable gates pass.
+- [ ] Registry publish confirmed by the operator for the exact crate and version (when publishing).
 - [ ] Boundary tests exist.
 - [ ] Diff reviewed.
 - [ ] Report names what was not run.

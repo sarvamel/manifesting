@@ -7,6 +7,13 @@
 > Never infer a Laravel for Rust API from Laravel PHP, Axum, or another Rust framework. If
 > `MASTER_BUILD_SPECIFICATION.md` is missing from a greenfield project, STOP and interview the
 > operator before writing code.
+>
+> **REGISTRY PUBLISH REQUIRES MANUAL CONFIRMATION.** Publishing to crates.io or any other package
+> registry is an irreversible, operator-gated action. An agent MUST NOT run `cargo publish`, set
+> `PUBLISH_CRATE=true`, push a release tag that triggers a publish workflow, or merge a publish PR
+> without explicit manual confirmation from the operator for that exact crate and version. A
+> passing dry run (`just publish-dry-run`) is a quality gate, never authorization. If confirmation
+> is absent, STOP and ask. Detail: `21-state-delivery-environment.md` section 6.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 
@@ -213,6 +220,8 @@ Before claiming completion, answer YES to all:
 - Are migrations forward-only and safe for the target database?
 - Do tests cover the behavior and the boundary cases in `15-edge-cases.md`?
 - Did the applicable quality gates run and pass?
+- Did the operator explicitly confirm the registry publish for this exact crate and version (when
+  the task publishes)?
 - Is the diff limited to the requested scope?
 - Does the report state what was not run?
 
@@ -234,6 +243,7 @@ Before claiming completion, answer YES to all:
 | Models and migrations | `13-database.md`, skill `database-and-models` |
 | Inertia and React | `14-frontend.md`, `20-frontend-and-contracts.md`, skill `inertia-frontend` |
 | Package creation | `12-project-specific/everything-laravel-rust.md`, skill `creating-laravel-rust-packages` |
+| Registry publish confirmation | `21-state-delivery-environment.md` section 6, `11-forbidden-behavior.md` section 9 |
 | Upgrade | skill `upgrading-laravel-rust`, `21-state-delivery-environment.md` |
 | Verbatim examples | `12-project-specific/canonical-snippets.md` |
 | Missing spec | `MASTER_BUILD_SPECIFICATION.md` protocol above |

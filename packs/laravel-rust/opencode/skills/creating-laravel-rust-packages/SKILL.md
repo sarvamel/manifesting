@@ -149,6 +149,10 @@ Decide the product path before the first release:
   after testing, run the full checks, inspect `cargo package --list`, and tag `vX.Y.Z` only after
   the dry run passes.
 
+Publishing is manual and irreversible: get explicit confirmation from the operator for the exact
+crate and version before tagging for publish, running `cargo publish`, or enabling the publish job.
+A dry run is not confirmation.
+
 `cargo package --list` must include `src/`, `database/migrations/`, `resources/views/`, `public/`,
 `docs/`, `README.md`, `LICENSE.md`, `CHANGELOG.md`, and `build.rs`. It must exclude `target/`,
 `.env`, and `playground/`.
@@ -161,6 +165,8 @@ Decide the product path before the first release:
 - Do not edit or rename a migration that has already run; write a forward migration.
 - Do not skip `just test-template` after changing names or provider wiring; it is the check that
   proves renaming still builds.
+- Do not publish, tag for publish, or set `PUBLISH_CRATE=true` without the operator's confirmation
+  for that exact version.
 - Do not claim a release is ready without `just ci-full` when Docker is available.
 
 ## Report

@@ -86,6 +86,9 @@ cross-reference it.
 - MUST NOT run the template initialization script in the pristine template checkout.
 - MUST NOT add a database driver feature to the package's default dependency set.
 - MUST NOT publish a package without a passing dry run.
+- MUST NOT publish to crates.io or any other registry, set `PUBLISH_CRATE=true`, push a publish
+  tag, or merge a publish PR without explicit manual confirmation from the operator for that exact
+  crate and version. A dry run is not confirmation.
 - MUST NOT commit `playground/.env`.
 - MUST NOT tag a version that has not passed `just test-template`.
 

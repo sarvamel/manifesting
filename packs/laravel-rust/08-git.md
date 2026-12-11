@@ -89,6 +89,9 @@ Exclude:
 - Package releases follow `12-project-specific/everything-laravel-rust.md` and the template's
   release guide.
 - Tag a version only after the dry run passes; a crates.io version cannot be replaced.
+- Publishing to a registry is a separate, operator-gated step. Do not run `cargo publish`, set
+  `PUBLISH_CRATE=true`, or push a tag that starts a publish workflow until the operator confirms
+  that exact crate and version. Detail: `21-state-delivery-environment.md` section 6.
 - Keep `CHANGELOG.md`, `Cargo.toml`, and the tag in sync.
 
 ## 8. Verification

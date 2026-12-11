@@ -163,3 +163,4 @@ check.
 - [ ] Tests pass on SQLite.
 - [ ] PostgreSQL, MySQL, playground, and template tests run when available.
 - [ ] Release path chosen.
+- [ ] Operator confirmed the registry publish for this exact crate and version (when publishing).

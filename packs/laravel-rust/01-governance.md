@@ -60,6 +60,9 @@ These MUST hold in every project using this pack:
 9. **Test isolation.** Tests use the project's isolated test database and factories; no manual table
    cleanup.
 10. **Honest verification.** A report states which gates ran and which did not.
+11. **Manual registry confirmation.** Publishing to crates.io or any other package registry
+    requires explicit manual confirmation from the operator for the exact crate and version. A dry
+    run is not confirmation.
 
 ## 5. Conflict resolution protocol
 

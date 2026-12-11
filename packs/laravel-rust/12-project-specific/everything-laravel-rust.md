@@ -226,9 +226,12 @@ Choose one before the first release.
 - Bump `version` and add a `CHANGELOG.md` entry.
 - Raise the `laravel-rust` floor only after testing against the new release.
 - Run the full checks, then `cargo package -p <crate> --list`.
+- Stop and get explicit manual confirmation from the operator for this exact version before tagging
+  or publishing.
 - Tag `vX.Y.Z`; the workflow verifies the tag against `Cargo.toml`.
-- Publishing to crates.io requires the `CARGO_REGISTRY_TOKEN` secret and `PUBLISH_CRATE=true`; without
-  the variable the workflow stops at the GitHub release.
+- Publishing to crates.io requires the `CARGO_REGISTRY_TOKEN` secret and `PUBLISH_CRATE=true`; the
+  agent does not set `PUBLISH_CRATE=true` or enable the publish job without the operator's
+  confirmation for this version.
 
 The archive must include `src/`, `database/migrations/`, `resources/views/`, `public/`, `docs/`,
 `README.md`, LICENSE.md, `CHANGELOG.md`, and `build.rs`. It must exclude `target/`, `.env`, and
@@ -241,6 +244,7 @@ The archive must include `src/`, `database/migrations/`, `resources/views/`, `pu
 - Committing `playground/.env` or a temporary crate patch.
 - Skipping `just test-template` after a rename.
 - Tagging without a passing dry run.
+- Publishing or tagging for publish before the operator confirms the exact version.
 - Assuming the template's `laravel-rust` version matches the newest docs.
 
 ## 10. Checklist
