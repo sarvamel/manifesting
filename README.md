@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="manifesting" width="520">
+</p>
+
 # manifesting
 
 Authoring repository for OpenCode instruction sets ("packs"). Each pack is a self-contained
