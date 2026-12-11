@@ -60,12 +60,21 @@ Follow the `upgrading-laravel-rust` skill:
 
 ## 6. Release discipline
 
+> [!CRITICAL]
+> **REGISTRY PUBLISH IS MANUAL AND IRREVERSIBLE.** Publishing to crates.io or any other package
+> registry MUST be confirmed manually by the operator for the exact crate and version. An agent
+> MUST NOT run `cargo publish`, set `PUBLISH_CRATE=true`, push a release tag that triggers a
+> publish workflow, or merge a publish PR without that confirmation. A passing dry run is a gate,
+> never authorization. When confirmation is missing, STOP and ask; confirmation for one version
+> does not authorize the next. Detail: `11-forbidden-behavior.md` section 9.
+
 - Choose template-only or published-crate before the first release.
 - Raise the framework floor only after testing against the new release.
 - Run the dry run before tagging. A crates.io version cannot be replaced.
 - Inspect `cargo package --list` against the include list.
 - Keep `CHANGELOG.md`, the manifest version, and the tag in sync.
-- After publishing, check the registry page and docs build.
+- Publish only after the operator confirms the exact crate and version, then check the registry
+  page and docs build.
 
 ## 7. State transitions
 
@@ -106,5 +115,7 @@ drop what the project disproves, and move stable project-specific decisions into
 - Environment values flow through config.
 - The test suite matches the CI commands.
 - Upgrade and release steps followed in order.
+- Registry publish confirmed by the operator for the exact crate and version before any publish
+  step.
 - Lifecycle transitions are guarded and tested.
 - Delivery steps are reported.
