@@ -21,6 +21,15 @@
 > at project initiation. A template-derived package keeps its `laravel-rust` dependency,
 > `ServiceProvider`, and `playground/`; do not turn it into a plain Rust crate. Detail:
 > `01-governance.md` invariant 12.
+>
+> **DEPENDENCY PACKAGES DO NOT KNOW THEIR CONSUMERS.** A package MUST NOT reference, import,
+> link to, or document any package above it in the dependency graph. When you create a new
+> abstraction package while working on a higher-level package, the new lower-level package MUST
+> NOT know the higher-level package that consumes it: no consumer name in its `README`, docs,
+> comments, tests, or configuration. Dependencies point downward only; only the consumer may
+> name its dependencies. Violating this direction (a leaky abstraction) is a fatal design error,
+> not a documentation nit. Detail: `01-governance.md` invariant 13 and
+> `03-architecture.md` section 5.1.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 

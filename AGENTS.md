@@ -148,6 +148,13 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
     tanggung jawab → direktori di `03-architecture.md`. Aturan ini memastikan kode yang dihasilkan
     agent tidak menumpuk di satu direktori. `scripts/health-check.sh` menolak pack tanpa pola
     taksonomi di konstitusi (klausa 6).
+12. **Arah dependency package authoring (MUST)**: package dependency DILARANG mengenal package di
+    atasnya yang menggunakannya — tidak boleh menyebut, mengimpor, menautkan, atau mendokumentasikan
+    consumer di README, docs, komentar, test, atau konfigurasi. Saat membuat package abstraksi baru
+    sambil mengerjakan package yang lebih tinggi, package baru berada di bawah dan tidak boleh tahu
+    package tinggi tersebut. Hanya consumer yang boleh menyebut dependency-nya. Rujukan:
+    `packs/laravel-rust/01-governance.md` invariant 13 dan `packs/laravel-rust/03-architecture.md`
+    bagian 5.1.
 
 ### Enforcement (di repo ini)
 

@@ -69,6 +69,12 @@ These MUST hold in every project using this pack:
     operator states it explicitly at project initiation; absent that statement, do not choose a
     different stack, and do not strip the `laravel-rust` dependency, `ServiceProvider`, or
     `playground/` from a package that started from the template.
+13. **Downward-only package knowledge.** A package MUST NOT reference, import, link to, or
+    document any package above it in the dependency graph. When you create a new abstraction
+    package while working on a higher-level package, the new lower-level package MUST NOT know
+    the higher-level package that consumes it: no consumer name in its `README`, docs, comments,
+    tests, or configuration. Dependencies point downward only; only the consumer may name its
+    dependencies. Contract clause: `03-architecture.md` section 5.1.
 
 ## 5. Conflict resolution protocol
 
