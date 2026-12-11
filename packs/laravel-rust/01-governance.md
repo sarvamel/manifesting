@@ -75,6 +75,12 @@ These MUST hold in every project using this pack:
     the higher-level package that consumes it: no consumer name in its `README`, docs, comments,
     tests, or configuration. Dependencies point downward only; only the consumer may name its
     dependencies. Contract clause: `03-architecture.md` section 5.1.
+14. **Never silence the compiler.** A warning is a defect signal. Do not add `#[allow(...)]`,
+    `#![allow(...)]`, `#[expect(...)]`, module- or crate-level allow attributes, `RUSTFLAGS`/
+    `-A warnings`, `--cap-lints allow`, or a lowered lint level in `Cargo.toml`, CI, or a build
+    script to make a build or lint pass. Fix the warning's cause. If the fix cannot be made
+    within scope, STOP and report the warning; suppression is a fatal error.
+    Contract clause: `04-coding-standards.md` section 1 and `11-forbidden-behavior.md` section 10.
 
 ## 5. Conflict resolution protocol
 

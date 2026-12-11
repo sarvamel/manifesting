@@ -30,6 +30,14 @@
 > name its dependencies. Violating this direction (a leaky abstraction) is a fatal design error,
 > not a documentation nit. Detail: `01-governance.md` invariant 13 and
 > `03-architecture.md` section 5.1.
+>
+> **NEVER SILENCE THE COMPILER.** A compiler warning is a defect signal, not noise. An agent MUST
+> NOT add `#[allow(...)]`, `#![allow(...)]`, `#[expect(...)]`, module- or crate-level allow
+> attributes, or any equivalent suppression (including `RUSTFLAGS`/`-A warnings`,
+> `--cap-lints allow`, or a lowered lint level in `Cargo.toml`, CI, or a build script) to make a
+> build or lint pass. Fix the cause, or stop and report the warning. Silencing a warning to get
+> green output is a fatal error, not a style choice. Detail: `01-governance.md` invariant 14,
+> `04-coding-standards.md` section 1, and `11-forbidden-behavior.md` section 10.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 
