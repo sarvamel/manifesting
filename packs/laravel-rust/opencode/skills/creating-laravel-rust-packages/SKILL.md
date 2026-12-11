@@ -24,9 +24,9 @@ the upstream skeleton may pin different framework versions; the installed crate'
 ## 2. Start From a Copy, Never From the Original
 
 ```sh
-cp -r everything-laravel-rust my-package-rust
-cd my-package-rust
-scripts/init-package.sh my-package
+cp -r everything-laravel-rust nanasmuda-laravel-rust
+cd nanasmuda-laravel-rust
+scripts/init-package.sh nanasmuda-laravel nanasmuda
 ```
 
 `init-package.sh` refuses to run unless `Cargo.toml` still says `name = "everything-laravel"`. Never
@@ -38,16 +38,24 @@ CI. The self-reference defaults to the crate name with a trailing `-laravel` rem
 explicitly when the default is wrong:
 
 ```sh
-scripts/init-package.sh acme-laravel acme
+scripts/init-package.sh nanasmuda-laravel nanasmuda
 ```
+
+The stem MUST be exactly two concatenated lowercase words that read as a fruit, tree, flower, food,
+or drink name (`nanasmuda`, `matchalatte`, `darkcocho`), pass the naturalness screen (absurd in
+combination, natural in grammar; `kopisusu` passes, `durianterbang` fails), and MUST NOT be `active`
+or `retired` in the package-name registry before the operator accepts it. Read `05-naming.md`
+section 5.1 and `12-project-specific/package-names.md` before proposing a name, and record the
+accepted stem as `active` after confirmation. A name that breaks this rule is a fatal error: stop
+before scaffolding.
 
 Keep the three names distinct:
 
 | Identity | Example | Used for |
 | --- | --- | --- |
-| GitHub repository | `acme-laravel-rust` | clone URL, checkout directory |
-| Crate | `acme-laravel` | Cargo dependency, `cargo -p`, `acme_laravel` imports |
-| Self-reference | `acme` | commands (`acme:greet`), env prefix (`ACME_*`), route/view namespaces, `AcmeServiceProvider`, `AcmeConfig` |
+| GitHub repository | `nanasmuda-laravel-rust` | clone URL, checkout directory |
+| Crate | `nanasmuda-laravel` | Cargo dependency, `cargo -p`, `nanasmuda_laravel` imports |
+| Self-reference | `nanasmuda` | commands (`nanasmuda:greet`), env prefix (`NANASMUDA_*`), route/view namespaces, `NanasmudaServiceProvider`, `NanasmudaConfig` |
 
 ## 3. Review the Renamed Manifest
 
@@ -112,9 +120,9 @@ Rules:
 
 - Typed configuration with a package-specific env prefix. Do not read env vars in handlers.
 - Services registered with `#[singleton]` (or `#[bind]` for fresh values), resolved via `Inject<T>`.
-- Commands declared with `#[command("acme:verb")]` and tested through `app.command(...)`.
-- Routes under a package namespace; views registered with a namespace such as `acme::greeting`;
-  assets served under `/vendor/acme/`.
+- Commands declared with `#[command("nanasmuda:verb")]` and tested through `app.command(...)`.
+- Routes under a package namespace; views registered with a namespace such as `nanasmuda::greeting`;
+  assets served under `/vendor/nanasmuda/`.
 - Models, factories, and migrations follow the framework skill rules: `#[model]`, forward-only
   migrations, factories beside models.
 - Tests use the package test application in `tests/common/mod.rs`; keep SQLite as the default and
@@ -171,5 +179,5 @@ A dry run is not confirmation.
 
 ## Report
 
-State the package name, crate name, self-reference, files replaced, commands run, which database
-targets were exercised, and any check that was not run.
+State the package name, crate name, self-reference, the registry row appended for the accepted stem,
+files replaced, commands run, which database targets were exercised, and any check that was not run.

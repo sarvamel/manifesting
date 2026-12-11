@@ -43,7 +43,15 @@ When the change adds or alters a migration, model, query, or factory:
 
 ## 5. Package gates
 
-For a package created from the everything template:
+For a package created from the everything template, verify the identity before the matrix:
+
+- the stem matches `^[a-z]+$`, holds exactly two concatenated words that read as a fruit, tree,
+  flower, food, or drink name, passes the naturalness screen, and was not `active` or `retired` in
+  `12-project-specific/package-names.md` before acceptance;
+- the crate, repository, and self-reference derive from the same accepted stem;
+- the accepted stem is recorded in the registry.
+
+Then run:
 
 ```sh
 just test
