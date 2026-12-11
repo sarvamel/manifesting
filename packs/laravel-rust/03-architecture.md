@@ -155,6 +155,23 @@ Application::configure()
 A package MUST NOT select the application's database driver. The application enables the driver on
 its own `laravel-rust` dependency.
 
+### 5.1 Dependency direction between packages
+
+Package dependencies form a one-way graph: higher-level packages depend on lower-level packages,
+never the reverse. A package's source, docs, tests, comments, and configuration MUST NOT name,
+import, or link to any package that depends on it. That includes relative links to a consumer's
+plan, agent file, or repository, and prose such as "used by `<consumer>`".
+
+When a new abstraction is extracted while working on a higher-level package, the new package is
+created below the caller and MUST NOT learn about that caller. The abstraction owns only its own
+types and behavior; the consumer wires them together. If the lower-level package seems to need
+knowledge of the consumer, the abstraction boundary is wrong: move that knowledge into the consumer
+or introduce a neutral parameter, do not add a reverse reference.
+
+Only the consumer names its dependencies. The consumer MAY list, import, and document the packages
+it depends on; the dependency MUST stay silent about the consumer. This applies to single
+repositories and to multi-repository package sets.
+
 Packages follow the placement rules in section 1 and section 10. The template sample keeps one file
 per capability; promote `src/http.rs` to `src/http/handlers/` and `src/http/middleware/` at the
 second handler, and do the same for actions, services, and models. Promotion is not only a directory

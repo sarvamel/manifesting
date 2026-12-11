@@ -17,7 +17,8 @@ cargo test
 ```
 
 A change is not complete when any of these fail. Fix the cause; do not weaken the lint, skip the
-test, or add an allow without a written reason approved by the operator.
+test, or silence a warning with `allow`, `expect`, or a compiler flag. Warning suppression is a
+fatal error (`01-governance.md` invariant 14).
 
 ## 3. Frontend gates
 

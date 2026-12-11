@@ -14,6 +14,30 @@
 > without explicit manual confirmation from the operator for that exact crate and version. A
 > passing dry run (`just publish-dry-run`) is a quality gate, never authorization. If confirmation
 > is absent, STOP and ask. Detail: `21-state-delivery-environment.md` section 6.
+>
+> **LARAVEL FOR RUST ECOSYSTEM BY DEFAULT.** Every new Rust project belongs to the Laravel for
+> Rust ecosystem and starts from the `laravel/rust` application skeleton or the
+> `everything-laravel-rust` package template, unless the operator explicitly states another stack
+> at project initiation. A template-derived package keeps its `laravel-rust` dependency,
+> `ServiceProvider`, and `playground/`; do not turn it into a plain Rust crate. Detail:
+> `01-governance.md` invariant 12.
+>
+> **DEPENDENCY PACKAGES DO NOT KNOW THEIR CONSUMERS.** A package MUST NOT reference, import,
+> link to, or document any package above it in the dependency graph. When you create a new
+> abstraction package while working on a higher-level package, the new lower-level package MUST
+> NOT know the higher-level package that consumes it: no consumer name in its `README`, docs,
+> comments, tests, or configuration. Dependencies point downward only; only the consumer may
+> name its dependencies. Violating this direction (a leaky abstraction) is a fatal design error,
+> not a documentation nit. Detail: `01-governance.md` invariant 13 and
+> `03-architecture.md` section 5.1.
+>
+> **NEVER SILENCE THE COMPILER.** A compiler warning is a defect signal, not noise. An agent MUST
+> NOT add `#[allow(...)]`, `#![allow(...)]`, `#[expect(...)]`, module- or crate-level allow
+> attributes, or any equivalent suppression (including `RUSTFLAGS`/`-A warnings`,
+> `--cap-lints allow`, or a lowered lint level in `Cargo.toml`, CI, or a build script) to make a
+> build or lint pass. Fix the cause, or stop and report the warning. Silencing a warning to get
+> green output is a fatal error, not a style choice. Detail: `01-governance.md` invariant 14,
+> `04-coding-standards.md` section 1, and `11-forbidden-behavior.md` section 10.
 
 ## 0. OUTPUT CLASS, EVIDENCE, AND HORIZON
 

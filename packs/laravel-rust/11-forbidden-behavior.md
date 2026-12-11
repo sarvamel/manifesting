@@ -97,6 +97,9 @@ cross-reference it.
 - MUST NOT claim completion when an applicable gate failed.
 - MUST NOT hide a check that could not run; name it in the report.
 - MUST NOT weaken a lint, test, or CI check to make a change pass.
+- MUST NOT silence a compiler warning with `#[allow(...)]`, `#![allow(...)]`, `#[expect(...)]`,
+  `-A warnings`, `--cap-lints allow`, or any equivalent suppression. Fix the warning or report
+  it; suppression is a fatal error (`01-governance.md` invariant 14).
 
 ## 11. Verification
 

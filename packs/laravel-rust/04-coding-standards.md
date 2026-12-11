@@ -10,6 +10,9 @@ Scope: UNIVERSAL. Rust style and error-handling rules for Laravel for Rust proje
   confirming the project's `rust-version`.
 - `unsafe_code` is forbidden in the package template. Keep it forbidden unless the operator
   explicitly approves a documented exception.
+- A warning MUST be fixed, never silenced. Do not add `#[allow(...)]`, `#![allow(...)]`,
+  `#[expect(...)]`, or a compiler flag that lowers the lint level. If the fix is out of scope,
+  stop and report the warning instead of suppressing it.
 
 Verification:
 
@@ -86,5 +89,6 @@ cargo clippy --all-targets -- -D warnings
 
 - Format and clippy pass.
 - No new `unsafe`, panic path, or swallowed error without a written reason.
+- No `allow`, `expect`, or lowered lint level added to silence a warning.
 - Time and money use the framework helpers.
 - No undocumented deviation from sibling style.
