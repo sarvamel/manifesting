@@ -30,6 +30,8 @@ Before editing, list what depends on the thing you are changing.
 | Change a provider registration | provider, application bootstrap, playground, package tests |
 | Change a config key or env prefix | config struct, `.env.example`, deployment docs, tests |
 | Rename a package identity | `Cargo.toml`, provider, config, command, env prefix, routes, views, assets, docs, CI |
+| Move a task between packages | owning state and invariant, callers, transaction boundary, public API, plan or ADR, tests |
+| Add or change a consumer integration API | owner trait and constants, consumer impls, reference columns, lookups, events, docs, tests |
 | Update a vendored skill | provenance table, pack module that references it |
 
 A rename is not complete until every reference is updated in the same change.
@@ -48,6 +50,34 @@ A rename is not complete until every reference is updated in the same change.
 - Prefer a series of small mechanical changes over one large rewrite.
 - Do not combine a rename with a logic change.
 - When a refactor touches persistence, run the migration tests on every supported driver.
+
+### 4.1 Moving a task between packages
+
+A task move is an architecture change, not a file move. Before moving a task:
+
+1. Name the package that owns the state and invariants the task mutates. That package is the
+   destination. The entry package is the destination only for tasks that span sibling domains or
+   produce a cross-domain read model.
+2. List every caller and every transaction boundary the task participates in.
+3. Keep each step in its owner; move only the composition if composition is what changed.
+4. Record the owning state, the rejected alternative, and the affected callers in the plan or ADR.
+
+Never move a task upward to make the entry package "more complete": that separates the invariant from
+its state (`03-architecture.md` section 5.2). A layer label (`domain`, `orchestration`) is not
+evidence of ownership.
+
+### 4.2 Changing a consumer integration API
+
+An integration surface is public API, not an internal helper (`03-architecture.md` section 5.3).
+Before changing it:
+
+1. List every consumer that implements the trait or uses the constants, lookup, or migration fragment.
+2. Change the owner first, then update every consumer in the same change or a coordinated release.
+3. Treat a removed accessor, a renamed reference column, or a changed lookup signature as a breaking
+   change; bump the version and write the migration note.
+4. Add or update a contract test in one consumer that imports only the owner's public surface.
+5. Never add the consumer's name to the owner to make the change easier; a consumer-implemented trait
+   is the extension point.
 
 ## 5. Backups before risky operations
 
@@ -78,5 +108,7 @@ is especially useful for authorization, idempotency, and migration safety.
 - Each phase builds and passes its gates.
 - Every reference to a renamed artifact is updated.
 - Refactor and behavior change are separate commits.
+- A task move names the owning state, and every step stays with its owner.
+- An integration-surface change lists every consumer and updates the owner before the consumers.
 - Risky operations have a backup path.
 - Rollout-sensitive changes are ordered safely.

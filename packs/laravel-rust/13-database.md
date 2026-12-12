@@ -111,6 +111,24 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
 }
 ```
 
+### 5.1 Cross-package reference columns
+
+Packages do not share a database foreign key. A higher package stores an opaque typed identifier for
+a record owned by a lower package, and resolves it through the owner's integration surface
+(`03-architecture.md` section 5.3).
+
+- Use the owner's exported column name and type, for example `contact_id` as a nullable big integer
+  when `Contact::id` is `i64`. Do not rename the column in the consumer.
+- Add an index on the reference column; do not call `.references()`, `.constrained()`, or
+  `.cascade_on_delete()` on another package's table.
+- Store the ID or stable key exactly as the owner defines it; do not re-encode it.
+- Read the referenced record through the owner's service or integration lookup, never with a join
+  across package tables.
+- A consumer model MAY declare `#[belongs_to(foreign_key = "contact_id")]` against the owner's public
+  model. The relation is a convenience over the opaque ID, not a second source of truth.
+- The owner package MAY export a migration fragment, such as `contact_column`, so every consumer adds
+  the same column and index. The fragment never creates a cross-package foreign key.
+
 ## 6. Indexing and constraints
 
 - Index foreign keys and the columns used by frequent filters and ordering.
@@ -141,4 +159,7 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
 - Relationships used in the response are eager loaded.
 - Pagination has a deterministic order.
 - Migration is forward-only and safe on every supported driver.
+- Cross-package references use an indexed opaque ID or stable key, not a foreign key, and are resolved
+  through the owner's integration lookup.
+- The consumer column name and type come from the owner package, not from a local guess.
 - Indexes cover the query patterns the change introduces.

@@ -92,6 +92,33 @@ cross-reference it.
   trivial mutation of one.
 - MUST NOT treat a package name as accepted before the operator confirms it and the name is recorded
   in the registry. Self-acceptance is a fatal error.
+- MUST NOT shorten a package's own namespace: table names, migration file names, explicit index and
+  constraint names, and idempotency, cache, or event key prefixes use the full accepted stem
+  (`salakbali_contacts`, `lecibangkok:order:…`), never a clipped form (`salak_`, `leci:`).
+- MUST NOT move a task into the entry package while the state and invariant it mutates stay in a
+  lower package. Calling lower packages from inside the owning domain is allowed; absorbing the task
+  upward is not (`01-governance.md` invariant 16).
+- MUST NOT duplicate a lower package's records inside the entry package's own tables. Entry-package
+  tables hold only state created by cross-domain tasks: day close, stocktake, reconciliation, report
+  snapshots, and onboarding runs (`03-architecture.md` section 5.2, rule 2).
+- MUST NOT expose a dependency's module, type, or error in the entry package's public API: no
+  `pub use dependency::*`, no dependency type in a public signature, no public error variant that
+  wraps a dependency error.
+- MUST NOT create an "orchestration" package layer that pulls domain tasks upward because the top
+  package "connects everything". Orchestration is a relationship, not a layer
+  (`03-architecture.md` section 5.2).
+- MUST NOT name, import, link to, or test a consumer package, type, or model inside a lower package's
+  integration trait, constants, documentation, or tests (`03-architecture.md` section 5.3).
+- MUST NOT require a consumer to read a lower package's tables or join them; expose a typed lookup on
+  the owner's service and let the consumer implement the reference trait.
+- MUST NOT duplicate a lower package's state or cache it behind an integration helper; the owner stays
+  authoritative.
+- MUST NOT add a cross-package database foreign key, cascade, or cross-table join; use an indexed
+  opaque ID or stable key (`13-database.md` section 5.1).
+- MUST NOT re-export a dependency's integration trait or owner model from the entry package's public
+  API (`03-architecture.md` section 5.2, rule 3).
+- MUST NOT add a callback, observer, or hook registry to a dependency package in place of an
+  after-commit event; the event is the hook.
 - MUST NOT add a database driver feature to the package's default dependency set.
 - MUST NOT publish a package without a passing dry run.
 - MUST NOT publish to crates.io or any other registry, set `PUBLISH_CRATE=true`, push a publish

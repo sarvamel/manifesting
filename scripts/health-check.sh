@@ -17,6 +17,10 @@
 #   6. Pack list sync: every detected pack is mentioned in README.md and AGENTS.md.
 #   7. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
 #      pola marketing/AI-slop (buzzword, klaim tanpa bukti, frase generik).
+#   8. Pack multi-package: aturan kepemilikan tugas (orchestration hanya untuk
+#      tugas lintas-domain; package puncak tidak menyerap tugas dependency) dan
+#      permukaan integrasi konsumen (typed ID, trait Has*, lookup, kolom
+#      referensi tanpa FK lintas package).
 #
 # Frameworks are auto-discovered: any non-hidden directory under packs/
 # that contains an ai-instructions.md marker file.
@@ -125,6 +129,7 @@ for f in "${pack_dirs[@]}"; do
   gitmod="$f/08-git.md"
   gates="$f/10-quality-gates.md"
   forbidden="$f/11-forbidden-behavior.md"
+  database="$f/13-database.md"
 
   # Section wajib konstitusi (struktur minimum, lihat ARCHITECT-GUIDE.md / klausa playbook).
   for pat in     '\[!CRITICAL\]'     'FILE MAP'     'PRIORITY SYSTEM'     'LEVEL 0'     'LEVEL 1'     'SEMANTIC STRENGTH'     'WORKFLOW WAJIB'     'QUALITY GATES'     'FINAL VERIFICATION'     'REFERENSI CEPAT'     'MASTER_BUILD_SPECIFICATION'; do
@@ -180,6 +185,37 @@ for f in "${pack_dirs[@]}"; do
   if ! grep -qiE 'Directory DNA|TAXONOM|penempatan (direktori|file|artefak|kode)' "$constitution" 2>/dev/null; then
     fail "klausa 6 $f: konstitusi tidak memuat aturan taksonomi penempatan file"
     pack_ok=0
+  fi
+
+  # Pack multi-package: aturan kepemilikan tugas. Hanya berlaku untuk pack yang
+  # membawa invariant arah dependency antar-package (laravel-rust), bukan pack
+  # single-repository.
+  if grep -q 'Downward-only package knowledge' "$governance" 2>/dev/null; then
+    if ! grep -qiE 'Task ownership follows invariant ownership|kepemilikan tugas' "$governance"; then
+      fail "multi-package $f: 01-governance.md tidak memuat invariant kepemilikan tugas"
+      pack_ok=0
+    fi
+    arch="$f/03-architecture.md"
+    if [[ -f "$arch" ]] && ! grep -qiE 'Task ownership|kepemilikan tugas' "$arch"; then
+      fail "multi-package $f: 03-architecture.md tidak memuat aturan kepemilikan tugas"
+      pack_ok=0
+    fi
+    if ! grep -qiE 'entry package|package puncak' "$forbidden" 2>/dev/null; then
+      fail "multi-package $f: 11-forbidden-behavior.md tidak melarang penyerapan tugas ke package puncak"
+      pack_ok=0
+    fi
+    if [[ -f "$arch" ]] && ! grep -qiE 'Consumer integration surface' "$arch"; then
+      fail "multi-package $f: 03-architecture.md tidak memuat aturan permukaan integrasi konsumen"
+      pack_ok=0
+    fi
+    if [[ -f "$database" ]] && ! grep -qiE 'Cross-package reference|cross-package foreign key' "$database"; then
+      fail "multi-package $f: 13-database.md tidak memuat aturan kolom referensi lintas package"
+      pack_ok=0
+    fi
+    if ! grep -qiE 'integration trait|consumer package|consumer type' "$forbidden" 2>/dev/null; then
+      fail "multi-package $f: 11-forbidden-behavior.md tidak melarang consumer di API integrasi"
+      pack_ok=0
+    fi
   fi
 
   if [[ $pack_ok -eq 1 ]]; then

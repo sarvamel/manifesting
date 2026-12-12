@@ -40,7 +40,7 @@ The template fixes the suffix. The three identities derive from one accepted ste
 | --- | --- | --- |
 | GitHub repository | `<stem>-laravel-rust` | clone URL, repository metadata, checkout directory |
 | Crate | `<stem>-laravel` | Cargo dependency, `cargo -p`, imports (`<stem>_laravel`) |
-| Self-reference | `<stem>` | commands (`<stem>:greet`), env prefix (`<STEM>_*`), route and view namespaces, `<Stem>ServiceProvider`, `<Stem>Config` |
+| Self-reference | `<stem>` | commands (`<stem>:greet`), env prefix (`<STEM>_*`), route and view namespaces, `<Stem>ServiceProvider`, `<Stem>Config`, table names (`<stem>_<table>`), migration file names, explicit index and constraint names, and idempotency, cache, or event key prefixes (`<stem>:…`) |
 
 `<Stem>` is the stem with its first letter uppercased, as the initialization script derives it:
 `nanasmuda` becomes `NanasmudaServiceProvider`, not `NanasMudaServiceProvider`. The two-word split is
@@ -151,4 +151,6 @@ The shape check cannot see a missing second word.
   or a complementary ingredient.
 - The stem was not `active` or `retired` before acceptance, and the row became `active` after it.
 - The crate, repository, and self-reference derive from the same accepted stem.
+- Every table, migration file, explicit index, and key prefix starts with the full stem, never a
+  shortened form (`salakbali_contacts`, `lecibangkok:order:…`).
 - `just test-template` passes after the rename or initialization.

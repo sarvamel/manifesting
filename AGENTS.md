@@ -155,6 +155,27 @@ pekerjaan dokumentasi instruksi; rincian penuh ada di modul yang dirujuk):
     package tinggi tersebut. Hanya consumer yang boleh menyebut dependency-nya. Rujukan:
     `packs/laravel-rust/01-governance.md` invariant 13 dan `packs/laravel-rust/03-architecture.md`
     bagian 5.1.
+13. **Hierarki alami & kepemilikan tugas (MUST)**: saat menulis atau meninjau rencana multi-package,
+    DILARANG menempatkan sebuah tugas di package puncak hanya karena package itu "menghubungkan
+    semuanya". Pemilik tugas adalah package yang memiliki state dan invariant yang diubah tugas itu;
+    package puncak memiliki tugas lintas-domain, kontrak publik, batas transaksi untuk tugas itu, dan
+    state operasional yang lahir dari tugas lintas-domain (tutup hari, stocktake, rekonsiliasi,
+    snapshot laporan, onboarding), tetapi DILARANG menyalin record package bawah ke tabelnya dan
+    DILARANG mengekspos modul/tipe/error dependency di API publiknya. Label lapisan (`domain`,
+    `orkestrasi`) bukan bukti kepemilikan. Uji keputusan di
+    `packs/laravel-rust/03-architecture.md` bagian 5.2 sebelum memindahkan tugas, dan catat
+    keputusan (state pemilik, alternatif yang ditolak) di plan/ADR. Rujukan:
+    `packs/laravel-rust/01-governance.md` invariant 16 dan
+    `packs/laravel-rust/11-forbidden-behavior.md` bagian 9.
+14. **API integrasi konsumen (MUST)**: package rendah yang memiliki record yang dirujuk package lebih
+    tinggi WAJIB mengekspos permukaan integrasi: ID bertipe, nama tabel/kolom rujukan sebagai
+    konstanta, trait `Has*` yang diimplementasikan model consumer, lookup service yang menerima trait
+    itu, fragmen migrasi kolom rujukan, dan event after-commit. Package pemilik DILARANG
+    menyebut/mengimpor/menguji consumer, DILARANG mewajibkan consumer membaca tabelnya atau
+    menyalin state, dan DILARANG memakai FK lintas package. Entry package DILARANG me-re-export trait
+    atau model owner di API publiknya. Rujukan: `packs/laravel-rust/01-governance.md` invariant 17,
+    `packs/laravel-rust/03-architecture.md` bagian 5.3, dan `packs/laravel-rust/13-database.md`
+    bagian 5.1.
 
 ### Enforcement (di repo ini)
 
