@@ -292,6 +292,8 @@ Kumpulkan bukti dan putuskan untuk setiap topik berikut:
 14. **Anti-patterns**: apa yang TIDAK diinginkan repository. Cari pola penghindaran berulang. Hanya klasifikasikan sebagai anti-pattern bila ada bukti.
 
 15. **Snippet kanonik**: kurasi potongan kode verbatim yang menjadi acuan gaya & signature (detail di Phase 7, bagian 3). Untuk setiap topik di atas, putuskan snippet mana yang layak dijadikan "DNA referensi" bagi agent masa depan, dan di mana ia ditempatkan di set instruksi (inline di modul terkait dan/atau bank snippet terpusat).
+16. **Hierarki package & kepemilikan tugas** (khusus set multi-package): kedalaman tiap package di graph dependency, package mana yang memiliki state dan invariant, tugas mana yang boleh diorkestrasi package mana, isi kontrak publik package puncak, domain operasional yang boleh dimiliki package puncak, dan di mana tugas lintas-domain diletakkan. DILARANG menyimpulkan kepemilikan tugas dari label lapisan (`domain`, `service`, `orkestrasi`): label hanya menjelaskan peran, bukan pemilik invariant. Bila set memuat beberapa package, modul arsitektur MUST memuat aturan pemilik-tugas dan uji keputusannya, termasuk batas state operasional package puncak (tanpa duplikasi record package bawah), dan modul larangan MUST melarang package puncak menyerap tugas milik package bawah.
+17. **API integrasi konsumen** (khusus set multi-package): cara package rendah memberi package pemakai cara alami untuk menempelkan modelnya (ID bertipe, trait `Has*` yang diimplementasikan consumer, lookup service, konvensi kolom rujukan, fragmen migrasi, event after-commit) tanpa package rendah mengenal consumer. Modul arsitektur MUST memuat bentuk dan aturannya, modul database MUST memuat aturan kolom referensi lintas package, dan modul larangan MUST melarang package rendah menyebut consumer, consumer membaca tabel owner, duplikasi state, serta re-export trait/model owner oleh entry package.
 
 ---
 
@@ -663,6 +665,8 @@ imperatif: MUST, SHOULD, MUST NOT, ONLY WHEN, PREFER, VERIFY.
 Sebelum menyelesaikan, pastikan jawaban berikut semuanya YA:
 
 - **Arsitektur**: Bisakah agent lain menentukan di mana kode baru berada? Arah dependensi? Batasan arsitektur?
+- **Kepemilikan tugas** (set multi-package): Bisakah agent menentukan package pemilik setiap tugas dari state/invariant yang diubah, bukan dari label lapisan? Apakah package puncak dibatasi pada tugas lintas-domain + kontrak publik, tanpa tipe/modul/error dependency di API publiknya? Apakah uji keputusan dan larangan penyerapan tugas tertulis eksplisit?
+- **Integrasi konsumen** (set multi-package): Apakah package rendah menyediakan ID bertipe, trait rujukan, lookup service, konvensi kolom rujukan, fragmen migrasi, dan event after-commit? Apakah owner bebas nama consumer, kolom rujukan bebas FK lintas package, dan entry package tidak me-re-export trait/model owner?
 - **Pola**: Berbasis bukti? Tanggung jawab jelas? Anti-pattern teridentifikasi?
 - **Coding style**: Konvensi naming & struktur eksplisit?
 - **Snippet**: Snippet kanonik terverifikasi verbatim, punya evidence anchor, dan cukup

@@ -192,6 +192,21 @@ everything-laravel = { path = "../everything-laravel-rust" }
 
 Do not commit the patch unless the application intentionally tracks the local checkout.
 
+### 6.1 Consumer integration surface
+
+When the package owns a record that another package will reference, ship the consumer integration
+surface from `03-architecture.md` section 5.3:
+
+- typed identifiers for every reference (`ContactId`, `OutletId`, and so on);
+- exported table, key, and reference-column names;
+- a `Has*` trait the consumer implements on its own model;
+- service lookups that accept the trait;
+- an optional migration fragment for the indexed reference column;
+- after-commit events and batch read helpers for reports.
+
+The package still MUST NOT name a consumer. Do not add a consumer type, a consumer package name, or a
+reverse dependency to the package to make integration easier.
+
 ## 7. Test matrix
 
 ```sh
@@ -250,6 +265,8 @@ The archive must include `src/`, `database/migrations/`, `resources/views/`, `pu
 - Tagging without a passing dry run.
 - Publishing or tagging for publish before the operator confirms the exact version.
 - Assuming the template's `laravel-rust` version matches the newest docs.
+- Moving a domain task into the package that "connects everything" instead of the package that owns
+  the state it mutates (`03-architecture.md` section 5.2).
 
 ## 10. Checklist
 
@@ -264,3 +281,6 @@ The archive must include `src/`, `database/migrations/`, `resources/views/`, `pu
 - [ ] Release path chosen and documented.
 - [ ] `just test-template` passes after any name or provider change.
 - [ ] Package files follow the taxonomy in section 3; no flat-file dumping in `src/`.
+- [ ] If the package owns a record referenced by another package, its typed IDs, reference trait,
+      column convention, lookups, and events are exported and tested.
+- [ ] The package source names no consumer and re-exports no consumer type.

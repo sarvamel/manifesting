@@ -31,6 +31,23 @@
 > not a documentation nit. Detail: `01-governance.md` invariant 13 and
 > `03-architecture.md` section 5.1.
 >
+> **TASK OWNERSHIP FOLLOWS INVARIANT OWNERSHIP.** A task belongs to the package that owns the state
+> and invariants it mutates, even when the task calls several lower-level packages. The single entry
+> package consumers depend on owns only cross-domain tasks, the public contract, and the transaction
+> boundary for those tasks; it MUST NOT absorb a task that already has an owner lower in the graph,
+> and MUST NOT expose a dependency's modules, types, or errors as its public API. Assigning a task to
+> the top package because the package "connects everything" is a god object, not architecture.
+> Detail: `01-governance.md` invariant 16, `03-architecture.md` section 5.2, and
+> `11-forbidden-behavior.md` section 9.
+>
+> **LOWER PACKAGES EXPOSE AN INTEGRATION SURFACE, NOT CONSUMER KNOWLEDGE.** A package that owns a
+> record referenced by a higher package MUST publish typed identifiers, the reference-column
+> convention, a `Has*` trait the consumer implements on its own model, and service lookups that
+> accept that trait. The owner MUST NOT name, import, or test the consumer, MUST NOT require the
+> consumer to read owner tables, MUST NOT duplicate owner state, and MUST NOT let the entry package
+> re-export the trait or owner model. Detail: `01-governance.md` invariant 17,
+> `03-architecture.md` section 5.3, and `13-database.md` section 5.1.
+>
 > **NEVER SILENCE THE COMPILER.** A compiler warning is a defect signal, not noise. An agent MUST
 > NOT add `#[allow(...)]`, `#![allow(...)]`, `#[expect(...)]`, module- or crate-level allow
 > attributes, or any equivalent suppression (including `RUSTFLAGS`/`-A warnings`,
@@ -133,6 +150,15 @@ Load a skill from `opencode/skills/` when the task matches its description. Inst
    per file in `actions/`, one command per file in `console/`, one pure function per file in
    `support/` (grouped into concern subdirectories when there is more than one). Catch-all helper
    modules stay forbidden. Detail: `03-architecture.md` section 10.
+9. **Task ownership follows the invariant.** Put each task in the package that owns the state it
+   mutates. Orchestrating lower packages inside that domain is expected; lifting the task into the
+   entry package is not. The entry package owns cross-domain tasks, the public contract, and the
+   operational state those tasks create (day close, stocktake, reconciliation, report snapshot,
+   onboarding), not a second copy of a lower package's rules. Detail: `03-architecture.md` section 5.2.
+10. **Integrate through the owner's surface.** A lower package publishes typed IDs, the reference
+    column convention, a `Has*` trait, and lookups. The consumer implements the trait on its own model
+    and declares the relation; the owner never learns the consumer. Detail: `03-architecture.md`
+    section 5.3.
 
 ## PRIORITY SYSTEM
 
@@ -259,6 +285,13 @@ Before claiming completion, answer YES to all:
 - When the task creates or renames a package, is the stem a two-word fruit, tree, flower, food, or
   drink name that passes the naturalness screen, was not `active` or `retired` in the registry before
   acceptance, and is recorded as `active` after it?
+- Does every task stay in the package that owns the state it mutates, with the entry package limited
+  to cross-domain tasks and its own public contract?
+- Is the entry package's public API free of dependency modules, types, and errors?
+- Does every cross-package reference use the owner's typed ID, exported column convention, and
+  integration lookup instead of a join or a copied record?
+- Does the owner package stay free of consumer names, and is its integration trait kept out of the
+  entry package's public API?
 - Is the diff limited to the requested scope?
 - Does the report state what was not run?
 
@@ -269,6 +302,8 @@ Before claiming completion, answer YES to all:
 | Spec-first rule, conflict resolution | `01-governance.md`, `MASTER_BUILD_SPECIFICATION.md` |
 | Step-by-step task workflow | `02-agent-workflow.md` |
 | Where code belongs | `03-architecture.md`, `12-project-specific/laravel-rust-skeleton.md` |
+| Package hierarchy and task ownership | `03-architecture.md` section 5.2, `01-governance.md` invariant 16 |
+| Consumer integration surface | `03-architecture.md` section 5.3, `13-database.md` section 5.1, `01-governance.md` invariant 17 |
 | Rust style and errors | `04-coding-standards.md` |
 | Names and package identities | `05-naming.md` |
 | Tests and fakes | `06-testing.md`, skill `testing-laravel-rust-apps` |

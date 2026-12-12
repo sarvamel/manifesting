@@ -195,6 +195,150 @@ app.routing()
     });
 ```
 
+### 5.2 Task ownership and package orchestration
+
+A dependency graph says who may call whom. It does not say where a task lives. Deriving a task's home
+from a package's layer label (`domain`, `service`, `orchestration`) is a defect: two packages at
+different depths can both orchestrate lower packages, and the task belongs to whichever one owns the
+state it writes.
+
+Source: operator decision 2026-12-12, recorded after a plan assigned order tasks to the top package
+because that package "connects everything". This rule is organizational, not a `laravel-rust` API
+contract.
+
+Rules:
+
+1. **Owner by invariant.** A task MUST live in the package that owns the state and invariants it
+   mutates. A package MAY call any lower package it depends on to finish a task in its own domain: a
+   checkout that charges cash, consumes stock, and grants points still belongs to the order package
+   when the order state is what the task transitions.
+2. **Composition, not absorption.** The single package that consumers depend on (the entry package)
+   MUST own:
+   - the public contract: DTOs, IDs, enums, error taxonomy, events, and read models;
+   - tasks that span two or more sibling domains and belong to no single owner: onboarding, day
+     close, cross-domain reports, reconciliation, and stocktake or adjustment;
+   - the state those cross-domain tasks create, in tables prefixed with the entry package name: a
+     day-close record, a stocktake session, a reconciliation run, a report snapshot, an onboarding
+     run. The tables hold operational state and aggregates, never copies of a lower package's records;
+   - composition of owner tasks into a longer flow, where each step calls the owner's API;
+   - the transaction boundary, provider registration, configuration, migrations, and after-commit
+     dispatch for those cross-domain tasks.
+   It MUST NOT copy, wrap, or relocate a task whose state lives in a lower package, and MUST NOT
+   duplicate that state in its own tables.
+3. **No passthrough API.** The entry package MUST NOT expose a dependency's modules, types, or errors
+   as its public API: no `pub use dependency::*`, no dependency type in a public field, parameter, or
+   return type, and no public error variant that wraps a dependency error. Consumers see only the
+   entry package's own contract; the entry package maps inputs and errors at the boundary.
+4. **No god object.** If adding a task to the entry package would detach an invariant from the state
+   that enforces it, the task stays below. An entry package that accumulates per-domain logic is a
+   defect even when every call works.
+
+Decision test for a task, applied in order:
+
+| Question | If yes |
+| --- | --- |
+| Which package owns the state and invariants this task mutates? | Put the task there; every other package calls it. |
+| Does the task need two or more sibling domains, with no single owner? | It belongs to the entry package. |
+| Is it a read-only report or reconciliation across domains? | It belongs to the entry package. |
+| Would moving it up separate the invariant from its state? | Do not move it; compose from above instead. |
+| Is the only argument "the top package already connects everything"? | Not a reason. Reject it. |
+
+Record the decision, with the owning state and the rejected alternative, in the project spec, plan, or
+an ADR. A plan that assigns a task to a package by layer label is wrong until the owner question is
+answered.
+
+Prices, stock, recipes, shifts, and points stay with their packages. The entry package reports on
+them and may keep its own operational records, such as a day-close status or a report snapshot, but
+those tables never become a second source of truth for a lower domain. Its public API stays stable
+while the packages below move, which is the reason for rule 3.
+
+### 5.3 Consumer integration surface
+
+A lower-level package often owns a record that a higher-level package must reference: a contact on an
+order, a member on a loyalty entry, an outlet on a shift. Downward-only knowledge forbids the owner
+from knowing the consumer, but silence is not integration: the consumer still needs a natural way to
+attach its model to the owner's record.
+
+The owner therefore publishes a consumer integration surface. The shape follows the permission-package
+pattern: the owner ships a trait, and any consumer model opts in by implementing it. The trait refers
+only to owner-owned types and conventions, never to a consumer type.
+
+| Part | Purpose |
+| --- | --- |
+| Typed identifier | `ContactId`, `MemberId`, `OutletId`, and so on, so one consumer column cannot be confused with another ID. |
+| Names | Table name, key column, and reference column exported as constants and documented once. |
+| Reference trait | `HasContact`, `HasMembership`, `HasOutlet`, `HasLedgerAccount`, and so on, with the accessors the consumer implements. |
+| Lookup helpers | Service methods such as `Contacts::for_owner`, `Loyalty::member_for`, and `Ledger::balance_for` that accept the trait. |
+| Column fragment | An optional migration helper that adds the indexed reference column; it never adds a cross-package foreign-key constraint. |
+| Events and batch reads | After-commit events the consumer listens to, plus `by_ids` or `for_owners` lookups for reports. |
+
+Owner side:
+
+```rust
+pub struct ContactId(i64);
+
+impl ContactId {
+    pub fn new(value: i64) -> Self { Self(value) }
+    pub fn get(self) -> i64 { self.0 }
+}
+
+pub trait HasContact {
+    fn contact_id(&self) -> Option<ContactId>;
+}
+
+impl Contacts {
+    pub async fn for_owner(&self, owner: &impl HasContact) -> SalakResult<Option<Contact>> {
+        match owner.contact_id() {
+            Some(id) => self.find(id.get()).await,
+            None => Ok(None),
+        }
+    }
+}
+```
+
+Consumer side:
+
+```rust
+use laravel::model::{BelongsTo, model};
+use salakbali_laravel::{Contact, ContactId, HasContact};
+
+#[model]
+pub struct Order {
+    pub id: i64,
+    pub contact_id: Option<i64>,
+    // ...
+    #[belongs_to(foreign_key = "contact_id")]
+    pub contact: BelongsTo<Option<Contact>>,
+}
+
+impl HasContact for Order {
+    fn contact_id(&self) -> Option<ContactId> {
+        self.contact_id.map(ContactId::new)
+    }
+}
+```
+
+Rules:
+
+1. **Opt-in by the consumer.** The owner MUST NOT require a consumer to inherit from an owner type or
+   to read the owner's tables. The consumer implements the trait on its own model and declares the
+   relation with the owner's public model.
+2. **Owner stays authoritative.** A lookup helper MUST call the owner's service. It MUST NOT copy the
+   record or keep a second source of truth in the consumer.
+3. **No reverse reference.** The trait, constants, docs, and tests MUST NOT mention a consumer package
+   or model (section 5.1). A consumer-implemented trait is the allowed extension point; a concrete
+   consumer name is a violation.
+4. **One column convention.** The owner exports the reference column name and type; the consumer uses
+   it verbatim. A cross-package reference is an opaque ID or stable key, never a database foreign key.
+5. **Small surface.** Publish only the accessors, lookups, and events the consumer needs. Do not add a
+   callback registry, observer object, or speculative hook; an after-commit event is the hook.
+6. **Entry package composes.** The entry package may call the trait helpers while composing a flow,
+   but it MUST NOT re-export the owner trait or expose the owner type in its own public API
+   (section 5.2, rule 3).
+
+Decision test: if a consumer cannot attach its model without importing the owner's table module or
+knowing the owner's schema, the owner is missing an integration surface.
+
 ## 6. Module registration is part of the architecture
 
 Laravel discovers `#[job]`, `#[workflow]`, `#[listener]`, `#[command]`, and `#[schedule::tasks]`
@@ -226,6 +370,17 @@ attributes never run.
 - Several unrelated functions in one `src/support/` file, or a `helpers.rs` that collects them.
 - A module root (`lib.rs`, `mod.rs`) that accumulates domain operations instead of declaring modules
   and re-exporting.
+- A passthrough module that republishes a dependency's API (`pub use dependency::*`) as the entry
+  package's public surface.
+- A task in the entry package that re-implements a state transition owned by a lower package.
+- A new "orchestration" layer that pulls domain tasks upward because the top package connects the
+  rest; orchestration is a relationship between packages, not a layer (section 5.2).
+- A consumer type, consumer package name, or consumer test fixture inside a lower package's
+  integration trait, constants, documentation, or tests (section 5.3).
+- A cross-package database foreign key, cascade, or join that reads another package's table; use an
+  opaque typed ID or stable key resolved through the owner's service (`13-database.md` section 5.1).
+- A callback, observer, or hook registry in a dependency package in place of an after-commit event.
+- A dependency integration trait or owner model re-exported from the entry package's public API.
 - A second way to do a job that a sibling file already does one way.
 - Unsolicited documentation files in the consumer repository.
 
@@ -238,6 +393,13 @@ attributes never run.
 - Does every other file hold exactly one implementation, per section 10.2?
 - Does the handler stay within the four-step shape?
 - Do dependencies point in the allowed direction?
+- Does every task live in the package that owns the state it mutates (section 5.2)?
+- Does the entry package's public API stay free of dependency modules, types, and errors?
+- Does every record a consumer references have a typed identifier, an exported reference column
+  convention, a `Has*` trait, and a lookup on the owner service (section 5.3)?
+- Does the owner package stay free of consumer names and copied consumer state?
+- Is the owner's integration trait kept out of the entry package's public API?
+- Do cross-domain reports aggregate without writing another package's state?
 
 ## 10. Directory DNA (placement by purpose and file granularity)
 

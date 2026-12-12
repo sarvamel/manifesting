@@ -88,8 +88,35 @@ These MUST hold in every project using this pack:
     operator accepts it. The crate is `<stem>-laravel`, the repository is `<stem>-laravel-rust`,
     and the self-reference is `<stem>`. A name that breaks the shape, fails the naturalness screen,
     reuses an `active` or `retired` stem, or skips operator acceptance is a fatal error; STOP before
-    creating or renaming the package. Contract clause: `05-naming.md` section 5.1,
-    `12-project-specific/package-names.md`, and `11-forbidden-behavior.md` section 9.
+    creating or renaming the package. The self-reference MUST be written in full wherever the package
+    names a namespace it owns: table names (`salakbali_contacts`, not `salak_contacts`), migration
+    file names, explicit index and constraint names, idempotency, cache, and event key prefixes
+    (`lecibangkok:order:…`, not `leci:…`), command names, env prefixes, and route or view namespaces.
+    A clipped self-reference (`salak_`, `leci:`, `nanas_`) is a defect, not an abbreviation.
+    Contract clause: `05-naming.md` section 5.1, `12-project-specific/package-names.md`, and
+    `11-forbidden-behavior.md` section 9.
+16. **Task ownership follows invariant ownership.** A task belongs to the package that owns the state
+    and invariants it mutates, even when the task calls several lower-level packages. Calling lower
+    packages from inside that domain is orchestration at its own level, not a violation of invariant
+    13. A composition package, the single entry point consumers depend on, MUST own cross-domain tasks
+    that no lower package owns, the public contract, the transaction boundary for those cross-domain
+    tasks, provider and configuration wiring, migrations, after-commit events, and the state those
+    cross-domain tasks create (a day-close record, a stocktake session, a reconciliation run, a report
+    snapshot, an onboarding run). It MAY own tables for that operational state, prefixed with its
+    package name. It MUST NOT absorb a task that already has an owner lower in the graph, and MUST NOT
+    duplicate a lower package's records in those tables: that separates the invariant from its state
+    and turns the entry package into a god object. It MUST NOT expose a dependency's modules, types,
+    or errors as its public API. Contract clause: `03-architecture.md` section 5.2 and
+    `11-forbidden-behavior.md` section 9.
+17. **Consumer integration surface.** A package that owns a record referenced by a higher-level
+    package MUST expose a stable consumer integration surface: typed identifiers, the table and
+    reference-column names, a `Has*` trait the consumer implements on its own model, service lookups
+    that accept that trait, an optional migration fragment for the reference column, after-commit
+    events, and batch read helpers for reports. The surface MUST delegate to the package's own
+    service and types, MUST NOT name, import, or test a consumer, MUST NOT duplicate the package's
+    state, and MUST NOT be re-exported by the entry package. Contract clause:
+    `03-architecture.md` section 5.3, `13-database.md` section 5.1, and
+    `11-forbidden-behavior.md` section 9.
 
 ## 5. Conflict resolution protocol
 
